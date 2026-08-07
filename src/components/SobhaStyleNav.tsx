@@ -49,9 +49,12 @@ export function SobhaStyleNav() {
     <span className="absolute -bottom-1 left-0 w-full h-px bg-[#00BFFF] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
   );
 
+  const headerHeight = scrolled ? 68 : 94;
+
   return (
+    <>
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-[60] transition-all duration-300 ${
         scrolled
           ? "bg-white shadow-[0_2px_20px_rgba(0,74,173,0.12)] border-b border-[#004aad]/10"
           : "bg-white/95 backdrop-blur-md border-b border-[#004aad]/5"
@@ -59,9 +62,8 @@ export function SobhaStyleNav() {
     >
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 md:px-12">
         <div
-          className={`flex items-center justify-between transition-all duration-300 ${
-            scrolled ? "h-[56px]" : "h-[70px]"
-          }`}
+          className="flex items-center justify-between transition-all duration-300"
+          style={{ height: headerHeight }}
         >
           {/* Left Nav — desktop only */}
           <nav className="hidden lg:flex items-center gap-10 flex-1">
@@ -84,12 +86,11 @@ export function SobhaStyleNav() {
               <img
                 src="/logo.png"
                 alt="TrustOn Developers"
-                className={`w-auto object-contain group-hover:scale-105 transition-all duration-300 ${
+                className={`w-auto max-w-[64vw] object-contain group-hover:scale-105 transition-all duration-300 ${
                   scrolled
-                    ? "h-10 sm:h-12 lg:h-20"
-                    : "h-12 sm:h-14 lg:h-28"
+                    ? "h-14 sm:h-16 lg:h-20"
+                    : "h-20 sm:h-24 lg:h-28"
                 }`}
-                style={{ filter: "brightness(0.85) saturate(1.2)" }}
               />
             </Link>
           </div>
@@ -133,15 +134,16 @@ export function SobhaStyleNav() {
           </button>
         </div>
       </div>
+    </header>
 
-      {/* Mobile drawer — full screen overlay */}
+      {/* Mobile drawer — full screen overlay, sits below the header bar (z-40 < z-50) */}
       <div
-        className={`lg:hidden fixed inset-0 top-0 z-[-1] bg-white transition-all duration-300 flex flex-col ${
+        className={`lg:hidden fixed inset-0 top-0 z-50 bg-white transition-opacity duration-300 flex flex-col ${
           open
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
         }`}
-        style={{ paddingTop: scrolled ? "56px" : "70px" }}
+        style={{ paddingTop: headerHeight }}
       >
         {/* Header padding spacer */}
         <nav className="flex flex-col px-8 pt-10 pb-8 gap-1 overflow-y-auto flex-1">
@@ -182,6 +184,6 @@ export function SobhaStyleNav() {
           </p>
         </div>
       </div>
-    </header>
+    </>
   );
 }

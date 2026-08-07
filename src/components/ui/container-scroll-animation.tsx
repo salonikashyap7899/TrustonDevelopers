@@ -11,23 +11,36 @@ export const ContainerScroll = ({
 }) => {
   const isMobile = useIsMobile();
   const containerRef = useRef<HTMLDivElement>(null);
-  // Don't pass the ref to useScroll on mobile — ref detaches after hydration
-  // and Framer Motion throws "Target ref is defined but not hydrated".
-  const { scrollYProgress } = useScroll(isMobile ? {} : { target: containerRef });
+  // containerRef is attached in BOTH the mobile and desktop branches, so the
+  // scroll target is always hydrated — no "Target ref is defined but not
+  // hydrated" warning, and mobile gets its own scroll-linked animation.
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "center center"],
+  });
 
-  const rotate = useTransform(scrollYProgress, [0, 1], [8, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1.05, 1]);
-  const translate = useTransform(scrollYProgress, [0, 1], [0, -100]);
+  // Desktop: the card tilts up like a tablet.
+  const rotate = useTransform(scrollYProgress, [0, 1], [18, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
+  const translate = useTransform(scrollYProgress, [0, 1], [0, -60]);
+
+  // Mobile: the card rises, scales and fades in as it scrolls into view.
+  const mLift = useTransform(scrollYProgress, [0, 0.5], [70, 0]);
+  const mScale = useTransform(scrollYProgress, [0, 0.5], [0.93, 1]);
+  const mOpacity = useTransform(scrollYProgress, [0, 0.35], [0, 1]);
 
   if (isMobile) {
     return (
-      <div className="w-full px-4 py-10">
+      <div ref={containerRef} className="w-full px-4 py-12">
         <div className="max-w-5xl mx-auto text-center mb-8">
           {titleComponent}
         </div>
-        <div className="w-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+        <motion.div
+          style={{ y: mLift, scale: mScale, opacity: mOpacity, willChange: "transform" }}
+          className="w-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl"
+        >
           {children}
-        </div>
+        </motion.div>
       </div>
     );
   }

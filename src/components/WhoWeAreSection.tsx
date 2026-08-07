@@ -81,7 +81,7 @@ export function WhoWeAreSection() {
       >
         <div className="relative w-full h-full flex flex-col md:flex-row overflow-hidden rounded-xl m-t-0 m-b-0 ">
 
-          <div className="relative w-full md:w-1/2 h-48 md:h-full shrink-0 overflow-hidden">
+          <div className="relative w-full md:w-1/2 h-52 sm:h-64 md:h-full shrink-0 overflow-hidden">
             <motion.img
               src={morningImage}
               alt="Prime Estate — Morning View"
@@ -107,7 +107,7 @@ export function WhoWeAreSection() {
             </div>
           </div>
 
-          <div className="flex-1 bg-[#04090f] p-6 md:p-8 flex flex-col justify-center overflow-y-auto">
+          <div className="flex-1 bg-[#04090f] p-5 sm:p-6 md:p-8 flex flex-col justify-center">
             <p className="text-white/65 text-sm md:text-base leading-relaxed mb-3 font-light">
               {String(content.body || "")}
             </p>
