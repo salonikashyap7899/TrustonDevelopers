@@ -84,15 +84,15 @@ export function SobhaStyleNav() {
           </nav>
 
           {/* Logo — left-aligned on mobile, centered on desktop */}
-          <div className="flex-1 lg:flex-none flex justify-start lg:justify-center">
-            <Link to="/" className="flex items-center group shrink-0">
+          <div className="flex-1 lg:flex-none flex justify-center items-center">
+            <Link to="/" className="flex items-center group shrink-0 py-3 lg:py-2">
               <img
                 src="/logo-trimmed.png"
                 alt="TrustOn Developers"
-                className={`w-auto max-w-[62vw] object-contain group-hover:scale-105 transition-all duration-300 ${
+                className={`w-auto max-w-[75vw] object-contain group-hover:scale-105 transition-all duration-300 ${
                   scrolled
-                    ? "h-9 lg:h-11"
-                    : "h-11 lg:h-14"
+                    ? "h-11 lg:h-12"
+                    : "h-14 lg:h-16"
                 }`}
               />
             </Link>
@@ -117,7 +117,7 @@ export function SobhaStyleNav() {
           <button
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="lg:hidden flex flex-col justify-center items-center gap-[5px] w-10 h-10 shrink-0 ml-2"
+            className="lg:hidden flex flex-col justify-center items-center gap-[5px] w-10 h-10 shrink-0 ml-4"
           >
             <span
               className={`block h-[2px] bg-[#004aad] transition-all duration-300 ${

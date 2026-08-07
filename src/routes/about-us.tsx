@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { usePageContent } from "@/hooks/usePageContent";
+import { Home } from "lucide-react";
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/Reveal";
 import { Section3DBackground } from "@/components/Section3DBackground";
@@ -731,9 +732,12 @@ function AboutPage() {
                   </div>
                 </div>
                 {/* Floating badge */}
-                <div className="absolute -bottom-5 -right-5 bg-[#060c16] border border-[#00BFFF]/25 rounded-2xl px-6 py-4 shadow-xl backdrop-blur-xl">
-                  <p className="font-serif text-xl text-[#00BFFF] leading-none mb-1">₹12L+</p>
-                  <p className="text-[9px] uppercase tracking-[0.35em] text-white/35 font-bold">Starting Price</p>
+                <div className="absolute -bottom-6 -right-6 bg-[#050b14]/90 border border-[#00BFFF]/30 rounded-2xl px-8 py-6 shadow-2xl backdrop-blur-xl flex flex-col items-center justify-center text-center group hover:border-[#00BFFF]/60 transition-all duration-500">
+                  <div className="mb-3 p-3 rounded-full bg-[#00BFFF]/10 text-[#00BFFF] group-hover:scale-110 transition-transform duration-500">
+                    <Home size={28} strokeWidth={1.5} />
+                  </div>
+                  <p className="font-serif text-2xl text-[#00BFFF] leading-none mb-2">₹12L+</p>
+                  <p className="text-[10px] uppercase tracking-[0.4em] text-white/40 font-bold">Starting Price</p>
                 </div>
               </div>
             </Reveal>
