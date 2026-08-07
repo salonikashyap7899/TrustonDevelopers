@@ -106,9 +106,9 @@ export function SiteFooter() {
 
         <div className="md:col-span-2">
           <img
-            src="/logo.png"
+            src="/logo-trimmed.png"
             alt="TrustOn Logo"
-            className="h-16 sm:h-20 w-auto object-contain object-left brightness-125 mb-5 block"
+            className="h-14 sm:h-16 w-auto object-contain object-left brightness-125 mb-5 block"
             onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
           />
           <p className="text-white/45 text-base leading-relaxed max-w-sm mb-6 font-light">
