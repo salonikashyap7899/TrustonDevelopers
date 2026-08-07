@@ -2,20 +2,23 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState, useCallback } from "react";
 
 export function IntroScreen() {
-  const [visible, setVisible] = useState(true);
+  // Start hidden so the intro never flashes on mobile (or during SSR/hydration).
+  // It's only turned on after mount, and only on non-touch desktop viewports.
+  const [visible, setVisible] = useState(false);
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    if (sessionStorage.getItem("intro_seen")) {
-      setVisible(false);
+    if (sessionStorage.getItem("intro_seen")) return;
+    // Skip the intro entirely on mobile / touch devices.
+    const isMobile =
+      window.innerWidth < 1024 ||
+      "ontouchstart" in window ||
+      navigator.maxTouchPoints > 0;
+    if (isMobile) {
+      sessionStorage.setItem("intro_seen", "1");
       return;
     }
-    // Skip intro on slow/mobile connections automatically
-    const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
-    if (isMobile) {
-      setVisible(false);
-      sessionStorage.setItem("intro_seen", "1");
-    }
+    setVisible(true);
   }, []);
 
   const handleExit = useCallback(() => {

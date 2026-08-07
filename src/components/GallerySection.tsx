@@ -75,6 +75,24 @@ export function GallerySection() {
   const brX = useTransform(smooth, [0, 0.9], ["55vw",  "0vw"]);
   const brY = useTransform(smooth, [0, 0.9], ["45vh",  "0vh"]);
 
+  /* ── Mobile scroll-linked movement (transform-only, GPU friendly) ── */
+  const mobileRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: mScroll } = useScroll(
+    isMobile ? { target: mobileRef, offset: ["start end", "end start"] } : {}
+  );
+  const conv: [number, number] = [0.08, 0.5]; // corners converge as section enters
+  const mHeroSc = useTransform(mScroll, [0, 0.42], [1.12, 1]);
+  const mHeroOp = useTransform(mScroll, [0, 0.22], [0.5, 1]);
+  const mCornerOp = useTransform(mScroll, [0.08, 0.34], [0, 1]);
+  const mTlX = useTransform(mScroll, conv, [-64, 0]);
+  const mTlY = useTransform(mScroll, conv, [-44, 0]);
+  const mTrX = useTransform(mScroll, conv, [64, 0]);
+  const mTrY = useTransform(mScroll, conv, [-44, 0]);
+  const mBlX = useTransform(mScroll, conv, [-64, 0]);
+  const mBlY = useTransform(mScroll, conv, [44, 0]);
+  const mBrX = useTransform(mScroll, conv, [64, 0]);
+  const mBrY = useTransform(mScroll, conv, [44, 0]);
+
   const cornerStyle: React.CSSProperties = {
     position: "absolute",
     borderRadius: "12px",
@@ -89,7 +107,7 @@ export function GallerySection() {
     display: "block",
   };
 
-  /* ── Mobile: composed collage (hero centre + 4 corners), revealed on view ── */
+  /* ── Mobile: composed collage that MOVES with scroll (like the desktop) ── */
   if (isMobile) {
     const mobileCorner: React.CSSProperties = {
       position: "absolute",
@@ -98,12 +116,12 @@ export function GallerySection() {
       borderRadius: "10px",
       overflow: "hidden",
       boxShadow: "0 12px 32px rgba(0,0,0,0.45)",
+      willChange: "transform",
     };
-    const viewport = { once: true, margin: "-60px" } as const;
-    const ease = [0.16, 1, 0.3, 1] as const;
 
     return (
       <section
+        ref={mobileRef}
         id="gallery-section"
         style={{ background: "#04090f" }}
         className="relative w-full overflow-hidden py-14 px-4"
@@ -113,8 +131,8 @@ export function GallerySection() {
           className="text-center mb-8"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={viewport}
-          transition={{ duration: 0.7, ease }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
           <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "clamp(1.7rem, 8vw, 2.6rem)", fontWeight: 300, lineHeight: 1.15, color: "#fff", margin: 0 }}>
             {String(c.heading || "")}<br />
@@ -122,49 +140,25 @@ export function GallerySection() {
           </h2>
         </motion.div>
 
-        {/* Composed collage — mirrors the desktop layout as one clean unit */}
+        {/* Composed collage — corners slide in and drift with the scroll */}
         <div className="relative mx-auto w-full" style={{ maxWidth: 460, aspectRatio: "10 / 12" }}>
           {/* Top-left */}
-          <motion.div
-            style={{ ...mobileCorner, top: "2%", left: "2%" }}
-            initial={{ opacity: 0, x: -40, y: -28 }}
-            whileInView={{ opacity: 1, x: 0, y: 0 }}
-            viewport={viewport}
-            transition={{ duration: 0.7, delay: 0.05, ease }}
-          >
+          <motion.div style={{ ...mobileCorner, top: "2%", left: "2%", x: mTlX, y: mTlY, opacity: mCornerOp }}>
             <img src={img2.src} alt={img2.alt} style={imgStyle} />
           </motion.div>
 
           {/* Top-right */}
-          <motion.div
-            style={{ ...mobileCorner, top: "2%", right: "2%" }}
-            initial={{ opacity: 0, x: 40, y: -28 }}
-            whileInView={{ opacity: 1, x: 0, y: 0 }}
-            viewport={viewport}
-            transition={{ duration: 0.7, delay: 0.12, ease }}
-          >
+          <motion.div style={{ ...mobileCorner, top: "2%", right: "2%", x: mTrX, y: mTrY, opacity: mCornerOp }}>
             <img src={img4.src} alt={img4.alt} style={imgStyle} />
           </motion.div>
 
           {/* Bottom-left */}
-          <motion.div
-            style={{ ...mobileCorner, bottom: "2%", left: "2%" }}
-            initial={{ opacity: 0, x: -40, y: 28 }}
-            whileInView={{ opacity: 1, x: 0, y: 0 }}
-            viewport={viewport}
-            transition={{ duration: 0.7, delay: 0.18, ease }}
-          >
+          <motion.div style={{ ...mobileCorner, bottom: "2%", left: "2%", x: mBlX, y: mBlY, opacity: mCornerOp }}>
             <img src={img3.src} alt={img3.alt} style={imgStyle} />
           </motion.div>
 
           {/* Bottom-right */}
-          <motion.div
-            style={{ ...mobileCorner, bottom: "2%", right: "2%" }}
-            initial={{ opacity: 0, x: 40, y: 28 }}
-            whileInView={{ opacity: 1, x: 0, y: 0 }}
-            viewport={viewport}
-            transition={{ duration: 0.7, delay: 0.24, ease }}
-          >
+          <motion.div style={{ ...mobileCorner, bottom: "2%", right: "2%", x: mBrX, y: mBrY, opacity: mCornerOp }}>
             <img src={img5.src} alt={img5.alt} style={imgStyle} />
           </motion.div>
 
@@ -180,11 +174,10 @@ export function GallerySection() {
               borderRadius: "14px",
               overflow: "hidden",
               boxShadow: "0 24px 60px rgba(0,0,0,0.6)",
+              willChange: "transform",
+              scale: mHeroSc,
+              opacity: mHeroOp,
             }}
-            initial={{ opacity: 0, scale: 1.08 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={viewport}
-            transition={{ duration: 0.8, ease }}
           >
             <img src={img1.src} alt={img1.alt} style={imgStyle} />
             <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.3), transparent 55%)" }} />

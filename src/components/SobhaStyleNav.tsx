@@ -49,7 +49,7 @@ export function SobhaStyleNav() {
     <span className="absolute -bottom-1 left-0 w-full h-px bg-[#00BFFF] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
   );
 
-  const headerHeight = scrolled ? 64 : 84;
+  const headerHeight = scrolled ? 68 : 94;
 
   return (
     <>
@@ -86,10 +86,10 @@ export function SobhaStyleNav() {
               <img
                 src="/logo.png"
                 alt="TrustOn Developers"
-                className={`w-auto max-w-[62vw] object-contain group-hover:scale-105 transition-all duration-300 ${
+                className={`w-auto max-w-[64vw] object-contain group-hover:scale-105 transition-all duration-300 ${
                   scrolled
-                    ? "h-12 sm:h-16 lg:h-20"
-                    : "h-16 sm:h-20 lg:h-28"
+                    ? "h-14 sm:h-16 lg:h-20"
+                    : "h-20 sm:h-24 lg:h-28"
                 }`}
               />
             </Link>
