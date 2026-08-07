@@ -89,54 +89,106 @@ export function GallerySection() {
     display: "block",
   };
 
-  /* ── Mobile: animated whileInView gallery (no heavy scroll loop) ── */
+  /* ── Mobile: composed collage (hero centre + 4 corners), revealed on view ── */
   if (isMobile) {
+    const mobileCorner: React.CSSProperties = {
+      position: "absolute",
+      width: "24%",
+      height: "34%",
+      borderRadius: "10px",
+      overflow: "hidden",
+      boxShadow: "0 12px 32px rgba(0,0,0,0.45)",
+    };
+    const viewport = { once: true, margin: "-60px" } as const;
+    const ease = [0.16, 1, 0.3, 1] as const;
+
     return (
       <section
         id="gallery-section"
         style={{ background: "#04090f" }}
-        className="relative w-full overflow-hidden py-2"
+        className="relative w-full overflow-hidden py-14 px-4"
       >
-        {/* Hero image — fades + scales up */}
+        {/* Heading */}
         <motion.div
-          className="relative w-full overflow-hidden"
-          style={{ aspectRatio: "16/10" }}
-          initial={{ opacity: 0, scale: 1.06 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center mb-8"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={viewport}
+          transition={{ duration: 0.7, ease }}
         >
-          <img src={img1.src} alt={img1.alt} className="w-full h-full object-cover" />
-          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 60%)" }} />
-          <div className="absolute inset-0 flex items-end justify-center pointer-events-none pb-6 px-4">
-            <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "clamp(1.5rem, 6.5vw, 2.6rem)", fontWeight: 300, lineHeight: 1.2, textAlign: "center", color: "#fff", textShadow: "0 4px 24px rgba(0,0,0,0.5)", margin: 0 }}>
-              {String(c.heading || "")}<br />
-              <em style={{ fontStyle: "italic", color: "#00BFFF" }}>{String(c.heading_accent || "")}</em>
-            </h2>
-          </div>
+          <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "clamp(1.7rem, 8vw, 2.6rem)", fontWeight: 300, lineHeight: 1.15, color: "#fff", margin: 0 }}>
+            {String(c.heading || "")}<br />
+            <em style={{ fontStyle: "italic", color: "#00BFFF" }}>{String(c.heading_accent || "")}</em>
+          </h2>
         </motion.div>
 
-        {/* Grid of 4 — each slides in from alternating sides */}
-        <div className="grid grid-cols-2 gap-1 mt-1">
-          {([img2, img3, img4, img5] as { src: string; alt: string }[]).map((img, i) => (
-            <motion.div
-              key={i}
-              className="overflow-hidden"
-              style={{ aspectRatio: "4/3" }}
-              initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30, y: 20 }}
-              whileInView={{ opacity: 1, x: 0, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.55, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <motion.img
-                src={img.src}
-                alt={img.alt}
-                className="w-full h-full object-cover"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.5 }}
-              />
-            </motion.div>
-          ))}
+        {/* Composed collage — mirrors the desktop layout as one clean unit */}
+        <div className="relative mx-auto w-full" style={{ maxWidth: 460, aspectRatio: "10 / 12" }}>
+          {/* Top-left */}
+          <motion.div
+            style={{ ...mobileCorner, top: "2%", left: "2%" }}
+            initial={{ opacity: 0, x: -40, y: -28 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={viewport}
+            transition={{ duration: 0.7, delay: 0.05, ease }}
+          >
+            <img src={img2.src} alt={img2.alt} style={imgStyle} />
+          </motion.div>
+
+          {/* Top-right */}
+          <motion.div
+            style={{ ...mobileCorner, top: "2%", right: "2%" }}
+            initial={{ opacity: 0, x: 40, y: -28 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={viewport}
+            transition={{ duration: 0.7, delay: 0.12, ease }}
+          >
+            <img src={img4.src} alt={img4.alt} style={imgStyle} />
+          </motion.div>
+
+          {/* Bottom-left */}
+          <motion.div
+            style={{ ...mobileCorner, bottom: "2%", left: "2%" }}
+            initial={{ opacity: 0, x: -40, y: 28 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={viewport}
+            transition={{ duration: 0.7, delay: 0.18, ease }}
+          >
+            <img src={img3.src} alt={img3.alt} style={imgStyle} />
+          </motion.div>
+
+          {/* Bottom-right */}
+          <motion.div
+            style={{ ...mobileCorner, bottom: "2%", right: "2%" }}
+            initial={{ opacity: 0, x: 40, y: 28 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={viewport}
+            transition={{ duration: 0.7, delay: 0.24, ease }}
+          >
+            <img src={img5.src} alt={img5.alt} style={imgStyle} />
+          </motion.div>
+
+          {/* Centre hero */}
+          <motion.div
+            style={{
+              position: "absolute",
+              zIndex: 10,
+              width: "48%",
+              height: "52%",
+              left: "26%",
+              top: "24%",
+              borderRadius: "14px",
+              overflow: "hidden",
+              boxShadow: "0 24px 60px rgba(0,0,0,0.6)",
+            }}
+            initial={{ opacity: 0, scale: 1.08 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={viewport}
+            transition={{ duration: 0.8, ease }}
+          >
+            <img src={img1.src} alt={img1.alt} style={imgStyle} />
+            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.3), transparent 55%)" }} />
+          </motion.div>
         </div>
       </section>
     );

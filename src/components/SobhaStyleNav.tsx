@@ -49,12 +49,12 @@ export function SobhaStyleNav() {
     <span className="absolute -bottom-1 left-0 w-full h-px bg-[#00BFFF] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
   );
 
-  const headerHeight = scrolled ? 60 : 78;
+  const headerHeight = scrolled ? 64 : 84;
 
   return (
     <>
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-[60] transition-all duration-300 ${
         scrolled
           ? "bg-white shadow-[0_2px_20px_rgba(0,74,173,0.12)] border-b border-[#004aad]/10"
           : "bg-white/95 backdrop-blur-md border-b border-[#004aad]/5"
@@ -86,12 +86,11 @@ export function SobhaStyleNav() {
               <img
                 src="/logo.png"
                 alt="TrustOn Developers"
-                className={`w-auto object-contain group-hover:scale-105 transition-all duration-300 ${
+                className={`w-auto max-w-[62vw] object-contain group-hover:scale-105 transition-all duration-300 ${
                   scrolled
                     ? "h-12 sm:h-16 lg:h-20"
                     : "h-16 sm:h-20 lg:h-28"
                 }`}
-                style={{ filter: "brightness(0.85) saturate(1.2)" }}
               />
             </Link>
           </div>
@@ -139,7 +138,7 @@ export function SobhaStyleNav() {
 
       {/* Mobile drawer — full screen overlay, sits below the header bar (z-40 < z-50) */}
       <div
-        className={`lg:hidden fixed inset-0 top-0 z-40 bg-white transition-opacity duration-300 flex flex-col ${
+        className={`lg:hidden fixed inset-0 top-0 z-50 bg-white transition-opacity duration-300 flex flex-col ${
           open
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
