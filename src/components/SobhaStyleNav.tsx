@@ -64,7 +64,7 @@ export function SobhaStyleNav() {
     >
       <div className="mx-auto max-w-[1600px] px-6 sm:px-8 md:px-12">
         <div
-          className={`relative flex items-center justify-between transition-all duration-300 ${
+          className={`flex items-center justify-between transition-all duration-300 ${
             scrolled ? "h-[58px] lg:h-[80px]" : "h-[70px] lg:h-[96px]"
           }`}
         >
@@ -83,9 +83,9 @@ export function SobhaStyleNav() {
             ))}
           </nav>
 
-          {/* Logo — centered on all screens */}
-          <div className="flex-1 lg:flex-none flex justify-center">
-            <Link to="/" className="flex items-center group shrink-0 pb-1.5">
+          {/* Logo — left-aligned on mobile, centered on desktop */}
+          <div className="flex-1 lg:flex-none flex justify-start lg:justify-center">
+            <Link to="/" className="flex items-center group shrink-0">
               <img
                 src="/logo-trimmed.png"
                 alt="TrustOn Developers"
@@ -117,7 +117,7 @@ export function SobhaStyleNav() {
           <button
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="lg:hidden absolute right-0 top-1/2 -translate-y-1/2 flex flex-col justify-center items-center gap-[5px] w-10 h-10 shrink-0"
+            className="lg:hidden flex flex-col justify-center items-center gap-[5px] w-10 h-10 shrink-0 ml-2"
           >
             <span
               className={`block h-[2px] bg-[#004aad] transition-all duration-300 ${
