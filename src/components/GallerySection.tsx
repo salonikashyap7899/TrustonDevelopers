@@ -56,8 +56,11 @@ export function GallerySection() {
     smooth.set(cur + (tgt - cur) * 0.055);
   });
 
-  const heroW = useTransform(smooth, [0, 0.9], ["100vw", "36%"]);
-  const heroH = useTransform(smooth, [0, 0.9], ["100vh", "54%"]);
+  // Use consistent % units (the hero is absolutely positioned inside a
+  // full-viewport container, so 100% == 100vw / 100vh). Mixing "100vw"→"36%"
+  // makes Framer produce broken values mid-interpolation → a blank gallery.
+  const heroW = useTransform(smooth, [0, 0.9], ["100%", "36%"]);
+  const heroH = useTransform(smooth, [0, 0.9], ["100%", "54%"]);
   const heroR = useTransform(smooth, [0, 0.9], ["0px", "12px"]);
 
   const textOp = useTransform(smooth, [0, 0.3], [1, 0]);
@@ -193,7 +196,7 @@ export function GallerySection() {
       style={{ background: "#04090f", margin: 0, padding: 0 }}
       className="relative w-full select-none"
     >
-      <div ref={containerRef} style={{ height: "300vh", position: "relative" }}>
+      <div ref={containerRef} style={{ height: "clamp(160vh, 180vh, 200vh)", position: "relative" }}>
         <div
           style={{
             position: "sticky",
