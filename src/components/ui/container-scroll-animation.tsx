@@ -13,11 +13,15 @@ export const ContainerScroll = ({
   const containerRef = useRef<HTMLDivElement>(null);
   // Don't pass the ref to useScroll on mobile — ref detaches after hydration
   // and Framer Motion throws "Target ref is defined but not hydrated".
-  const { scrollYProgress } = useScroll(isMobile ? {} : { target: containerRef });
+  const { scrollYProgress } = useScroll(
+    isMobile
+      ? {}
+      : { target: containerRef, offset: ["start end", "center center"] }
+  );
 
-  const rotate = useTransform(scrollYProgress, [0, 1], [8, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1.05, 1]);
-  const translate = useTransform(scrollYProgress, [0, 1], [0, -100]);
+  const rotate = useTransform(scrollYProgress, [0, 1], [18, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
+  const translate = useTransform(scrollYProgress, [0, 1], [0, -60]);
 
   if (isMobile) {
     return (
