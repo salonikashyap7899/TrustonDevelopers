@@ -51,7 +51,7 @@ export function SobhaStyleNav() {
 
   // Mobile header height (also used for the mobile drawer's top padding).
   // Desktop uses taller heights via lg: classes on the bar itself.
-  const headerHeight = scrolled ? 58 : 74;
+  const headerHeight = scrolled ? 60 : 76;
 
   return (
     <>
@@ -65,7 +65,7 @@ export function SobhaStyleNav() {
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 md:px-12">
         <div
           className={`flex items-center justify-between transition-all duration-300 ${
-            scrolled ? "h-[58px] lg:h-[92px]" : "h-[74px] lg:h-[108px]"
+            scrolled ? "h-[60px] lg:h-[92px]" : "h-[76px] lg:h-[116px]"
           }`}
         >
           {/* Left Nav — desktop only */}
@@ -87,12 +87,12 @@ export function SobhaStyleNav() {
           <div className="flex-1 lg:flex-none flex justify-start lg:justify-center">
             <Link to="/" className="flex items-center group shrink-0">
               <img
-                src="/logo.png"
+                src="/logo-trimmed.png"
                 alt="TrustOn Developers"
-                className={`w-auto max-w-[60vw] object-contain group-hover:scale-105 transition-all duration-300 ${
+                className={`w-auto max-w-[62vw] object-contain group-hover:scale-105 transition-all duration-300 ${
                   scrolled
-                    ? "h-12 lg:h-20"
-                    : "h-16 lg:h-28"
+                    ? "h-11 lg:h-16"
+                    : "h-16 lg:h-24"
                 }`}
               />
             </Link>
