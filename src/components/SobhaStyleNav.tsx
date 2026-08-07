@@ -85,7 +85,7 @@ export function SobhaStyleNav() {
 
           {/* Logo — left-aligned on mobile, centered on desktop */}
           <div className="flex-1 lg:flex-none flex justify-start lg:justify-center items-center">
-            <Link to="/" className="flex items-center group shrink-0 py-2 lg:py-1">
+            <Link to="/" className="flex items-center group shrink-0 lg:py-0 pb-1.5 lg:pb-0">
               <img
                 src="/logo-trimmed.png"
                 alt="TrustOn Developers"
