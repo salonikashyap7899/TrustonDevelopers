@@ -56,11 +56,8 @@ export function GallerySection() {
     smooth.set(cur + (tgt - cur) * 0.055);
   });
 
-  // Use consistent % units (the hero is absolutely positioned inside a
-  // full-viewport container, so 100% == 100vw / 100vh). Mixing "100vw"→"36%"
-  // makes Framer produce broken values mid-interpolation → a blank gallery.
-  const heroW = useTransform(smooth, [0, 0.9], ["100%", "36%"]);
-  const heroH = useTransform(smooth, [0, 0.9], ["100%", "54%"]);
+  const heroW = useTransform(smooth, [0, 0.9], ["100vw", "36%"]);
+  const heroH = useTransform(smooth, [0, 0.9], ["100vh", "54%"]);
   const heroR = useTransform(smooth, [0, 0.9], ["0px", "12px"]);
 
   const textOp = useTransform(smooth, [0, 0.3], [1, 0]);
@@ -78,24 +75,6 @@ export function GallerySection() {
   const brX = useTransform(smooth, [0, 0.9], ["55vw",  "0vw"]);
   const brY = useTransform(smooth, [0, 0.9], ["45vh",  "0vh"]);
 
-  /* ── Mobile scroll-linked movement (transform-only, GPU friendly) ── */
-  const mobileRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: mScroll } = useScroll(
-    isMobile ? { target: mobileRef, offset: ["start end", "end start"] } : {}
-  );
-  const conv: [number, number] = [0.08, 0.5]; // corners converge as section enters
-  const mHeroSc = useTransform(mScroll, [0, 0.42], [1.12, 1]);
-  const mHeroOp = useTransform(mScroll, [0, 0.22], [0.5, 1]);
-  const mCornerOp = useTransform(mScroll, [0.08, 0.34], [0, 1]);
-  const mTlX = useTransform(mScroll, conv, [-64, 0]);
-  const mTlY = useTransform(mScroll, conv, [-44, 0]);
-  const mTrX = useTransform(mScroll, conv, [64, 0]);
-  const mTrY = useTransform(mScroll, conv, [-44, 0]);
-  const mBlX = useTransform(mScroll, conv, [-64, 0]);
-  const mBlY = useTransform(mScroll, conv, [44, 0]);
-  const mBrX = useTransform(mScroll, conv, [64, 0]);
-  const mBrY = useTransform(mScroll, conv, [44, 0]);
-
   const cornerStyle: React.CSSProperties = {
     position: "absolute",
     borderRadius: "12px",
@@ -110,81 +89,54 @@ export function GallerySection() {
     display: "block",
   };
 
-  /* ── Mobile: composed collage that MOVES with scroll (like the desktop) ── */
+  /* ── Mobile: animated whileInView gallery (no heavy scroll loop) ── */
   if (isMobile) {
-    const mobileCorner: React.CSSProperties = {
-      position: "absolute",
-      width: "24%",
-      height: "34%",
-      borderRadius: "10px",
-      overflow: "hidden",
-      boxShadow: "0 12px 32px rgba(0,0,0,0.45)",
-      willChange: "transform",
-    };
-
     return (
       <section
-        ref={mobileRef}
         id="gallery-section"
         style={{ background: "#04090f" }}
-        className="relative w-full overflow-hidden py-14 px-4"
+        className="relative w-full overflow-hidden py-2"
       >
-        {/* Heading */}
+        {/* Hero image — fades + scales up */}
         <motion.div
-          className="text-center mb-8"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          className="relative w-full overflow-hidden"
+          style={{ aspectRatio: "16/10" }}
+          initial={{ opacity: 0, scale: 1.06 }}
+          whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "clamp(1.7rem, 8vw, 2.6rem)", fontWeight: 300, lineHeight: 1.15, color: "#fff", margin: 0 }}>
-            {String(c.heading || "")}<br />
-            <em style={{ fontStyle: "italic", color: "#00BFFF" }}>{String(c.heading_accent || "")}</em>
-          </h2>
+          <img src={img1.src} alt={img1.alt} className="w-full h-full object-cover" />
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 60%)" }} />
+          <div className="absolute inset-0 flex items-end justify-center pointer-events-none pb-6 px-4">
+            <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "clamp(1.5rem, 6.5vw, 2.6rem)", fontWeight: 300, lineHeight: 1.2, textAlign: "center", color: "#fff", textShadow: "0 4px 24px rgba(0,0,0,0.5)", margin: 0 }}>
+              {String(c.heading || "")}<br />
+              <em style={{ fontStyle: "italic", color: "#00BFFF" }}>{String(c.heading_accent || "")}</em>
+            </h2>
+          </div>
         </motion.div>
 
-        {/* Composed collage — corners slide in and drift with the scroll */}
-        <div className="relative mx-auto w-full" style={{ maxWidth: 460, aspectRatio: "10 / 12" }}>
-          {/* Top-left */}
-          <motion.div style={{ ...mobileCorner, top: "2%", left: "2%", x: mTlX, y: mTlY, opacity: mCornerOp }}>
-            <img src={img2.src} alt={img2.alt} style={imgStyle} />
-          </motion.div>
-
-          {/* Top-right */}
-          <motion.div style={{ ...mobileCorner, top: "2%", right: "2%", x: mTrX, y: mTrY, opacity: mCornerOp }}>
-            <img src={img4.src} alt={img4.alt} style={imgStyle} />
-          </motion.div>
-
-          {/* Bottom-left */}
-          <motion.div style={{ ...mobileCorner, bottom: "2%", left: "2%", x: mBlX, y: mBlY, opacity: mCornerOp }}>
-            <img src={img3.src} alt={img3.alt} style={imgStyle} />
-          </motion.div>
-
-          {/* Bottom-right */}
-          <motion.div style={{ ...mobileCorner, bottom: "2%", right: "2%", x: mBrX, y: mBrY, opacity: mCornerOp }}>
-            <img src={img5.src} alt={img5.alt} style={imgStyle} />
-          </motion.div>
-
-          {/* Centre hero */}
-          <motion.div
-            style={{
-              position: "absolute",
-              zIndex: 10,
-              width: "48%",
-              height: "52%",
-              left: "26%",
-              top: "24%",
-              borderRadius: "14px",
-              overflow: "hidden",
-              boxShadow: "0 24px 60px rgba(0,0,0,0.6)",
-              willChange: "transform",
-              scale: mHeroSc,
-              opacity: mHeroOp,
-            }}
-          >
-            <img src={img1.src} alt={img1.alt} style={imgStyle} />
-            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.3), transparent 55%)" }} />
-          </motion.div>
+        {/* Grid of 4 — each slides in from alternating sides */}
+        <div className="grid grid-cols-2 gap-1 mt-1">
+          {([img2, img3, img4, img5] as { src: string; alt: string }[]).map((img, i) => (
+            <motion.div
+              key={i}
+              className="overflow-hidden"
+              style={{ aspectRatio: "4/3" }}
+              initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30, y: 20 }}
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.55, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <motion.img
+                src={img.src}
+                alt={img.alt}
+                className="w-full h-full object-cover"
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.5 }}
+              />
+            </motion.div>
+          ))}
         </div>
       </section>
     );
@@ -196,7 +148,7 @@ export function GallerySection() {
       style={{ background: "#04090f", margin: 0, padding: 0 }}
       className="relative w-full select-none"
     >
-      <div ref={containerRef} style={{ height: "clamp(160vh, 180vh, 200vh)", position: "relative" }}>
+      <div ref={containerRef} style={{ height: "clamp(100vh, 105vh, 110vh)", position: "relative" }}>
         <div
           style={{
             position: "sticky",

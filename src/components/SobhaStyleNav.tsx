@@ -49,7 +49,9 @@ export function SobhaStyleNav() {
     <span className="absolute -bottom-1 left-0 w-full h-px bg-[#00BFFF] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
   );
 
-  const headerHeight = scrolled ? 72 : 104;
+  // Mobile header height (also used for the mobile drawer's top padding).
+  // Desktop uses taller heights via lg: classes on the bar itself.
+  const headerHeight = scrolled ? 58 : 74;
 
   return (
     <>
@@ -62,8 +64,9 @@ export function SobhaStyleNav() {
     >
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 md:px-12">
         <div
-          className="flex items-center justify-between transition-all duration-300"
-          style={{ height: headerHeight }}
+          className={`flex items-center justify-between transition-all duration-300 ${
+            scrolled ? "h-[58px] lg:h-[92px]" : "h-[74px] lg:h-[108px]"
+          }`}
         >
           {/* Left Nav — desktop only */}
           <nav className="hidden lg:flex items-center gap-10 flex-1">
@@ -86,10 +89,10 @@ export function SobhaStyleNav() {
               <img
                 src="/logo.png"
                 alt="TrustOn Developers"
-                className={`w-auto max-w-[68vw] object-contain group-hover:scale-105 transition-all duration-300 ${
+                className={`w-auto max-w-[60vw] object-contain group-hover:scale-105 transition-all duration-300 ${
                   scrolled
-                    ? "h-16 sm:h-16 lg:h-20"
-                    : "h-24 sm:h-24 lg:h-28"
+                    ? "h-12 lg:h-20"
+                    : "h-16 lg:h-28"
                 }`}
               />
             </Link>
