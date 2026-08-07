@@ -62,7 +62,7 @@ export function SobhaStyleNav() {
           : "bg-white/95 backdrop-blur-md border-b border-[#004aad]/5"
       }`}
     >
-      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 md:px-12">
+      <div className="mx-auto max-w-[1600px] px-6 sm:px-8 md:px-12">
         <div
           className={`flex items-center justify-between transition-all duration-300 ${
             scrolled ? "h-[60px] lg:h-[92px]" : "h-[76px] lg:h-[116px]"
