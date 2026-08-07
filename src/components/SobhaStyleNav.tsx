@@ -84,15 +84,15 @@ export function SobhaStyleNav() {
           </nav>
 
           {/* Logo — left-aligned on mobile, centered on desktop */}
-          <div className="flex-1 lg:flex-none flex justify-center items-center">
-            <Link to="/" className="flex items-center group shrink-0 py-3 lg:py-2">
+          <div className="flex-1 lg:flex-none flex justify-start lg:justify-center items-center">
+            <Link to="/" className="flex items-center group shrink-0 py-2 lg:py-1">
               <img
                 src="/logo-trimmed.png"
                 alt="TrustOn Developers"
-                className={`w-auto max-w-[75vw] object-contain group-hover:scale-105 transition-all duration-300 ${
+                className={`w-auto max-w-[65vw] lg:max-w-none object-contain group-hover:scale-105 transition-all duration-300 ${
                   scrolled
-                    ? "h-11 lg:h-12"
-                    : "h-14 lg:h-16"
+                    ? "h-10 lg:h-12"
+                    : "h-12 lg:h-16"
                 }`}
               />
             </Link>
