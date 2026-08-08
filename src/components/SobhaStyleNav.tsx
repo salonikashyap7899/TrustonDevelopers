@@ -62,7 +62,7 @@ export function SobhaStyleNav() {
           : "bg-white/95 backdrop-blur-md border-b border-[#004aad]/5"
       }`}
     >
-      <div className="mx-auto max-w-[1600px] px-6 sm:px-8 md:px-12">
+      <div className="mx-auto max-w-[1600px] px-3 sm:px-8 md:px-12">
         <div
           className={`flex items-center justify-between transition-all duration-300 ${
             scrolled ? "h-[60px] lg:h-[84px]" : "h-[80px] lg:h-[108px]"
@@ -89,7 +89,7 @@ export function SobhaStyleNav() {
               <img
                 src="/logo-trimmed.png"
                 alt="TrustOn Developers"
-                className={`w-auto max-w-[65vw] lg:max-w-none object-contain -translate-y-[26%] lg:-translate-y-[20%] group-hover:scale-105 transition-all duration-300 ${
+                className={`w-auto max-w-[70vw] lg:max-w-none object-contain -translate-y-[26%] lg:-translate-y-[30%] group-hover:scale-105 transition-all duration-300 ${
                   scrolled
                     ? "h-10 lg:h-12"
                     : "h-12 lg:h-16"
