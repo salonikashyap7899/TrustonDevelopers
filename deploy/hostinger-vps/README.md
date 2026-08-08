@@ -85,6 +85,12 @@ sudo systemctl restart nginx
 sudo systemctl enable nginx
 ```
 
+> **Important:** the config sets `client_max_body_size 200M;` so admin media
+> uploads work. If you set Nginx up before this line existed, your live config
+> may still cap uploads at 1M (Nginx default) and you'll get
+> **"413 Request Entity Too Large"** when uploading. See the Troubleshooting
+> section below to fix an already-running server.
+
 ---
 
 ## 6) (Optional) SSL with Certbot
@@ -128,6 +134,40 @@ sudo systemctl status nginx
 ---
 
 ## Troubleshooting
+
+**"413 Request Entity Too Large" when uploading images/videos in the admin panel:**
+
+This is Nginx rejecting the upload because it's larger than the allowed request
+body size. Raise the limit on the live server:
+
+```bash
+# 1) Open your site's Nginx config
+sudo nano /etc/nginx/conf.d/truston1.conf
+
+# 2) Inside the `server { ... }` block, add (or raise) this line:
+#        client_max_body_size 200M;
+#    (use 0 to remove the limit entirely)
+
+# 3) Test and reload — no downtime
+sudo nginx -t
+sudo systemctl reload nginx
+```
+
+If it still fails, a lower global limit in the main config may be overriding it —
+add the same line inside the `http { ... }` block of `/etc/nginx/nginx.conf`:
+
+```bash
+sudo nano /etc/nginx/nginx.conf
+#   http {
+#       ...
+#       client_max_body_size 200M;
+#   }
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+After reloading, re-try the upload in the admin panel (hard-refresh the page first).
+Very large videos are best uploaded straight into **Supabase → Storage → site-media**
+and then pasting the file's public URL into the admin field.
 
 **"This page didn't load" / blank page:**
 ```bash
