@@ -1493,6 +1493,16 @@ export const uploadMedia = createServerFn({ method: "POST" })
     const timestamp = new Date().toISOString().replace(/[^0-9]/g, "");
     const storagePath = `${timestamp}-${filename}`;
     const buffer = Buffer.from(data.base64, "base64");
+
+    // Ensure the media bucket exists — create it as public on first use so
+    // uploads don't fail with "Bucket not found" on a fresh Supabase project.
+    const { error: bucketErr } = await supabaseAdmin.storage.createBucket(MEDIA_BUCKET, {
+      public: true,
+    });
+    if (bucketErr && !/already exists|resource already exists/i.test(bucketErr.message)) {
+      console.warn("[uploadMedia] could not ensure media bucket:", bucketErr.message);
+    }
+
     const { error: uploadError } = await supabaseAdmin.storage
       .from(MEDIA_BUCKET)
       .upload(storagePath, buffer, { contentType: data.contentType, upsert: true });
