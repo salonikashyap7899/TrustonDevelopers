@@ -512,7 +512,24 @@ function PrimeEstateExtra() {
 
 function ProjectDetailPage() {
   const { slug } = Route.useParams();
-  const project = PROJECTS.find((p) => p.id === slug);
+  const projectsC = usePageContent("home.projects", { items: [] });
+  const baseProject = PROJECTS.find((p) => p.id === slug);
+  const cmsProject = Array.isArray(projectsC.items)
+    ? projectsC.items.find((item) => item && typeof item === "object" && ((item as { slug?: string }).slug === slug || (item as { id?: string }).id === slug)) as {
+        name?: string; status?: string; location?: string; total_plots?: string; starting_price?: string; image_url?: string;
+      } | undefined
+    : undefined;
+  const locationParts = String(cmsProject?.location || "").split(",").map((part) => part.trim()).filter(Boolean);
+  const project = baseProject && cmsProject ? {
+    ...baseProject,
+    name: cmsProject.name || baseProject.name,
+    city: locationParts[0] || baseProject.city,
+    status: cmsProject.status === "Ready to Move" || cmsProject.status === "Upcoming" || cmsProject.status === "Under Construction" ? cmsProject.status : baseProject.status,
+    startingPrice: cmsProject.starting_price || baseProject.startingPrice,
+    stat: cmsProject.starting_price || baseProject.stat,
+    units: cmsProject.total_plots || baseProject.units,
+    image: cmsProject.image_url || baseProject.image,
+  } : baseProject;
   const [activeImage, setActiveImage] = useState(0);
   const [formData, setFormData] = useState({ name: "", phone: "", message: "" });
 

@@ -26,9 +26,51 @@ const COUNTRIES = [
   { name: "Singapore", flag: "🇸🇬", count: 3, image: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=900&auto=format&fit=crop" },
 ];
 
-function countByCountry() {
+type CmsProject = {
+  slug?: string;
+  id?: string;
+  name?: string;
+  phase?: string;
+  status?: string;
+  location?: string;
+  total_plots?: string;
+  available?: string;
+  starting_price?: string;
+  image_url?: string;
+  video_url?: string;
+  badge?: string;
+};
+
+function mergeCmsProjects(items: unknown): typeof PROJECTS {
+  if (!Array.isArray(items)) return PROJECTS;
+  return PROJECTS.map((project) => {
+    const override = items.find((item): item is CmsProject => {
+      if (!item || typeof item !== "object") return false;
+      const candidate = item as CmsProject;
+      return candidate.slug === project.id || candidate.id === project.id;
+    });
+    if (!override) return project;
+    const locationParts = String(override.location || "").split(",").map((part) => part.trim()).filter(Boolean);
+    const status = override.status === "Ready to Move" || override.status === "Upcoming" || override.status === "Under Construction"
+      ? override.status
+      : project.status;
+    return {
+      ...project,
+      name: override.name || project.name,
+      status,
+      city: locationParts[0] || project.city,
+      image: override.image_url || project.image,
+      stat: override.starting_price || project.stat,
+      startingPrice: override.starting_price || project.startingPrice,
+      units: override.total_plots || project.units,
+      blurb: override.available ? `${override.available} available · ${project.blurb}` : project.blurb,
+    };
+  });
+}
+
+function countByCountry(projects: typeof PROJECTS) {
   const counts: Record<string, number> = {};
-  PROJECTS.forEach((p) => { counts[p.country] = (counts[p.country] || 0) + 1; });
+  projects.forEach((p) => { counts[p.country] = (counts[p.country] || 0) + 1; });
   return counts;
 }
 
@@ -83,6 +125,8 @@ function ProjectPage() {
     image_url: "https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?q=80&w=900&auto=format&fit=crop",
   });
 
+  const projectsC = usePageContent("home.projects", { items: [] });
+
   const ctaC = usePageContent("projects_page.cta", {
     heading: "Find your next",
     heading_em: "investment",
@@ -104,10 +148,11 @@ function ProjectPage() {
     { num: "04", title: "Handover", copy: "Full documentation, title transfer, and after-sales support, wherever you bought from." },
   ];
 
-  const counts = countByCountry();
+  const projects = mergeCmsProjects(projectsC.items);
+  const counts = countByCountry(projects);
   const countryKeys = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
 
-  const filtered = activeCountry === "All" ? PROJECTS : PROJECTS.filter((p) => p.country === activeCountry);
+  const filtered = activeCountry === "All" ? projects : projects.filter((p) => p.country === activeCountry);
 
   function handleSpotlight(name: string) {
     const map: Record<string, string> = { "United Kingdom": "UK" };
@@ -223,10 +268,10 @@ function ProjectPage() {
                   : "border-white/15 text-white/50 hover:border-[#00BFFF]/60 hover:text-white"
               }`}
             >
-              All <span className="text-[11px] font-bold opacity-60 ml-1">{PROJECTS.length}</span>
+              All <span className="text-[11px] font-bold opacity-60 ml-1">{projects.length}</span>
             </button>
             {countryKeys.map((c) => {
-              const proj = PROJECTS.find((p) => p.country === c);
+              const proj = projects.find((p) => p.country === c);
               return (
                 <button
                   key={c}
