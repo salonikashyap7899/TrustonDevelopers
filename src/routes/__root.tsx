@@ -15,6 +15,8 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { CursorGlow } from "@/components/CursorGlow";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 import { ConsultationModal } from "@/components/ConsultationModal";
+import { getSiteContentBlocks } from "@/lib/content.functions";
+import { PreloadedContentContext, type ContentBlock } from "@/hooks/usePageContent";
 import Lenis from "lenis";
 import { useEffect } from "react";
 
@@ -105,6 +107,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", href: "/favicon.png" },
     ],
   }),
+  // Load all site content on the server (service-role, bypasses RLS and does
+  // not depend on browser env) so saved admin edits render on every page load.
+  loader: async () => {
+    try {
+      const blocks = (await getSiteContentBlocks()) as Array<{ key?: string; data?: ContentBlock }>;
+      const content: Record<string, ContentBlock> = {};
+      for (const b of blocks) {
+        if (b?.key) content[b.key] = (b.data ?? {}) as ContentBlock;
+      }
+      return { content };
+    } catch {
+      return { content: {} as Record<string, ContentBlock> };
+    }
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -170,6 +186,7 @@ function useLenis(isAdmin: boolean) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { content } = Route.useLoaderData();
   const location = useLocation();
   const isAdmin = location.pathname.startsWith("/admin");
 
@@ -196,15 +213,17 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ScrollProgressBar />
-      <CursorGlow />
-      <SobhaStyleNav />
-      <main className="min-h-screen">
-        <Outlet />
-      </main>
-      <SiteFooter />
-      <WhatsAppButton />
-      <ConsultationModal />
+      <PreloadedContentContext.Provider value={content}>
+        <ScrollProgressBar />
+        <CursorGlow />
+        <SobhaStyleNav />
+        <main className="min-h-screen">
+          <Outlet />
+        </main>
+        <SiteFooter />
+        <WhatsAppButton />
+        <ConsultationModal />
+      </PreloadedContentContext.Provider>
     </QueryClientProvider>
   );
 }

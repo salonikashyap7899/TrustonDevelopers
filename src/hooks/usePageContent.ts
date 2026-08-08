@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
 export type ContentBlock = {
@@ -11,13 +11,26 @@ export type ContentBlock = {
   [k: string]: unknown;
 };
 
+// Content preloaded on the server (SSR) via the service-role client, keyed by
+// content key. This makes the live site render saved edits on every page load
+// even if the browser can't reach Supabase directly (e.g. missing client env
+// vars or RLS). The client hook below still layers realtime/polling on top for
+// instant live updates when the browser connection is available.
+export const PreloadedContentContext = createContext<Record<string, ContentBlock>>({});
+
 const POLL_INTERVAL = 30000; // Reduced polling frequency for better performance
 
 // Global cache to prevent duplicate subscriptions
 const subscriptionCache = new Map<string, Promise<void>>();
 
 export function usePageContent(key: string, fallback: ContentBlock = {}): ContentBlock {
-  const [data, setData] = useState<ContentBlock>(fallback);
+  // Seed from server-preloaded content so the DB value renders immediately
+  // (SSR + first client render), independent of the browser Supabase client.
+  const preloaded = useContext(PreloadedContentContext);
+  const [data, setData] = useState<ContentBlock>(() => ({
+    ...fallback,
+    ...(preloaded[key] as ContentBlock | undefined),
+  }));
   const cancelRef = useRef(false);
   const fallbackRef = useRef(fallback);
   fallbackRef.current = fallback;
