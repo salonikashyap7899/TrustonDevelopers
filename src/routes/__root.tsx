@@ -12,7 +12,6 @@ import { LuxeNav } from "@/components/LuxeNav";
 import { SobhaStyleNav } from "@/components/SobhaStyleNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { IntroScreen } from "@/components/IntroScreen";
 import { CursorGlow } from "@/components/CursorGlow";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 import { ConsultationModal } from "@/components/ConsultationModal";
@@ -199,7 +198,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <ScrollProgressBar />
       <CursorGlow />
-      <IntroScreen />
       <SobhaStyleNav />
       <main className="min-h-screen">
         <Outlet />
