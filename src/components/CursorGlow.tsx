@@ -122,7 +122,7 @@ export function CursorGlow() {
         aria-hidden
         className="pointer-events-none fixed top-0 left-0 z-[9985] hidden md:block w-[320px] h-[320px] rounded-full"
         style={{
-          background: "radial-gradient(circle, rgba(50, 100, 255, 0.08) 0%, transparent 75%)",
+          background: "radial-gradient(circle, rgba(50, 100, 255, 0.03) 0%, transparent 75%)",
           filter: "blur(30px)",
           willChange: "transform",
         }}

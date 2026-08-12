@@ -85,7 +85,7 @@ export function SobhaStyleHero({
             initial={{ opacity: 0, letterSpacing: "0.2em" }}
             animate={{ opacity: 1, letterSpacing: "0.5em" }}
             transition={{ duration: 2, delay: 0.2 }}
-            className="text-luxe-cyan text-[10px] md:text-xs uppercase font-medium mb-8 tracking-[0.6em] block"
+            className="text-[#004aad] text-[10px] md:text-xs uppercase font-medium mb-8 tracking-[0.6em] block"
           >
             TrustOn Luxury Real Estate
           </motion.span>

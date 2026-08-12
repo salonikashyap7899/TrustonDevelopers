@@ -63,7 +63,7 @@ function ConstructionBuildPage() {
   const testimonials = Array.isArray(testimonialsData.items) ? (testimonialsData.items as typeof DEFAULT_TESTIMONIALS) : DEFAULT_TESTIMONIALS;
 
   return (
-    <div className="bg-[#04090f] text-white overflow-x-hidden selection:bg-[#00BFFF] selection:text-[#04090f]">
+    <div className="bg-background text-[#0d1b2e] overflow-x-hidden selection:bg-[#004aad] selection:text-white">
       {/* Hero Section */}
       <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 z-0">
@@ -74,8 +74,8 @@ function ConstructionBuildPage() {
             loading="eager"
             style={{ filter: "brightness(0.25) saturate(0.7)" }}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#04090f]/60 via-transparent to-[#04090f]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#04090f]/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0d1b2e]/60 via-transparent to-[#0d1b2e]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0d1b2e]/40 to-transparent" />
         </div>
         <Section3DBackground opacity={0.08} />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
@@ -91,10 +91,10 @@ function ConstructionBuildPage() {
                 {String(hero.subtitle || "Quality construction where architectural dreams become tangible reality.")}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center">
-                <Link to="/contact" className="px-8 sm:px-10 py-4 sm:py-5 bg-[#00BFFF] text-[#04090f] text-xs font-bold uppercase tracking-[0.2em] rounded-full hover:scale-105 transition-all">
+                <Link to="/contact" className="px-8 sm:px-10 py-4 sm:py-5 bg-[#004aad] text-white hover:bg-[#003a8a] text-xs font-bold uppercase tracking-[0.2em] rounded-full hover:scale-105 transition-all">
                   Start Your Build
                 </Link>
-                <Link to="/contact" className="px-8 sm:px-10 py-4 sm:py-5 border-2 border-white/20 text-white text-xs font-bold uppercase tracking-[0.2em] rounded-full hover:border-[#00BFFF] hover:text-[#00BFFF] transition-all">
+                <Link to="/contact" className="px-8 sm:px-10 py-4 sm:py-5 border-2 border-white/20 text-white text-xs font-bold uppercase tracking-[0.2em] rounded-full hover:border-white hover:bg-white/10 transition-all">
                   Schedule Consultation
                 </Link>
               </div>
@@ -104,14 +104,14 @@ function ConstructionBuildPage() {
       </section>
 
       {/* Expertise Section */}
-      <section className="py-20 sm:py-32 px-4 sm:px-6">
+      <section className="py-20 sm:py-32 px-4 sm:px-6 bg-[#f4f7fc]">
         <div className="max-w-7xl mx-auto">
           <Reveal>
             <div className="text-center mb-12 sm:mb-20">
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-white mb-6">
-                {String(main.section_1_title || "Built with")} <em className="text-[#00BFFF] italic">{String(main.section_1_accent || "Precision")}</em>
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#0d1b2e] mb-6">
+                {String(main.section_1_title || "Built with")} <em className="text-[#004aad] italic">{String(main.section_1_accent || "Precision")}</em>
               </h2>
-              <p className="text-white/40 max-w-2xl mx-auto text-base sm:text-lg font-light">
+              <p className="text-[#0d1b2e]/60 max-w-2xl mx-auto text-base sm:text-lg font-light">
                 {String(main.section_1_body || "We combine traditional craftsmanship with modern engineering.")}
               </p>
             </div>
@@ -119,11 +119,11 @@ function ConstructionBuildPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {constructionFeatures.map((feature, i) => (
               <Reveal key={i} delay={i * 0.1}>
-                <div className="bg-[#060c16] border border-white/5 p-8 sm:p-10 rounded-3xl group hover:border-[#00BFFF]/30 transition-all h-full">
-                  <h3 className="font-serif text-xl sm:text-2xl text-white mb-4 group-hover:text-[#00BFFF] transition-colors">
+                <div className="bg-white border border-black/8 shadow-sm p-8 sm:p-10 rounded-3xl group hover:border-[#004aad]/25 transition-all h-full">
+                  <h3 className="font-serif text-xl sm:text-2xl text-[#0d1b2e] mb-4 group-hover:text-[#004aad] transition-colors">
                     {feature.title}
                   </h3>
-                  <p className="text-white/45 text-sm leading-relaxed">{feature.desc}</p>
+                  <p className="text-[#0d1b2e]/60 text-sm leading-relaxed">{feature.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -132,14 +132,14 @@ function ConstructionBuildPage() {
       </section>
 
       {/* Build Process */}
-      <section className="py-20 sm:py-32 px-4 sm:px-6 bg-[#060c16]">
+      <section className="py-20 sm:py-32 px-4 sm:px-6 bg-[#f0f5fb]">
         <div className="max-w-7xl mx-auto">
           <Reveal>
             <div className="text-center mb-12 sm:mb-20">
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-white mb-6">
-                {String(main.section_2_title || "The Build")} <em className="text-[#00BFFF] italic">{String(main.section_2_accent || "Process")}</em>
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#0d1b2e] mb-6">
+                {String(main.section_2_title || "The Build")} <em className="text-[#004aad] italic">{String(main.section_2_accent || "Process")}</em>
               </h2>
-              <p className="text-white/40 max-w-2xl mx-auto text-base sm:text-lg font-light">
+              <p className="text-[#0d1b2e]/60 max-w-2xl mx-auto text-base sm:text-lg font-light">
                 {String(main.section_2_body || "From breaking ground to the final polish, our process is structured for quality and clarity.")}
               </p>
             </div>
@@ -148,9 +148,9 @@ function ConstructionBuildPage() {
             {processSteps.map((step, i) => (
               <Reveal key={i} delay={i * 0.1}>
                 <div className="text-center">
-                  <div className="font-serif text-5xl sm:text-6xl text-[#00BFFF] mb-4 sm:mb-6">{step.num}</div>
-                  <h4 className="font-serif text-lg sm:text-xl text-white mb-3 sm:mb-4">{step.title}</h4>
-                  <p className="text-white/40 text-sm leading-relaxed">{step.desc}</p>
+                  <div className="font-serif text-5xl sm:text-6xl text-[#004aad] mb-4 sm:mb-6">{step.num}</div>
+                  <h4 className="font-serif text-lg sm:text-xl text-[#0d1b2e] mb-3 sm:mb-4">{step.title}</h4>
+                  <p className="text-[#0d1b2e]/60 text-sm leading-relaxed">{step.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -159,21 +159,21 @@ function ConstructionBuildPage() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-20 sm:py-32 px-4 sm:px-6">
+      <section className="py-20 sm:py-32 px-4 sm:px-6 bg-white">
         <div className="max-w-7xl mx-auto">
           <Reveal>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-white mb-12 sm:mb-20 text-center">
-              What Homeowners <em className="text-[#00BFFF] italic">Say</em>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#0d1b2e] mb-12 sm:mb-20 text-center">
+              What Homeowners <em className="text-[#004aad] italic">Say</em>
             </h2>
           </Reveal>
           <div className="grid sm:grid-cols-2 gap-6 sm:gap-8">
             {testimonials.map((t, i) => (
               <Reveal key={i} delay={i * 0.1}>
-                <div className="bg-[#060c16] border-l-4 border-[#00BFFF] p-8 sm:p-10 rounded-2xl">
-                  <p className="text-white/60 italic text-base sm:text-lg leading-relaxed mb-6 sm:mb-8">"{t.quote}"</p>
+                <div className="bg-[#f4f7fc] border-l-4 border-[#004aad] p-8 sm:p-10 rounded-2xl">
+                  <p className="text-[#0d1b2e]/60 italic text-base sm:text-lg leading-relaxed mb-6 sm:mb-8">"{t.quote}"</p>
                   <div>
-                    <p className="text-white font-bold">{t.author}</p>
-                    <p className="text-[#00BFFF] text-xs uppercase tracking-widest mt-1">{t.role}</p>
+                    <p className="text-[#0d1b2e] font-bold">{t.author}</p>
+                    <p className="text-[#004aad] text-xs uppercase tracking-widest mt-1">{t.role}</p>
                   </div>
                 </div>
               </Reveal>
@@ -183,16 +183,16 @@ function ConstructionBuildPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 sm:py-32 px-4 sm:px-6 text-center">
+      <section className="py-20 sm:py-32 px-4 sm:px-6 text-center bg-[#f0f5fb]">
         <Reveal>
           <div className="max-w-4xl mx-auto">
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl mb-6 sm:mb-8">
-              {String(main.cta_title || "Build Your")} <em className="text-[#00BFFF] italic">{String(main.cta_accent || "Legacy")}</em>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl mb-6 sm:mb-8 text-[#0d1b2e]">
+              {String(main.cta_title || "Build Your")} <em className="text-[#004aad] italic">{String(main.cta_accent || "Legacy")}</em>
             </h2>
-            <p className="text-white/50 text-base sm:text-lg mb-10 sm:mb-12">
+            <p className="text-[#0d1b2e]/60 text-base sm:text-lg mb-10 sm:mb-12">
               {String(main.cta_body || "Ready to turn your architectural vision into reality? Connect with our construction team for a detailed project consultation and quote.")}
             </p>
-            <Link to="/contact" className="px-10 sm:px-12 py-4 sm:py-5 bg-[#00BFFF] text-[#04090f] text-xs font-bold uppercase tracking-[0.2em] rounded-full hover:scale-105 transition-all inline-block">
+            <Link to="/contact" className="px-10 sm:px-12 py-4 sm:py-5 bg-[#004aad] text-white hover:bg-[#003a8a] text-xs font-bold uppercase tracking-[0.2em] rounded-full hover:scale-105 transition-all inline-block">
               Get a Construction Quote
             </Link>
           </div>

@@ -96,10 +96,10 @@ function SitePlanMap({ visible, selectedId, onSelect }: { visible: Plot[]; selec
   const W = PX * 2 + COLS * CW + (COLS - 1) * GAP;
   const H = PY * 2 + rows * CH + (rows > 1 ? (rows - 1) * ROAD : 0) + 40;
 
-  const statusFill   = (s: string) => s === "available" ? "rgba(0,191,255,0.10)" : s === "reserved" ? "rgba(212,169,106,0.12)" : "rgba(255,255,255,0.03)";
-  const statusStroke = (s: string) => s === "available" ? "rgba(0,191,255,0.35)" : s === "reserved" ? "rgba(212,169,106,0.4)"  : "rgba(255,255,255,0.1)";
-  const tabFill      = (s: string) => s === "available" ? "#00BFFF" : s === "reserved" ? "#d4a96a" : "rgba(255,255,255,0.2)";
-  const textFill     = (s: string) => s === "available" ? "rgba(0,191,255,0.5)" : s === "reserved" ? "rgba(212,169,106,0.5)" : "rgba(255,255,255,0.2)";
+  const statusFill   = (s: string) => s === "available" ? "rgba(0,74,173,0.06)" : s === "reserved" ? "rgba(212,169,106,0.12)" : "rgba(13,27,46,0.03)";
+  const statusStroke = (s: string) => s === "available" ? "rgba(0,74,173,0.35)" : s === "reserved" ? "rgba(212,169,106,0.4)"  : "rgba(13,27,46,0.1)";
+  const tabFill      = (s: string) => s === "available" ? "#004aad" : s === "reserved" ? "#d4a96a" : "rgba(13,27,46,0.2)";
+  const textFill     = (s: string) => s === "available" ? "rgba(0,74,173,0.7)" : s === "reserved" ? "rgba(212,169,106,0.8)" : "rgba(13,27,46,0.4)";
 
   const items: { plot: Plot; x: number; y: number }[] = [];
   let col = 0, row = 0;
@@ -114,28 +114,28 @@ function SitePlanMap({ visible, selectedId, onSelect }: { visible: Plot[]; selec
 
   if (visible.length === 0) {
     return (
-      <div style={{ border: "0.5px solid rgba(0,191,255,0.12)", borderRadius: 8, background: "#030810", padding: "60px 24px", textAlign: "center" }}>
-        <p style={{ fontFamily: "serif", fontSize: 20, color: "rgba(255,255,255,0.25)", marginBottom: 8 }}>No plots match these filters</p>
-        <p style={{ fontSize: 13, color: "rgba(255,255,255,0.2)" }}>Try adjusting the project, type, status, or price range above.</p>
+      <div style={{ border: "0.5px solid rgba(0,74,173,0.15)", borderRadius: 8, background: "#ffffff", padding: "60px 24px", textAlign: "center" }}>
+        <p style={{ fontFamily: "serif", fontSize: 20, color: "rgba(13,27,46,0.6)", marginBottom: 8 }}>No plots match these filters</p>
+        <p style={{ fontSize: 13, color: "rgba(13,27,46,0.4)" }}>Try adjusting the project, type, status, or price range above.</p>
       </div>
     );
   }
 
   return (
-    <div style={{ position: "relative", borderRadius: 8, overflow: "hidden", border: "0.5px solid rgba(0,191,255,0.15)", background: "#030810" }}>
+    <div style={{ position: "relative", borderRadius: 8, overflow: "hidden", border: "0.5px solid rgba(0,74,173,0.15)", background: "#ffffff" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", position: "absolute", top: 12, left: 16, right: 16, zIndex: 10, pointerEvents: "none" }}>
-        <span style={{ background: "rgba(3,8,16,0.85)", border: "0.5px solid rgba(0,191,255,0.2)", borderRadius: 999, padding: "5px 12px", fontSize: 11, color: "#e5e0d8", display: "flex", gap: 6, alignItems: "center" }}>
-          <span style={{ fontFamily: "monospace", color: "#00BFFF", fontWeight: 600 }}>{visible.length}</span> plots shown
+        <span style={{ background: "rgba(255,255,255,0.9)", border: "0.5px solid rgba(0,74,173,0.2)", borderRadius: 999, padding: "5px 12px", fontSize: 11, color: "#0d1b2e", display: "flex", gap: 6, alignItems: "center" }}>
+          <span style={{ fontFamily: "monospace", color: "#004aad", fontWeight: 600 }}>{visible.length}</span> plots shown
         </span>
-        <span style={{ background: "rgba(3,8,16,0.85)", border: "0.5px solid rgba(0,191,255,0.2)", borderRadius: 999, width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "#00BFFF" }}>N</span>
+        <span style={{ background: "rgba(255,255,255,0.9)", border: "0.5px solid rgba(0,74,173,0.2)", borderRadius: 999, width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "#004aad" }}>N</span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ display: "block" }}>
-        <rect x={0} y={0} width={W} height={H} fill="#030810" />
-        <rect x={14} y={14} width={W - 28} height={H - 28} fill="none" stroke="rgba(0,191,255,0.07)" strokeWidth={1} strokeDasharray="2 6" rx={3} />
+        <rect x={0} y={0} width={W} height={H} fill="#ffffff" />
+        <rect x={14} y={14} width={W - 28} height={H - 28} fill="none" stroke="rgba(0,74,173,0.15)" strokeWidth={1} strokeDasharray="2 6" rx={3} />
         {roadRows.map((ry, i) => (
           <g key={i}>
-            <rect x={0} y={ry} width={W} height={ROAD} fill="rgba(0,191,255,0.04)" />
-            <line x1={0} y1={ry + ROAD / 2} x2={W} y2={ry + ROAD / 2} stroke="rgba(0,191,255,0.07)" strokeWidth={1} strokeDasharray="8 6" />
+            <rect x={0} y={ry} width={W} height={ROAD} fill="rgba(0,74,173,0.04)" />
+            <line x1={0} y1={ry + ROAD / 2} x2={W} y2={ry + ROAD / 2} stroke="rgba(0,74,173,0.1)" strokeWidth={1} strokeDasharray="8 6" />
           </g>
         ))}
         {items.map(({ plot: p, x, y }) => {
@@ -143,20 +143,20 @@ function SitePlanMap({ visible, selectedId, onSelect }: { visible: Plot[]; selec
           const isSold = p.status === "sold";
           return (
             <g key={p.id} onClick={() => !isSold && onSelect(p)} style={{ cursor: isSold ? "not-allowed" : "pointer" }}>
-              <rect x={x} y={y} width={CW} height={CH} rx={3} fill={isSelected ? "rgba(0,191,255,0.18)" : statusFill(p.status)} stroke={isSelected ? "#00BFFF" : statusStroke(p.status)} strokeWidth={isSelected ? 1.5 : 0.5} />
+              <rect x={x} y={y} width={CW} height={CH} rx={3} fill={isSelected ? "rgba(0,74,173,0.15)" : statusFill(p.status)} stroke={isSelected ? "#004aad" : statusStroke(p.status)} strokeWidth={isSelected ? 1.5 : 0.5} />
               <rect x={x} y={y} width={CW} height={4} rx={2} fill={tabFill(p.status)} opacity={0.9} />
-              <text x={x + 10} y={y + 22} fontFamily="monospace" fontSize={11} fill={isSold ? "rgba(255,255,255,0.2)" : "#e8e3da"} fontWeight={600}>{p.id}</text>
-              <text x={x + 10} y={y + 40} fontFamily="Inter,sans-serif" fontSize={9} fill="rgba(255,255,255,0.22)">{p.project}</text>
-              <text x={x + 10} y={y + CH - 24} fontFamily="Inter,sans-serif" fontSize={8} fill="rgba(255,255,255,0.3)" style={{ textTransform: "uppercase", letterSpacing: "0.05em" }}>{p.areaSqFt} sq ft</text>
+              <text x={x + 10} y={y + 22} fontFamily="monospace" fontSize={11} fill={isSold ? "rgba(13,27,46,0.3)" : "#0d1b2e"} fontWeight={600}>{p.id}</text>
+              <text x={x + 10} y={y + 40} fontFamily="Inter,sans-serif" fontSize={9} fill="rgba(13,27,46,0.45)">{p.project}</text>
+              <text x={x + 10} y={y + CH - 24} fontFamily="Inter,sans-serif" fontSize={8} fill="rgba(13,27,46,0.5)" style={{ textTransform: "uppercase", letterSpacing: "0.05em" }}>{p.areaSqFt} sq ft</text>
               <text x={x + 10} y={y + CH - 10} fontFamily="Inter,sans-serif" fontSize={8} fill={textFill(p.status)} style={{ textTransform: "uppercase", letterSpacing: "0.04em" }}>{p.status}</text>
-              {isSold && <rect x={x} y={y} width={CW} height={CH} fill="rgba(3,8,16,0.5)" rx={3} />}
+              {isSold && <rect x={x} y={y} width={CW} height={CH} fill="rgba(255,255,255,0.5)" rx={3} />}
             </g>
           );
         })}
       </svg>
       <div style={{ display: "flex", justifyContent: "center", padding: "10px 0 14px", gap: 20, flexWrap: "wrap" }}>
-        {([["#00BFFF", "Available"], ["#d4a96a", "Reserved"], ["rgba(255,255,255,0.25)", "Sold"]] as const).map(([color, label]) => (
-          <span key={label} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "rgba(255,255,255,0.4)" }}>
+        {([["#004aad", "Available"], ["#d4a96a", "Reserved"], ["rgba(13,27,46,0.25)", "Sold"]] as const).map(([color, label]) => (
+          <span key={label} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "rgba(13,27,46,0.6)" }}>
             <span style={{ width: 7, height: 7, borderRadius: "50%", background: color, display: "inline-block" }} />
             {label}
           </span>
@@ -173,20 +173,20 @@ function PlotDrawer({ plot, onClose }: { plot: Plot | null; onClose: () => void 
       <AnimatePresence>
         {plot && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            onClick={onClose} style={{ position: "fixed", inset: 0, background: "rgba(3,7,18,0.55)", zIndex: 90 }} />
+            onClick={onClose} style={{ position: "fixed", inset: 0, background: "rgba(13,27,46,0.45)", zIndex: 90 }} />
         )}
       </AnimatePresence>
       <AnimatePresence>
         {plot && (
           <motion.div initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 30, stiffness: 300 }}
-            style={{ position: "fixed", top: 0, right: 0, height: "100%", width: "min(420px, 92vw)", background: "#050a12", borderLeft: "0.5px solid rgba(0,191,255,0.15)", zIndex: 91, padding: "28px 28px 40px", overflowY: "auto" }}>
-            <button onClick={onClose} style={{ width: 32, height: 32, border: "0.5px solid rgba(255,255,255,0.12)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", marginBottom: 24, fontSize: 14, background: "transparent", color: "rgba(255,255,255,0.5)" }}>✕</button>
-            <p style={{ fontSize: 10, textTransform: "uppercase", letterSpacing: "0.1em", color: "#00BFFF", marginBottom: 4 }}>{plot.tag}</p>
-            <h3 style={{ fontFamily: "serif", fontSize: 28, fontWeight: 400, color: "#e8e3da", marginBottom: 2 }}>Plot {plot.id}</h3>
-            <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", marginBottom: 4 }}>{plot.project}</p>
-            <p style={{ fontSize: 12, color: "rgba(255,255,255,0.25)", marginBottom: 24 }}>{plot.phase}</p>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, borderTop: "0.5px solid rgba(255,255,255,0.07)", borderBottom: "0.5px solid rgba(255,255,255,0.07)", padding: "20px 0", marginBottom: 20 }}>
+            style={{ position: "fixed", top: 0, right: 0, height: "100%", width: "min(420px, 92vw)", background: "#ffffff", borderLeft: "0.5px solid rgba(0,74,173,0.15)", zIndex: 91, padding: "28px 28px 40px", overflowY: "auto", boxShadow: "-10px 0 40px rgba(0,0,0,0.08)" }}>
+            <button onClick={onClose} style={{ width: 32, height: 32, border: "0.5px solid rgba(13,27,46,0.12)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", marginBottom: 24, fontSize: 14, background: "transparent", color: "rgba(13,27,46,0.6)" }}>✕</button>
+            <p style={{ fontSize: 10, textTransform: "uppercase", letterSpacing: "0.1em", color: "#004aad", marginBottom: 4 }}>{plot.tag}</p>
+            <h3 style={{ fontFamily: "serif", fontSize: 28, fontWeight: 400, color: "#0d1b2e", marginBottom: 2 }}>Plot {plot.id}</h3>
+            <p style={{ fontSize: 13, color: "rgba(13,27,46,0.6)", marginBottom: 4 }}>{plot.project}</p>
+            <p style={{ fontSize: 12, color: "rgba(13,27,46,0.45)", marginBottom: 24 }}>{plot.phase}</p>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, borderTop: "0.5px solid rgba(13,27,46,0.08)", borderBottom: "0.5px solid rgba(13,27,46,0.08)", padding: "20px 0", marginBottom: 20 }}>
               {[
                 { k: "Area",       v: `${plot.areaSqFt} sq ft` },
                 { k: "Dimensions", v: plot.dim },
@@ -194,22 +194,22 @@ function PlotDrawer({ plot, onClose }: { plot: Plot | null; onClose: () => void 
                 { k: "Road Width", v: plot.road },
               ].map(({ k, v }) => (
                 <div key={k}>
-                  <p style={{ fontFamily: "monospace", fontSize: 14, color: "#e8e3da", marginBottom: 3 }}>{v}</p>
-                  <p style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", textTransform: "uppercase", letterSpacing: "0.06em" }}>{k}</p>
+                  <p style={{ fontFamily: "monospace", fontSize: 14, color: "#0d1b2e", marginBottom: 3 }}>{v}</p>
+                  <p style={{ fontSize: 10, color: "rgba(13,27,46,0.5)", textTransform: "uppercase", letterSpacing: "0.06em" }}>{k}</p>
                 </div>
               ))}
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 24 }}>
-              <span style={{ fontFamily: "serif", fontSize: 34, fontWeight: 400, color: plot.status === "sold" ? "rgba(255,255,255,0.3)" : "#00BFFF" }}>
+              <span style={{ fontFamily: "serif", fontSize: 34, fontWeight: 400, color: plot.status === "sold" ? "rgba(13,27,46,0.4)" : "#004aad" }}>
                 {plot.status === "sold" ? "Sold" : plot.price}
               </span>
-              <span style={{ fontSize: 12, color: "rgba(255,255,255,0.35)" }}>{plot.per}</span>
+              <span style={{ fontSize: 12, color: "rgba(13,27,46,0.55)" }}>{plot.per}</span>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <a href="tel:+919616061166" style={{ textAlign: "center", padding: "13px", borderRadius: 4, fontSize: 13, fontWeight: 600, background: plot.status === "sold" ? "rgba(255,255,255,0.05)" : "#00BFFF", color: plot.status === "sold" ? "rgba(255,255,255,0.2)" : "#04090f", pointerEvents: plot.status === "sold" ? "none" : "auto", textDecoration: "none", display: "block" }}>
+              <a href="tel:+919616061166" style={{ textAlign: "center", padding: "13px", borderRadius: 4, fontSize: 13, fontWeight: 600, background: plot.status === "sold" ? "rgba(13,27,46,0.05)" : "#004aad", color: plot.status === "sold" ? "rgba(13,27,46,0.4)" : "#ffffff", pointerEvents: plot.status === "sold" ? "none" : "auto", textDecoration: "none", display: "block" }}>
                 {plot.status === "sold" ? "This plot is sold" : "Enquire Now →"}
               </a>
-              <a href={`https://wa.me/919616061166?text=Hi%2C%20I%20am%20interested%20in%20Plot%20${plot.id}%20(${encodeURIComponent(plot.project)})%20at%20TrustOn.`} target="_blank" rel="noopener noreferrer" style={{ textAlign: "center", padding: "13px", borderRadius: 4, fontSize: 13, border: "0.5px solid rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.6)", textDecoration: "none", display: "block" }}>
+              <a href={`https://wa.me/919616061166?text=Hi%2C%20I%20am%20interested%20in%20Plot%20${plot.id}%20(${encodeURIComponent(plot.project)})%20at%20TrustOn.`} target="_blank" rel="noopener noreferrer" style={{ textAlign: "center", padding: "13px", borderRadius: 4, fontSize: 13, border: "0.5px solid rgba(0,74,173,0.25)", color: "rgba(0,74,173,0.8)", textDecoration: "none", display: "block", background: "rgba(0,74,173,0.03)" }}>
                 Message on WhatsApp
               </a>
             </div>
@@ -241,30 +241,30 @@ function ProjectSelector({
         onClick={() => setOpen((v) => !v)}
         style={{
           display: "flex", alignItems: "center", gap: 10, padding: "9px 16px",
-          background: active === "All Projects" ? "rgba(0,191,255,0.06)" : "rgba(0,191,255,0.12)",
-          border: `0.5px solid ${active === "All Projects" ? "rgba(0,191,255,0.2)" : "rgba(0,191,255,0.5)"}`,
-          borderRadius: 8, cursor: "pointer", color: "#e8e3da", fontFamily: "inherit",
+          background: active === "All Projects" ? "rgba(0,74,173,0.04)" : "rgba(0,74,173,0.1)",
+          border: `0.5px solid ${active === "All Projects" ? "rgba(0,74,173,0.2)" : "rgba(0,74,173,0.4)"}`,
+          borderRadius: 8, cursor: "pointer", color: "#0d1b2e", fontFamily: "inherit",
           fontSize: 13, fontWeight: active === "All Projects" ? 400 : 600, minWidth: 180,
           justifyContent: "space-between",
         }}
       >
         <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span style={{ width: 7, height: 7, borderRadius: "50%", background: active === "All Projects" ? "rgba(0,191,255,0.4)" : "#00BFFF", display: "inline-block", flexShrink: 0 }} />
+          <span style={{ width: 7, height: 7, borderRadius: "50%", background: active === "All Projects" ? "rgba(0,74,173,0.4)" : "#004aad", display: "inline-block", flexShrink: 0 }} />
           {active}
         </span>
-        <span style={{ fontSize: 10, color: "rgba(0,191,255,0.6)", transition: "transform .18s", transform: open ? "rotate(180deg)" : "none", display: "inline-block" }}>▾</span>
+        <span style={{ fontSize: 10, color: "rgba(0,74,173,0.6)", transition: "transform .18s", transform: open ? "rotate(180deg)" : "none", display: "inline-block" }}>▾</span>
       </button>
       <AnimatePresence>
         {open && (
           <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.15 }}
-            style={{ position: "absolute", top: "calc(100% + 6px)", left: 0, minWidth: "100%", background: "#060c16", border: "0.5px solid rgba(0,191,255,0.2)", borderRadius: 8, zIndex: 50, overflow: "hidden", boxShadow: "0 16px 48px rgba(0,0,0,0.6)" }}>
+            style={{ position: "absolute", top: "calc(100% + 6px)", left: 0, minWidth: "100%", background: "#ffffff", border: "0.5px solid rgba(0,74,173,0.2)", borderRadius: 8, zIndex: 50, overflow: "hidden", boxShadow: "0 16px 48px rgba(0,0,0,0.1)" }}>
             {["All Projects", ...projects].map((p) => (
               <button key={p} onClick={() => { onChange(p); setOpen(false); }}
-                style={{ width: "100%", display: "flex", alignItems: "center", gap: 10, padding: "10px 16px", background: "none", border: "none", cursor: "pointer", fontSize: 13, color: p === active ? "#00BFFF" : "rgba(232,227,218,0.7)", fontFamily: "inherit", textAlign: "left", borderBottom: "0.5px solid rgba(255,255,255,0.04)", fontWeight: p === active ? 600 : 400, transition: "background .1s" }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(0,191,255,0.08)"; }}
+                style={{ width: "100%", display: "flex", alignItems: "center", gap: 10, padding: "10px 16px", background: "none", border: "none", cursor: "pointer", fontSize: 13, color: p === active ? "#004aad" : "rgba(13,27,46,0.7)", fontFamily: "inherit", textAlign: "left", borderBottom: "0.5px solid rgba(13,27,46,0.06)", fontWeight: p === active ? 600 : 400, transition: "background .1s" }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(0,74,173,0.06)"; }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "transparent"; }}
               >
-                <span style={{ width: 6, height: 6, borderRadius: "50%", background: p === active ? "#00BFFF" : "rgba(255,255,255,0.15)", display: "inline-block", flexShrink: 0 }} />
+                <span style={{ width: 6, height: 6, borderRadius: "50%", background: p === active ? "#004aad" : "rgba(13,27,46,0.15)", display: "inline-block", flexShrink: 0 }} />
                 {p}
               </button>
             ))}
@@ -278,9 +278,9 @@ function ProjectSelector({
 // ─── Active Filter Pill ───────────────────────────────────────────────────────
 function FilterPill({ label, onRemove }: { label: string; onRemove: () => void }) {
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "4px 10px 4px 12px", background: "rgba(0,191,255,0.1)", border: "0.5px solid rgba(0,191,255,0.3)", borderRadius: 999, fontSize: 11, color: "#00BFFF" }}>
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "4px 10px 4px 12px", background: "rgba(0,74,173,0.08)", border: "0.5px solid rgba(0,74,173,0.25)", borderRadius: 999, fontSize: 11, color: "#004aad" }}>
       {label}
-      <button onClick={onRemove} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(0,191,255,0.6)", fontSize: 13, lineHeight: 1, padding: 0, display: "flex" }}>×</button>
+      <button onClick={onRemove} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(0,74,173,0.6)", fontSize: 13, lineHeight: 1, padding: 0, display: "flex" }}>×</button>
     </span>
   );
 }
@@ -356,33 +356,33 @@ function PlotSellingPage() {
   const totalAvailable = filteredPlots.filter((p) => p.status === "available").length;
 
   return (
-    <div style={{ background: "#04090f", color: "#e8e3da", minHeight: "100vh", overflowX: "hidden", fontFamily: "Inter, sans-serif" }}>
+    <div style={{ background: "#f4f7fc", color: "#0d1b2e", minHeight: "100vh", overflowX: "hidden", fontFamily: "Inter, sans-serif" }}>
       <style>{`
-        .ps-btn-primary { background: #00BFFF; color: #04090f; padding: 13px 22px; border-radius: 4px; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; transition: opacity .2s; }
+        .ps-btn-primary { background: #004aad; color: #ffffff; padding: 13px 22px; border-radius: 4px; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; transition: opacity .2s; }
         .ps-btn-primary:hover { opacity: 0.88; }
-        .ps-btn-ghost { border: 0.5px solid rgba(255,255,255,0.15); padding: 13px 22px; border-radius: 4px; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.6); text-decoration: none; transition: border-color .2s, color .2s; }
-        .ps-btn-ghost:hover { border-color: #00BFFF; color: #00BFFF; }
-        .ps-chip { font-size: 12px; padding: 7px 15px; border: 0.5px solid rgba(255,255,255,0.1); border-radius: 999px; color: rgba(255,255,255,0.4); cursor: pointer; transition: all .15s ease; background: transparent; font-family: inherit; white-space: nowrap; }
-        .ps-chip.active { background: #00BFFF; color: #04090f; border-color: #00BFFF; font-weight: 600; }
-        .ps-chip:hover:not(.active) { border-color: rgba(0,191,255,0.4); color: rgba(0,191,255,0.8); }
-        .ps-chip.status-available.active { background: rgba(0,191,255,0.15); color: #00BFFF; border-color: rgba(0,191,255,0.5); }
-        .ps-chip.status-reserved.active  { background: rgba(212,169,106,0.15); color: #d4a96a; border-color: rgba(212,169,106,0.5); }
-        .ps-chip.status-sold.active      { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5); border-color: rgba(255,255,255,0.25); }
-        .ps-select { background: #060c16; border: 0.5px solid rgba(255,255,255,0.12); color: #e8e3da; padding: 7px 28px 7px 12px; border-radius: 8px; font-size: 12px; font-family: inherit; cursor: pointer; outline: none; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='rgba(0,191,255,0.5)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; transition: border-color .15s; }
-        .ps-select:hover, .ps-select:focus { border-color: rgba(0,191,255,0.4); }
-        .ps-select option { background: #060c16; }
-        .ps-process-item { display: grid; grid-template-columns: 64px 1fr; gap: 20px; padding: 26px 0; border-top: 0.5px solid rgba(255,255,255,0.06); }
-        .ps-process-item:last-child { border-bottom: 0.5px solid rgba(255,255,255,0.06); }
+        .ps-btn-ghost { border: 0.5px solid rgba(0,74,173,0.25); padding: 13px 22px; border-radius: 4px; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; color: rgba(13,27,46,0.6); text-decoration: none; transition: border-color .2s, color .2s; }
+        .ps-btn-ghost:hover { border-color: #004aad; color: #004aad; }
+        .ps-chip { font-size: 12px; padding: 7px 15px; border: 0.5px solid rgba(13,27,46,0.1); border-radius: 999px; color: rgba(13,27,46,0.6); cursor: pointer; transition: all .15s ease; background: transparent; font-family: inherit; white-space: nowrap; }
+        .ps-chip.active { background: #004aad; color: #ffffff; border-color: #004aad; font-weight: 600; }
+        .ps-chip:hover:not(.active) { border-color: rgba(0,74,173,0.4); color: rgba(0,74,173,0.9); }
+        .ps-chip.status-available.active { background: rgba(0,74,173,0.1); color: #004aad; border-color: rgba(0,74,173,0.4); }
+        .ps-chip.status-reserved.active  { background: rgba(212,169,106,0.15); color: #c29555; border-color: rgba(212,169,106,0.5); }
+        .ps-chip.status-sold.active      { background: rgba(13,27,46,0.06); color: rgba(13,27,46,0.6); border-color: rgba(13,27,46,0.2); }
+        .ps-select { background: #ffffff; border: 0.5px solid rgba(13,27,46,0.15); color: #0d1b2e; padding: 7px 28px 7px 12px; border-radius: 8px; font-size: 12px; font-family: inherit; cursor: pointer; outline: none; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='rgba(0,74,173,0.6)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; transition: border-color .15s; }
+        .ps-select:hover, .ps-select:focus { border-color: rgba(0,74,173,0.4); }
+        .ps-select option { background: #ffffff; }
+        .ps-process-item { display: grid; grid-template-columns: 64px 1fr; gap: 20px; padding: 26px 0; border-top: 0.5px solid rgba(13,27,46,0.08); }
+        .ps-process-item:last-child { border-bottom: 0.5px solid rgba(13,27,46,0.08); }
         .ps-faq-a { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
         .ps-faq-a.open { max-height: 220px; }
       `}</style>
 
       {/* ── Hero ── */}
-      <section style={{ paddingTop: 96, paddingBottom: 56, borderBottom: "0.5px solid rgba(255,255,255,0.07)", position: "relative", overflow: "hidden" }}>
+      <section style={{ paddingTop: 96, paddingBottom: 56, borderBottom: "0.5px solid rgba(13,27,46,0.08)", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0 }}>
-          <img src={String(hero.image_url || plotImg)} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.08) saturate(0.3)" }} />
-          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, #04090f 0%, rgba(4,9,15,0.6) 40%, #04090f 100%)" }} />
-          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 70% 60% at 60% 30%, rgba(0,100,191,0.12) 0%, transparent 70%)" }} />
+          <img src={String(hero.image_url || plotImg)} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.12) saturate(0.3)" }} />
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, #0d1b2e 0%, rgba(13,27,46,0.5) 40%, #0d1b2e 100%)" }} />
+          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 70% 60% at 60% 30%, rgba(0,74,173,0.3) 0%, transparent 70%)" }} />
         </div>
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 28px", position: "relative" }}>
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}>
@@ -390,29 +390,29 @@ function PlotSellingPage() {
               <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#00BFFF", display: "inline-block" }} />
               {String(hero.eyebrow || "Now Selling · Prime Estate & Green Valley · Lucknow")}
             </div>
-            <h1 style={{ fontFamily: "serif", fontSize: "clamp(40px, 6vw, 68px)", fontWeight: 400, lineHeight: 1.04, letterSpacing: "-0.01em", maxWidth: 720, color: "#e8e3da", marginBottom: 20 }}>
+            <h1 style={{ fontFamily: "serif", fontSize: "clamp(40px, 6vw, 68px)", fontWeight: 400, lineHeight: 1.04, letterSpacing: "-0.01em", maxWidth: 720, color: "#ffffff", marginBottom: 20 }}>
               Own the ground.<br />Build the{" "}
               <em style={{ fontStyle: "italic", color: "#00BFFF" }}>{String(hero.title_accent || "legacy.")}</em>
             </h1>
-            <p style={{ fontSize: 16, lineHeight: 1.65, color: "rgba(255,255,255,0.45)", maxWidth: 500, marginBottom: 32 }}>
+            <p style={{ fontSize: 16, lineHeight: 1.65, color: "rgba(255,255,255,0.7)", maxWidth: 500, marginBottom: 32 }}>
               {String(hero.subtitle || "Jila Panchayat approved residential plots in Lucknow's fastest-growing corridors. Clear title. Highway connected. Metro ready.")}
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <a className="ps-btn-primary" href="#plan">View Available Plots →</a>
-              <a className="ps-btn-ghost" href="tel:+919616061166">Call +91 96160-61166</a>
+              <a className="ps-btn-ghost" style={{ borderColor: "rgba(255,255,255,0.25)", color: "rgba(255,255,255,0.8)" }} href="tel:+919616061166">Call +91 96160-61166</a>
             </div>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.25 }}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", marginTop: 52, borderTop: "0.5px solid rgba(255,255,255,0.08)" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", marginTop: 52, borderTop: "0.5px solid rgba(255,255,255,0.15)" }}>
               {[
                 { num: String(ALL_PLOTS.length), lbl: "Total Plots" },
                 { num: String(ALL_PLOTS.filter((p) => p.status === "available").length), lbl: "Available Now" },
                 { num: String(projectList.length), lbl: "Projects" },
                 { num: "25%",  lbl: "Avg. Annual Growth" },
               ].map((s, i) => (
-                <div key={s.lbl} style={{ paddingTop: 22, borderRight: i < 3 ? "0.5px solid rgba(255,255,255,0.06)" : "none", paddingRight: i < 3 ? 20 : 0, paddingLeft: i > 0 ? 20 : 0 }}>
+                <div key={s.lbl} style={{ paddingTop: 22, borderRight: i < 3 ? "0.5px solid rgba(255,255,255,0.1)" : "none", paddingRight: i < 3 ? 20 : 0, paddingLeft: i > 0 ? 20 : 0 }}>
                   <div style={{ fontFamily: "monospace", fontSize: 28, fontWeight: 500, color: "#00BFFF", lineHeight: 1 }}>{s.num}</div>
-                  <div style={{ fontSize: 11, color: "rgba(255,255,255,0.35)", letterSpacing: "0.06em", textTransform: "uppercase", marginTop: 5 }}>{s.lbl}</div>
+                  <div style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", letterSpacing: "0.06em", textTransform: "uppercase", marginTop: 5 }}>{s.lbl}</div>
                 </div>
               ))}
             </div>
@@ -421,38 +421,38 @@ function PlotSellingPage() {
       </section>
 
       {/* ── Site Plan ── */}
-      <section style={{ padding: "72px 0", borderBottom: "0.5px solid rgba(255,255,255,0.07)" }} id="plan">
+      <section style={{ padding: "72px 0", borderBottom: "0.5px solid rgba(13,27,46,0.08)" }} id="plan">
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 28px" }}>
 
           {/* Section heading */}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 24, marginBottom: 32, flexWrap: "wrap" }}>
             <div>
-              <p style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#00BFFF", marginBottom: 10 }}>
+              <p style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#004aad", marginBottom: 10 }}>
                 {String(plotMain.eyebrow || "Available Inventory")}
               </p>
-              <h2 style={{ fontFamily: "serif", fontSize: "clamp(24px, 3.2vw, 36px)", fontWeight: 400, letterSpacing: "-0.01em", color: "#e8e3da" }}>
+              <h2 style={{ fontFamily: "serif", fontSize: "clamp(24px, 3.2vw, 36px)", fontWeight: 400, letterSpacing: "-0.01em", color: "#0d1b2e" }}>
                 {String(plotMain.title || "Select your")}{" "}
-                <em style={{ fontStyle: "italic", color: "#00BFFF" }}>{String(plotMain.title_accent || "perfect plot")}</em>
+                <em style={{ fontStyle: "italic", color: "#004aad" }}>{String(plotMain.title_accent || "perfect plot")}</em>
               </h2>
             </div>
-            <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 13.5, maxWidth: 340, lineHeight: 1.6 }}>
+            <p style={{ color: "rgba(13,27,46,0.55)", fontSize: 13.5, maxWidth: 340, lineHeight: 1.6 }}>
               {String(plotMain.body || "An honest site plan — not a brochure render. Every block reflects real status.")}
             </p>
           </div>
 
           {/* ── Filter Bar ── */}
-          <div style={{ background: "#060c16", border: "0.5px solid rgba(0,191,255,0.12)", borderRadius: 12, padding: "16px 20px", marginBottom: 20 }}>
+          <div style={{ background: "#ffffff", border: "0.5px solid rgba(13,27,46,0.12)", borderRadius: 12, padding: "16px 20px", marginBottom: 20 }}>
 
             {/* Row 1: Project dropdown + type chips */}
             <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", marginBottom: 14 }}>
-              <span style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", textTransform: "uppercase", letterSpacing: "0.1em", flexShrink: 0 }}>Project</span>
+              <span style={{ fontSize: 10, color: "rgba(13,27,46,0.45)", textTransform: "uppercase", letterSpacing: "0.1em", flexShrink: 0 }}>Project</span>
               <ProjectSelector
                 projects={projectList}
                 active={activeProject}
                 onChange={setActiveProject}
               />
-              <div style={{ width: "0.5px", height: 24, background: "rgba(255,255,255,0.08)", flexShrink: 0, display: "flex" }} />
-              <span style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", textTransform: "uppercase", letterSpacing: "0.1em", flexShrink: 0 }}>Type</span>
+              <div style={{ width: "0.5px", height: 24, background: "rgba(13,27,46,0.12)", flexShrink: 0, display: "flex" }} />
+              <span style={{ fontSize: 10, color: "rgba(13,27,46,0.45)", textTransform: "uppercase", letterSpacing: "0.1em", flexShrink: 0 }}>Type</span>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                 {PLOT_TYPES.map((t) => (
                   <button key={t} onClick={() => setActiveType(t)} className={`ps-chip${activeType === t ? " active" : ""}`}>{t}</button>
@@ -462,7 +462,7 @@ function PlotSellingPage() {
 
             {/* Row 2: Status chips + price select + area select */}
             <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-              <span style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", textTransform: "uppercase", letterSpacing: "0.1em", flexShrink: 0 }}>Status</span>
+              <span style={{ fontSize: 10, color: "rgba(13,27,46,0.45)", textTransform: "uppercase", letterSpacing: "0.1em", flexShrink: 0 }}>Status</span>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                 {STATUS_OPTS.map((s) => {
                   const statusClass = s === "Available" ? "status-available" : s === "Reserved" ? "status-reserved" : s === "Sold" ? "status-sold" : "";
@@ -471,7 +471,7 @@ function PlotSellingPage() {
                   );
                 })}
               </div>
-              <div style={{ width: "0.5px", height: 24, background: "rgba(255,255,255,0.08)", flexShrink: 0 }} />
+              <div style={{ width: "0.5px", height: 24, background: "rgba(13,27,46,0.12)", flexShrink: 0 }} />
               <select value={activePriceIdx} onChange={(e) => setActivePriceIdx(Number(e.target.value))} className="ps-select" aria-label="Price range">
                 {PRICE_OPTS.map((o, i) => <option key={o.label} value={i}>{o.label}</option>)}
               </select>
@@ -488,13 +488,13 @@ function PlotSellingPage() {
                 <FilterPill key={f.label} label={f.label} onRemove={f.reset} />
               ))}
               {activeFilters.length > 1 && (
-                <button onClick={clearAll} style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", padding: "4px 6px" }}>
+                <button onClick={clearAll} style={{ fontSize: 11, color: "rgba(13,27,46,0.5)", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", padding: "4px 6px" }}>
                   Clear all
                 </button>
               )}
             </div>
-            <span style={{ fontSize: 12, color: "rgba(255,255,255,0.3)", fontFamily: "monospace", whiteSpace: "nowrap" }}>
-              {filteredPlots.length} plots · <span style={{ color: "#00BFFF" }}>{totalAvailable} available</span>
+            <span style={{ fontSize: 12, color: "rgba(13,27,46,0.5)", fontFamily: "monospace", whiteSpace: "nowrap" }}>
+              {filteredPlots.length} plots · <span style={{ color: "#004aad", fontWeight: 600 }}>{totalAvailable} available</span>
             </span>
           </div>
 
@@ -504,30 +504,30 @@ function PlotSellingPage() {
       </section>
 
       {/* ── Process ── */}
-      <section style={{ padding: "72px 0", borderBottom: "0.5px solid rgba(255,255,255,0.07)" }} id="process">
+      <section style={{ padding: "72px 0", borderBottom: "0.5px solid rgba(13,27,46,0.08)", background: "#f0f5fb" }} id="process">
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 28px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 24, marginBottom: 40, flexWrap: "wrap" }}>
             <div>
-              <p style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#00BFFF", marginBottom: 10 }}>
+              <p style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#004aad", marginBottom: 10 }}>
                 {String(plotProcess.eyebrow || "Our Process")}
               </p>
-              <h2 style={{ fontFamily: "serif", fontSize: "clamp(24px, 3.2vw, 36px)", fontWeight: 400, letterSpacing: "-0.01em", color: "#e8e3da" }}>
+              <h2 style={{ fontFamily: "serif", fontSize: "clamp(24px, 3.2vw, 36px)", fontWeight: 400, letterSpacing: "-0.01em", color: "#0d1b2e" }}>
                 {String(plotProcess.title || "From enquiry to")}{" "}
-                <em style={{ fontStyle: "italic", color: "#00BFFF" }}>{String(plotProcess.title_accent || "ownership")}</em>
+                <em style={{ fontStyle: "italic", color: "#004aad" }}>{String(plotProcess.title_accent || "ownership")}</em>
               </h2>
             </div>
-            <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 13.5, maxWidth: 280 }}>
+            <p style={{ color: "rgba(13,27,46,0.55)", fontSize: 13.5, maxWidth: 280 }}>
               {String(plotProcess.body || "Four steps. No ambiguity at any of them.")}
             </p>
           </div>
           <div>
             {steps.map((step) => (
               <div key={step.num} className="ps-process-item">
-                <div style={{ fontFamily: "monospace", color: "#00BFFF", fontSize: 12, paddingTop: 4, letterSpacing: "0.04em" }}>{step.num}</div>
+                <div style={{ fontFamily: "monospace", color: "#004aad", fontSize: 12, paddingTop: 4, letterSpacing: "0.04em" }}>{step.num}</div>
                 <div>
-                  <h4 style={{ fontSize: 17, fontWeight: 500, marginBottom: 8, color: "#e8e3da" }}>{step.title}</h4>
-                  <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 13.5, lineHeight: 1.65, maxWidth: 560, marginBottom: 10 }}>{step.desc}</p>
-                  <span style={{ fontSize: 10, color: "#00BFFF", textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: 600 }}>{step.tag}</span>
+                  <h4 style={{ fontSize: 17, fontWeight: 500, marginBottom: 8, color: "#0d1b2e" }}>{step.title}</h4>
+                  <p style={{ color: "rgba(13,27,46,0.55)", fontSize: 13.5, lineHeight: 1.65, maxWidth: 560, marginBottom: 10 }}>{step.desc}</p>
+                  <span style={{ fontSize: 10, color: "#004aad", textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: 600 }}>{step.tag}</span>
                 </div>
               </div>
             ))}
@@ -536,29 +536,29 @@ function PlotSellingPage() {
       </section>
 
       {/* ── Why TrustOn ── */}
-      <section style={{ padding: "72px 0", borderBottom: "0.5px solid rgba(255,255,255,0.07)", background: "#060c16" }}>
+      <section style={{ padding: "72px 0", borderBottom: "0.5px solid rgba(13,27,46,0.08)", background: "#ffffff" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 28px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56, alignItems: "center" }}>
           <div style={{ position: "relative" }}>
-            <div style={{ position: "absolute", inset: "-16px", background: "rgba(0,191,255,0.04)", borderRadius: 20, filter: "blur(40px)" }} />
-            <div style={{ position: "relative", border: "0.5px solid rgba(255,255,255,0.08)", borderRadius: 12, overflow: "hidden" }}>
-              <img src={luxuryInteriorImg} alt="Why TrustOn" style={{ width: "100%", objectFit: "cover", aspectRatio: "4/3", display: "block", filter: "brightness(0.65) saturate(0.8)" }} loading="lazy" />
+            <div style={{ position: "absolute", inset: "-16px", background: "rgba(0,74,173,0.06)", borderRadius: 20, filter: "blur(40px)" }} />
+            <div style={{ position: "relative", border: "0.5px solid rgba(13,27,46,0.1)", borderRadius: 12, overflow: "hidden" }}>
+              <img src={luxuryInteriorImg} alt="Why TrustOn" style={{ width: "100%", objectFit: "cover", aspectRatio: "4/3", display: "block" }} loading="lazy" />
             </div>
-            <div style={{ position: "absolute", bottom: -20, right: -20, border: "0.5px solid rgba(255,255,255,0.1)", borderRadius: 12, padding: "20px 24px", background: "#060c16" }}>
-              <p style={{ fontFamily: "serif", fontSize: 40, color: "#00BFFF", lineHeight: 1 }}>{String(plotWhy.families_count || "73")}</p>
-              <p style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", textTransform: "uppercase", letterSpacing: "0.1em", marginTop: 4 }}>{String(plotWhy.families_label || "Families Already Invested")}</p>
+            <div style={{ position: "absolute", bottom: -20, right: -20, border: "0.5px solid rgba(13,27,46,0.1)", borderRadius: 12, padding: "20px 24px", background: "#ffffff", boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}>
+              <p style={{ fontFamily: "serif", fontSize: 40, color: "#004aad", lineHeight: 1 }}>{String(plotWhy.families_count || "73")}</p>
+              <p style={{ fontSize: 10, color: "rgba(13,27,46,0.45)", textTransform: "uppercase", letterSpacing: "0.1em", marginTop: 4 }}>{String(plotWhy.families_label || "Families Already Invested")}</p>
             </div>
           </div>
           <div>
-            <p style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#00BFFF", marginBottom: 16, display: "flex", alignItems: "center", gap: 10 }}>
-              <span style={{ width: 20, height: "0.5px", background: "#00BFFF", display: "inline-block" }} />
+            <p style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#004aad", marginBottom: 16, display: "flex", alignItems: "center", gap: 10 }}>
+              <span style={{ width: 20, height: "0.5px", background: "#004aad", display: "inline-block" }} />
               {String(plotWhy.eyebrow || "Why Choose TrustOn")}
             </p>
-            <h2 style={{ fontFamily: "serif", fontSize: "clamp(26px, 3.2vw, 38px)", fontWeight: 400, color: "#e8e3da", lineHeight: 1.2, marginBottom: 20 }}>
+            <h2 style={{ fontFamily: "serif", fontSize: "clamp(26px, 3.2vw, 38px)", fontWeight: 400, color: "#0d1b2e", lineHeight: 1.2, marginBottom: 20 }}>
               {String(plotWhy.title || "The")}{" "}
-              <em style={{ fontStyle: "italic", color: "#00BFFF" }}>{String(plotWhy.title_accent || "Trusted")}</em> Choice
+              <em style={{ fontStyle: "italic", color: "#004aad" }}>{String(plotWhy.title_accent || "Trusted")}</em> Choice
               <br />{String(plotWhy.title_suffix || "in Lucknow")}
             </h2>
-            <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 13.5, lineHeight: 1.65, marginBottom: 28 }}>
+            <p style={{ color: "rgba(13,27,46,0.6)", fontSize: 13.5, lineHeight: 1.65, marginBottom: 28 }}>
               {String(plotWhy.body || "With 73 families already invested across our projects, TrustOn has built its reputation on one principle: complete transparency at every step.")}
             </p>
             <div>
@@ -568,11 +568,11 @@ function PlotSellingPage() {
                 { icon: String(plotWhy.point_3_icon || "📍"), title: String(plotWhy.point_3_title || "Prime Locations"),        desc: String(plotWhy.point_3_desc || "Strategically located in Lucknow's key corridors.") },
                 { icon: String(plotWhy.point_4_icon || "🤝"), title: String(plotWhy.point_4_title || "Dedicated Relationship Manager"), desc: String(plotWhy.point_4_desc || "One point of contact throughout.") },
               ].map((pt) => (
-                <div key={pt.title} style={{ display: "flex", alignItems: "flex-start", gap: 14, paddingBottom: 16, marginBottom: 16, borderBottom: "0.5px solid rgba(255,255,255,0.05)" }}>
-                  <div style={{ width: 38, height: 38, flexShrink: 0, borderRadius: 8, background: "rgba(0,191,255,0.08)", border: "0.5px solid rgba(0,191,255,0.18)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, marginTop: 2 }}>{pt.icon}</div>
+                <div key={pt.title} style={{ display: "flex", alignItems: "flex-start", gap: 14, paddingBottom: 16, marginBottom: 16, borderBottom: "0.5px solid rgba(13,27,46,0.06)" }}>
+                  <div style={{ width: 38, height: 38, flexShrink: 0, borderRadius: 8, background: "rgba(0,74,173,0.06)", border: "0.5px solid rgba(0,74,173,0.15)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, marginTop: 2 }}>{pt.icon}</div>
                   <div>
-                    <p style={{ fontSize: 13.5, fontWeight: 500, color: "#e8e3da", marginBottom: 4 }}>{pt.title}</p>
-                    <p style={{ fontSize: 13, color: "rgba(255,255,255,0.38)", lineHeight: 1.6 }}>{pt.desc}</p>
+                    <p style={{ fontSize: 13.5, fontWeight: 500, color: "#0d1b2e", marginBottom: 4 }}>{pt.title}</p>
+                    <p style={{ fontSize: 13, color: "rgba(13,27,46,0.55)", lineHeight: 1.6 }}>{pt.desc}</p>
                   </div>
                 </div>
               ))}
@@ -582,45 +582,45 @@ function PlotSellingPage() {
       </section>
 
       {/* ── FAQ ── */}
-      <section style={{ padding: "72px 0", borderBottom: "0.5px solid rgba(255,255,255,0.07)" }} id="faq">
+      <section style={{ padding: "72px 0", borderBottom: "0.5px solid rgba(13,27,46,0.08)", background: "#f0f5fb" }} id="faq">
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 28px" }}>
           <div style={{ marginBottom: 40 }}>
-            <p style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#00BFFF", marginBottom: 10 }}>
+            <p style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#004aad", marginBottom: 10 }}>
               {String(plotFaq.eyebrow || "FAQ")}
             </p>
-            <h2 style={{ fontFamily: "serif", fontSize: "clamp(24px, 3.2vw, 36px)", fontWeight: 400, letterSpacing: "-0.01em", color: "#e8e3da" }}>
+            <h2 style={{ fontFamily: "serif", fontSize: "clamp(24px, 3.2vw, 36px)", fontWeight: 400, letterSpacing: "-0.01em", color: "#0d1b2e" }}>
               {String(plotFaq.title || "Common")}{" "}
-              <em style={{ fontStyle: "italic", color: "#00BFFF" }}>{String(plotFaq.title_accent || "questions")}</em>
+              <em style={{ fontStyle: "italic", color: "#004aad" }}>{String(plotFaq.title_accent || "questions")}</em>
             </h2>
           </div>
           <div>
             {faqs.map((faq, i) => (
-              <div key={faq.q} style={{ borderTop: "0.5px solid rgba(255,255,255,0.07)" }}>
+              <div key={faq.q} style={{ borderTop: "0.5px solid rgba(13,27,46,0.08)" }}>
                 <div onClick={() => setOpenFaq(openFaq === i ? null : i)} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 0", cursor: "pointer" }}>
-                  <span style={{ fontSize: 15, fontWeight: 500, color: "#e8e3da", flex: 1, paddingRight: 16 }}>{faq.q}</span>
-                  <span style={{ fontSize: 18, color: "#00BFFF", transition: "transform .2s", transform: openFaq === i ? "rotate(45deg)" : "none", flexShrink: 0 }}>+</span>
+                  <span style={{ fontSize: 15, fontWeight: 500, color: "#0d1b2e", flex: 1, paddingRight: 16 }}>{faq.q}</span>
+                  <span style={{ fontSize: 18, color: "#004aad", transition: "transform .2s", transform: openFaq === i ? "rotate(45deg)" : "none", flexShrink: 0 }}>+</span>
                 </div>
                 <div className={`ps-faq-a${openFaq === i ? " open" : ""}`}>
-                  <p style={{ paddingBottom: 20, color: "rgba(255,255,255,0.4)", fontSize: 13.5, lineHeight: 1.65, maxWidth: 640 }}>{faq.a}</p>
+                  <p style={{ paddingBottom: 20, color: "rgba(13,27,46,0.6)", fontSize: 13.5, lineHeight: 1.65, maxWidth: 640 }}>{faq.a}</p>
                 </div>
               </div>
             ))}
-            <div style={{ borderTop: "0.5px solid rgba(255,255,255,0.07)" }} />
+            <div style={{ borderTop: "0.5px solid rgba(13,27,46,0.08)" }} />
           </div>
         </div>
       </section>
 
       {/* ── CTA ── */}
-      <section style={{ padding: "80px 0", textAlign: "center", background: "#060c16", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 80% 100% at 50% 50%, rgba(0,191,255,0.06) 0%, transparent 70%)", pointerEvents: "none" }} />
+      <section style={{ padding: "80px 0", textAlign: "center", background: "#ffffff", position: "relative", overflow: "hidden" }}>
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 80% 100% at 50% 50%, rgba(0,74,173,0.04) 0%, transparent 70%)", pointerEvents: "none" }} />
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 28px", position: "relative" }}>
-          <p style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#00BFFF", marginBottom: 20, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
-            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#00BFFF", display: "inline-block" }} />
+          <p style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#004aad", marginBottom: 20, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#004aad", display: "inline-block" }} />
             {String(plotCta.eyebrow || "Start Your Journey")}
           </p>
-          <h2 style={{ fontFamily: "serif", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 400, maxWidth: 560, margin: "0 auto 28px", color: "#e8e3da", lineHeight: 1.2 }}>
+          <h2 style={{ fontFamily: "serif", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 400, maxWidth: 560, margin: "0 auto 28px", color: "#0d1b2e", lineHeight: 1.2 }}>
             Your plot is{" "}
-            <em style={{ fontStyle: "italic", color: "#00BFFF" }}>{String(plotCta.title_accent || "waiting.")}</em>
+            <em style={{ fontStyle: "italic", color: "#004aad" }}>{String(plotCta.title_accent || "waiting.")}</em>
           </h2>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
             <a className="ps-btn-primary" href={`tel:${String(plotCta.phone || "+919616061166").replace(/\s|-/g, "")}`}>

@@ -8,7 +8,8 @@ export function RedefiningLuxurySection() {
     title_accent: "Luxury",
     subtitle: "Real Estate",
     body: "Where we blend cinematic storytelling with architectural excellence. Our mission is to create billion-dollar luxury experiences that transcend traditional real estate.",
-    body_secondary: "From interactive 3D environments to immersive lifestyle offerings, every detail is crafted for the elite.",
+    body_secondary:
+      "From interactive 3D environments to immersive lifestyle offerings, every detail is crafted for the elite.",
   });
 
   // Using paths relative to public folder
@@ -16,7 +17,7 @@ export function RedefiningLuxurySection() {
     "/assets/photo_1.jpg",
     "/assets/photo_2.jpg",
     "/assets/photo_3.jpg",
-    "/assets/photo_4.jpg"
+    "/assets/photo_4.jpg",
   ];
 
   return (
@@ -29,7 +30,6 @@ export function RedefiningLuxurySection() {
 
       <div className="relative z-10 max-w-[1300px] mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-
           {/* LEFT — Simple Circle Grid */}
           <motion.div
             className="relative flex items-center justify-center order-2 lg:order-1"
@@ -55,7 +55,7 @@ export function RedefiningLuxurySection() {
               <div className="w-40 h-40 md:w-56 md:h-56 rounded-full overflow-hidden border-2 border-[#00BFFF]/30 shadow-[0_0_30px_rgba(0,191,255,0.2)]">
                 <img src={images[3]} className="w-full h-full object-cover" alt="Prime Estate 4" />
               </div>
-              
+
               {/* Center Accent Circle */}
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 md:w-28 md:h-28 rounded-full bg-[#00BFFF]/10 backdrop-blur-md border border-[#00BFFF]/40 flex items-center justify-center z-10">
                 <div className="w-12 h-12 md:w-16 md:h-16 rounded-full border border-[#00BFFF]/60 animate-ping" />
@@ -73,8 +73,8 @@ export function RedefiningLuxurySection() {
           >
             {/* Eyebrow */}
             <div className="flex items-center gap-4 mb-8">
-              <span className="w-12 h-px bg-[#00BFFF]" />
-              <p className="text-[10px] uppercase tracking-[0.5em] text-[#00BFFF] font-bold">
+              <span className="w-12 h-px text-[#004aad]" />
+              <p className="text-[10px] uppercase tracking-[0.5em] text-[#004aad] font-bold">
                 {content.eyebrow}
               </p>
             </div>
@@ -105,7 +105,12 @@ export function RedefiningLuxurySection() {
 
             {/* Feature pills */}
             <div className="flex flex-wrap gap-3">
-              {["Architectural Excellence", "Cinematic Storytelling", "Elite Lifestyle", "3D Environments"].map((tag) => (
+              {[
+                "Architectural Excellence",
+                "Cinematic Storytelling",
+                "Elite Lifestyle",
+                "3D Environments",
+              ].map((tag) => (
                 <span
                   key={tag}
                   className="px-4 py-2 rounded-full border border-[#00BFFF]/20 text-[11px] uppercase tracking-[0.3em] text-white/50 hover:border-[#00BFFF]/50 hover:text-white/80 transition-colors duration-300 cursor-default"
@@ -115,7 +120,6 @@ export function RedefiningLuxurySection() {
               ))}
             </div>
           </motion.div>
-
         </div>
       </div>
     </section>

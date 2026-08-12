@@ -33,8 +33,8 @@ export function LuxeNav() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-[#04090f]/98 shadow-[0_4px_32px_rgba(0,0,0,0.6)] border-b border-white/8 backdrop-blur-xl"
-          : "bg-[#04090f]/70 backdrop-blur-md border-b border-white/5"
+          ? "bg-white/98 shadow-[0_4px_32px_rgba(0,74,173,0.08)] border-b border-black/8 backdrop-blur-xl"
+          : "bg-white/85 backdrop-blur-md border-b border-black/5"
       }`}
     >
       <div className="mx-auto max-w-7xl px-6">
@@ -48,10 +48,10 @@ export function LuxeNav() {
               className={`w-auto object-contain transition-all duration-500 ${scrolled ? "h-10" : "h-14 brightness-125"}`}
             />
             <div className="flex flex-col leading-tight">
-              <span className="text-xl font-display tracking-tight transition-colors duration-500 text-white">
+              <span className="text-xl font-display tracking-tight transition-colors duration-500 text-[#0d1b2e]">
                 TrustOn
               </span>
-              <span className={`text-[9px] uppercase tracking-[0.4em] font-bold transition-colors duration-500 ${isTransparent ? "text-luxe-cyan" : "text-luxe-cyan/60"}`}>
+              <span className={`text-[9px] uppercase tracking-[0.4em] font-bold transition-colors duration-500 ${isTransparent ? "text-luxe-cyan" : "text-[#004aad]"}`}>
                 Premium Estate
               </span>
             </div>
@@ -63,11 +63,11 @@ export function LuxeNav() {
               <Link
                 key={l.to}
                 to={l.to}
-                className="px-5 py-2 text-[12px] font-bold uppercase tracking-widest transition-colors duration-300 relative group text-white hover:text-luxe-cyan"
-                activeProps={{ className: "text-luxe-cyan" }}
+                className="px-5 py-2 text-[12px] font-bold uppercase tracking-widest transition-colors duration-300 relative group text-[#0d1b2e] hover:text-[#004aad]"
+                activeProps={{ className: "text-[#004aad]" }}
               >
                 {l.label}
-                <span className="absolute bottom-0 left-5 right-5 h-[2px] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left bg-luxe-cyan" />
+                <span className="absolute bottom-0 left-5 right-5 h-[2px] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left bg-[#004aad]" />
               </Link>
             ))}
           </nav>
@@ -86,16 +86,16 @@ export function LuxeNav() {
             onClick={() => setOpen((v) => !v)}
             className="lg:hidden flex flex-col justify-center gap-[6px] w-10 h-10 items-end"
           >
-            <span className={`block w-8 h-[2px] transition-all duration-300 ${open ? "rotate-45 translate-y-[8px]" : ""} bg-white`} />
-            <span className={`block w-6 h-[2px] transition-all duration-300 ${open ? "opacity-0" : ""} bg-white`} />
-            <span className={`block w-8 h-[2px] transition-all duration-300 ${open ? "-rotate-45 -translate-y-[8px]" : ""} bg-white`} />
+            <span className={`block w-8 h-[2px] transition-all duration-300 ${open ? "rotate-45 translate-y-[8px]" : ""} bg-[#0d1b2e]`} />
+            <span className={`block w-6 h-[2px] transition-all duration-300 ${open ? "opacity-0" : ""} bg-[#0d1b2e]`} />
+            <span className={`block w-8 h-[2px] transition-all duration-300 ${open ? "-rotate-45 -translate-y-[8px]" : ""} bg-[#0d1b2e]`} />
           </button>
         </div>
       </div>
 
       {/* Mobile drawer */}
       <div
-        className={`lg:hidden bg-ink border-t border-white/5 overflow-hidden transition-all duration-500 ${
+        className={`lg:hidden bg-white border-t border-black/5 overflow-hidden transition-all duration-500 ${
           open ? "max-h-screen opacity-100 overflow-y-auto" : "max-h-0 opacity-0 pointer-events-none"
         }`}
       >
@@ -104,8 +104,8 @@ export function LuxeNav() {
             <Link
               key={l.to}
               to={l.to}
-              className="py-4 text-2xl font-display text-white border-b border-white/5 last:border-0 hover:text-luxe-cyan transition-colors"
-              activeProps={{ className: "text-luxe-cyan" }}
+              className="py-4 text-2xl font-display text-[#0d1b2e] border-b border-black/5 last:border-0 hover:text-[#004aad] transition-colors"
+              activeProps={{ className: "text-[#004aad]" }}
             >
               {l.label}
             </Link>

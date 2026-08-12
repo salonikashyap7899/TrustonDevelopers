@@ -11,8 +11,10 @@ export function NewGenerationLivingSection() {
     title_accent: "Living",
     subtitle: "Real Estate",
     body: "everyday living are seamlessly connected.",
-    body_secondary: "Planned around walkability and choice, the community brings together marina living, beach-inspired experiences, and forest-led neighbourhoods within one integrated city. Living options range from 1 and 2-bedroom residences to expansive 4 to 6 bedroom villas, thoughtfully positioned to offer privacy, openness, and connection to the surrounding landscape.",
-    body_tertiary: "With intuitively placed amenities, expansive green corridors, and architecture shaped by context and",
+    body_secondary:
+      "Planned around walkability and choice, the community brings together marina living, beach-inspired experiences, and forest-led neighbourhoods within one integrated city. Living options range from 1 and 2-bedroom residences to expansive 4 to 6 bedroom villas, thoughtfully positioned to offer privacy, openness, and connection to the surrounding landscape.",
+    body_tertiary:
+      "With intuitively placed amenities, expansive green corridors, and architecture shaped by context and",
   });
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -30,7 +32,7 @@ export function NewGenerationLivingSection() {
     "/assets/photo_1.jpg",
     "/assets/photo_2.jpg",
     "/assets/photo_3.jpg",
-    "/assets/photo_4.jpg"
+    "/assets/photo_4.jpg",
   ];
 
   return (
@@ -49,14 +51,13 @@ export function NewGenerationLivingSection() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
-
           {/* ── Left: Text Content ── */}
           <div className="space-y-8">
             {/* Eyebrow */}
             <Reveal>
               <div className="flex items-center gap-3">
-                <span className="w-8 h-px bg-[#00BFFF]" />
-                <p className="text-[10px] uppercase tracking-[0.5em] text-[#00BFFF] font-bold">
+                <span className="w-8 h-px bg-[#004aad]" />
+                <p className="text-[10px] uppercase tracking-[0.5em] text-[#004aad] font-bold">
                   {content.eyebrow}
                 </p>
               </div>
@@ -86,12 +87,8 @@ export function NewGenerationLivingSection() {
                 <p>
                   <span className="text-white/80">{content.body}</span>
                 </p>
-                <p>
-                  {content.body_secondary}
-                </p>
-                <p className="text-white/50">
-                  {content.body_tertiary}
-                </p>
+                <p>{content.body_secondary}</p>
+                <p className="text-white/50">{content.body_tertiary}</p>
               </div>
             </Reveal>
 
@@ -104,45 +101,29 @@ export function NewGenerationLivingSection() {
           </div>
 
           {/* ── Right: Zigzag Circle Grid ── */}
-          <motion.div 
-            style={{ scale, y: y1 }} 
+          <motion.div
+            style={{ scale, y: y1 }}
             className="relative flex items-center justify-center"
           >
             <div className="grid grid-cols-2 gap-4 relative">
               {/* Main Image - Circle 1 (Large) */}
               <div className="w-40 h-40 md:w-56 md:h-56 rounded-full overflow-hidden border-2 border-[#00BFFF]/30 shadow-[0_0_30px_rgba(0,191,255,0.2)]">
-                <img 
-                  src={images[0]} 
-                  className="w-full h-full object-cover" 
-                  alt="Prime Estate 1" 
-                />
+                <img src={images[0]} className="w-full h-full object-cover" alt="Prime Estate 1" />
               </div>
 
               {/* Image 2 - Circle 2 (Small, offset down) */}
               <div className="w-32 h-32 md:w-44 md:h-44 rounded-full overflow-hidden border-2 border-[#00BFFF]/20 mt-8 shadow-[0_0_20px_rgba(0,191,255,0.1)]">
-                <img 
-                  src={images[1]} 
-                  className="w-full h-full object-cover" 
-                  alt="Prime Estate 2" 
-                />
+                <img src={images[1]} className="w-full h-full object-cover" alt="Prime Estate 2" />
               </div>
 
               {/* Image 3 - Circle 3 (Small, offset up) */}
               <div className="w-32 h-32 md:w-44 md:h-44 rounded-full overflow-hidden border-2 border-[#00BFFF]/20 -mt-8 shadow-[0_0_20px_rgba(0,191,255,0.1)]">
-                <img 
-                  src={images[2]} 
-                  className="w-full h-full object-cover" 
-                  alt="Prime Estate 3" 
-                />
+                <img src={images[2]} className="w-full h-full object-cover" alt="Prime Estate 3" />
               </div>
 
               {/* Image 4 - Circle 4 (Large) */}
               <div className="w-40 h-40 md:w-56 md:h-56 rounded-full overflow-hidden border-2 border-[#00BFFF]/30 shadow-[0_0_30px_rgba(0,191,255,0.2)]">
-                <img 
-                  src={images[3]} 
-                  className="w-full h-full object-cover" 
-                  alt="Prime Estate 4" 
-                />
+                <img src={images[3]} className="w-full h-full object-cover" alt="Prime Estate 4" />
               </div>
 
               {/* Center Accent Circle */}
@@ -156,15 +137,12 @@ export function NewGenerationLivingSection() {
               style={{ y: y2 }}
               className="absolute -bottom-8 -right-4 lg:-right-8 bg-[#050b14] border border-[#00BFFF]/25 rounded-2xl px-6 py-4 shadow-xl backdrop-blur-xl z-20"
             >
-              <p className="font-serif text-lg text-[#00BFFF] leading-none mb-1">
-                Premium Living
-              </p>
+              <p className="font-serif text-lg text-[#00BFFF] leading-none mb-1">Premium Living</p>
               <p className="text-[9px] uppercase tracking-[0.35em] text-white/35 font-bold">
                 1-6 Bedroom Options
               </p>
             </motion.div>
           </motion.div>
-
         </div>
       </div>
 

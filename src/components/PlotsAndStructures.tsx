@@ -33,7 +33,7 @@ export function PlotsAndStructures() {
   });
 
   return (
-    <section className="relative py-32 px-6 bg-[#060c16] overflow-hidden">
+    <section className="relative py-32 px-6 bg-[#f0f5fb] overflow-hidden">
       <Section3DBackground opacity={0.15} />
 
       <div className="max-w-7xl mx-auto relative z-10">
@@ -41,25 +41,25 @@ export function PlotsAndStructures() {
           <div className="order-2 lg:order-1">
             <SectionEyebrow>{String(c.eyebrow || "Strategic Masterpieces")}</SectionEyebrow>
             <Reveal>
-              <h2 className="text-4xl sm:text-5xl md:text-7xl font-serif text-white mt-4 mb-8">
-                {String(c.title || "Building")} <em className="text-[#00BFFF] italic">{String(c.title_accent || "Plots & Structures")}</em>
+              <h2 className="text-4xl sm:text-5xl md:text-7xl font-serif text-[#0d1b2e] mt-4 mb-8">
+                {String(c.title || "Building")} <em className="text-[#004aad] italic">{String(c.title_accent || "Plots & Structures")}</em>
               </h2>
             </Reveal>
 
-            <div className="space-y-8 text-white/60 text-lg font-light leading-relaxed">
+            <div className="space-y-8 text-[#0d1b2e]/60 text-lg font-light leading-relaxed">
               <Reveal delay={0.2}>
                 <p>{String(c.body || "Discover the ultimate foundation for your architectural dreams.")}</p>
               </Reveal>
 
               <Reveal delay={0.4}>
                 <div className="flex gap-12 pt-6">
-                  <div className="border-l-2 border-[#00BFFF]/40 pl-6">
-                    <p className="text-3xl font-serif text-white mb-1">{String(c.stat_1_val || "150+")}</p>
-                    <p className="text-[10px] uppercase tracking-widest font-bold text-white/40">{String(c.stat_1_label || "Premium Plots")}</p>
+                  <div className="border-l-2 border-[#004aad]/40 pl-6">
+                    <p className="text-3xl font-serif text-[#0d1b2e] mb-1">{String(c.stat_1_val || "150+")}</p>
+                    <p className="text-[10px] uppercase tracking-widest font-bold text-[#0d1b2e]/40">{String(c.stat_1_label || "Premium Plots")}</p>
                   </div>
-                  <div className="border-l-2 border-[#00BFFF]/40 pl-6">
-                    <p className="text-3xl font-serif text-white mb-1">{String(c.stat_2_val || "Elite")}</p>
-                    <p className="text-[10px] uppercase tracking-widest font-bold text-white/40">{String(c.stat_2_label || "Architectural Support")}</p>
+                  <div className="border-l-2 border-[#004aad]/40 pl-6">
+                    <p className="text-3xl font-serif text-[#0d1b2e] mb-1">{String(c.stat_2_val || "Elite")}</p>
+                    <p className="text-[10px] uppercase tracking-widest font-bold text-[#0d1b2e]/40">{String(c.stat_2_label || "Architectural Support")}</p>
                   </div>
                 </div>
               </Reveal>

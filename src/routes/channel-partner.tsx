@@ -219,15 +219,15 @@ function Page() {
       />
 
       {/* Stats Strip */}
-      <section className="border-y border-luxe-cyan/20 bg-ink/50 py-12 px-6">
+      <section className="border-y border-[#004aad]/15 bg-[#f0f5fb] py-12 px-6">
         <div className="mx-auto max-w-7xl grid grid-cols-2 md:grid-cols-5 gap-8">
           {statsRow.map((s, i) => (
             <Reveal key={i} delay={i * 0.05}>
-              <div className="text-center px-4 border-r border-white/5 last:border-r-0">
-                <span className="font-display text-4xl md:text-5xl font-semibold text-luxe-cyan leading-none block">
+              <div className="text-center px-4 border-r border-black/6 last:border-r-0">
+                <span className="font-display text-4xl md:text-5xl font-semibold text-[#004aad] leading-none block">
                   {s.num}
                 </span>
-                <span className="text-xs uppercase tracking-widest text-white/50 mt-2 block">
+                <span className="text-xs uppercase tracking-widest text-[#0d1b2e]/60 mt-2 block">
                   {s.label}
                 </span>
               </div>
@@ -237,33 +237,33 @@ function Page() {
       </section>
 
       {/* About the Program */}
-      <section id="program" className="py-24 md:py-32 px-6 bg-ink/30 relative">
+      <section id="program" className="py-24 md:py-32 px-6 bg-white relative">
         <Section3DBackground opacity={0.1} />
         <div className="mx-auto max-w-7xl relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <Reveal>
               <div>
                 <SectionEyebrow>{main.eyebrow}</SectionEyebrow>
-                <h2 className="font-display text-4xl md:text-6xl text-white mb-6 tracking-tight leading-tight">
+                <h2 className="font-display text-4xl md:text-6xl text-[#0d1b2e] mb-6 tracking-tight leading-tight">
                   {main.title}<br />
-                  <em className="text-luxe-cyan italic font-serif">{main.title_accent}</em>
+                  <em className="text-[#004aad] italic font-serif">{main.title_accent}</em>
                 </h2>
-                <div className="w-16 h-px bg-luxe-cyan mb-8" />
-                <p className="text-white/60 text-lg leading-relaxed mb-6">{main.body_1}</p>
-                <p className="text-white/60 leading-relaxed mb-6">
-                  There is <strong className="text-white">no salary, no fixed income</strong> — {main.body_2.replace(/^there is no salary, no fixed income — /i, "")}
+                <div className="w-16 h-px bg-[#004aad] mb-8" />
+                <p className="text-[#0d1b2e]/60 text-lg leading-relaxed mb-6">{main.body_1}</p>
+                <p className="text-[#0d1b2e]/60 leading-relaxed mb-6">
+                  There is <strong className="text-[#0d1b2e]">no salary, no fixed income</strong> — {main.body_2.replace(/^there is no salary, no fixed income — /i, "")}
                 </p>
-                <p className="text-white/60 leading-relaxed">{main.body_3}</p>
+                <p className="text-[#0d1b2e]/60 leading-relaxed">{main.body_3}</p>
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <div className="glass-premium p-8 md:p-10 rounded-3xl border border-luxe-cyan/20 relative">
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-luxe-cyan to-transparent rounded-t-3xl" />
-                <h3 className="font-display text-2xl text-luxe-cyan mb-6">{main.benefits_heading}</h3>
+              <div className="bg-white p-8 md:p-10 rounded-3xl border border-[#004aad]/15 relative shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#004aad] to-transparent rounded-t-3xl" />
+                <h3 className="font-display text-2xl text-[#004aad] mb-6">{main.benefits_heading}</h3>
                 <ul className="space-y-4">
                   {partnerBenefits.map((b, i) => (
-                    <li key={i} className="flex gap-3 text-white/60 text-sm leading-relaxed">
-                      <span className="text-luxe-cyan text-xs mt-1 flex-shrink-0">&#10038;</span>
+                    <li key={i} className="flex gap-3 text-[#0d1b2e]/60 text-sm leading-relaxed">
+                      <span className="text-[#004aad] text-xs mt-1 flex-shrink-0">&#10038;</span>
                       {b}
                     </li>
                   ))}
@@ -275,32 +275,32 @@ function Page() {
       </section>
 
       {/* Two Revenue Opportunities */}
-      <section className="py-24 md:py-32 px-6 relative">
+      <section className="py-24 md:py-32 px-6 bg-[#f4f7fc] relative">
         <Section3DBackground opacity={0.08} />
         <div className="mx-auto max-w-7xl relative z-10">
           <Reveal>
             <SectionEyebrow>Our Offerings</SectionEyebrow>
-            <h2 className="font-display text-4xl md:text-6xl text-white mb-6 tracking-tight leading-tight">
+            <h2 className="font-display text-4xl md:text-6xl text-[#0d1b2e] mb-6 tracking-tight leading-tight">
               Two Revenue<br />
-              <em className="text-luxe-cyan italic font-serif">Opportunities for You</em>
+              <em className="text-[#004aad] italic font-serif">Opportunities for You</em>
             </h2>
-            <div className="w-16 h-px bg-luxe-cyan mb-12" />
+            <div className="w-16 h-px bg-[#004aad] mb-12" />
           </Reveal>
           <div className="grid md:grid-cols-2 gap-8">
             <Reveal delay={0.05}>
-              <div className="glass-premium p-10 rounded-3xl border border-white/5 relative overflow-hidden h-full">
-                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-luxe-cyan to-transparent" />
+              <div className="bg-white p-10 rounded-3xl border border-black/6 relative overflow-hidden h-full shadow-[0_4px_20px_rgba(0,0,0,0.05)]">
+                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#004aad] to-transparent" />
                 <div className="text-4xl mb-6">&#127758;</div>
-                <h3 className="font-display text-3xl text-white mb-4">Plot Sales</h3>
-                <p className="text-white/60 leading-relaxed mb-4">
+                <h3 className="font-display text-3xl text-[#0d1b2e] mb-4">Plot Sales</h3>
+                <p className="text-[#0d1b2e]/60 leading-relaxed mb-4">
                   Trust On&apos;s flagship housing society offers residential and commercial plots in multiple sizes. All plots are fully approved, with utility connections available. You earn a commission on the total plot sale value once the booking is confirmed.
                 </p>
-                <p className="text-white/60 leading-relaxed mb-6">
-                  This is the <strong className="text-white">primary income</strong> source for all Channel Partners.
+                <p className="text-[#0d1b2e]/60 leading-relaxed mb-6">
+                  This is the <strong className="text-[#0d1b2e]">primary income</strong> source for all Channel Partners.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {["100 Sq Yd", "200 Sq Yd", "300 Sq Yd", "500 Sq Yd", "Commercial"].map((t) => (
-                    <span key={t} className="text-xs uppercase tracking-wider px-3 py-1 border border-luxe-cyan/30 text-luxe-cyan">
+                    <span key={t} className="text-xs uppercase tracking-wider px-3 py-1 border border-[#004aad]/30 text-[#004aad]">
                       {t}
                     </span>
                   ))}
@@ -308,19 +308,19 @@ function Page() {
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <div className="glass-premium p-10 rounded-3xl border border-white/5 relative overflow-hidden h-full">
-                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-luxe-cyan to-transparent" />
+              <div className="bg-white p-10 rounded-3xl border border-black/6 relative overflow-hidden h-full shadow-[0_4px_20px_rgba(0,0,0,0.05)]">
+                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#004aad] to-transparent" />
                 <div className="text-4xl mb-6">&#127968;</div>
-                <h3 className="font-display text-3xl text-white mb-4">Construction Referral</h3>
-                <p className="text-white/60 leading-relaxed mb-4">
+                <h3 className="font-display text-3xl text-[#0d1b2e] mb-4">Construction Referral</h3>
+                <p className="text-[#0d1b2e]/60 leading-relaxed mb-4">
                   After plot purchase, if your client agrees to have Trust On build their home, you earn an additional commission on the total construction contract value. Construction is an optional service.
                 </p>
-                <p className="text-white/60 leading-relaxed mb-6">
-                  This is a <strong className="text-white">secondary/bonus income</strong> stream, not guaranteed.
+                <p className="text-[#0d1b2e]/60 leading-relaxed mb-6">
+                  This is a <strong className="text-[#0d1b2e]">secondary/bonus income</strong> stream, not guaranteed.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {["Grey Structure", "Turnkey", "Semi-Furnished", "Fully Furnished"].map((t) => (
-                    <span key={t} className="text-xs uppercase tracking-wider px-3 py-1 border border-luxe-cyan/30 text-luxe-cyan">
+                    <span key={t} className="text-xs uppercase tracking-wider px-3 py-1 border border-[#004aad]/30 text-[#004aad]">
                       {t}
                     </span>
                   ))}
@@ -332,16 +332,16 @@ function Page() {
       </section>
 
       {/* Commission Structure */}
-      <section id="commission" className="py-24 md:py-32 px-6 bg-ink/30 relative">
+      <section id="commission" className="py-24 md:py-32 px-6 bg-white relative">
         <Section3DBackground opacity={0.1} />
         <div className="mx-auto max-w-7xl relative z-10">
           <Reveal>
             <SectionEyebrow>Commission Structure</SectionEyebrow>
-            <h2 className="font-display text-4xl md:text-6xl text-white mb-6 tracking-tight leading-tight">
-              What You <em className="text-luxe-cyan italic font-serif">Earn</em>
+            <h2 className="font-display text-4xl md:text-6xl text-[#0d1b2e] mb-6 tracking-tight leading-tight">
+              What You <em className="text-[#004aad] italic font-serif">Earn</em>
             </h2>
-            <div className="w-16 h-px bg-luxe-cyan mb-6" />
-            <p className="text-white/60 max-w-2xl mb-12">
+            <div className="w-16 h-px bg-[#004aad] mb-6" />
+            <p className="text-[#0d1b2e]/60 max-w-2xl mb-12">
               All commissions are calculated on the total confirmed sale value and paid per the payout schedule. Commission rates may be revised periodically — the rate at time of booking confirmation applies.
             </p>
           </Reveal>
@@ -349,22 +349,22 @@ function Page() {
             {commissionCards.map((c, i) => (
               <Reveal key={i} delay={i * 0.05}>
                 <div
-                  className={`glass-premium p-8 rounded-2xl border relative transition-all duration-500 hover:-translate-y-1 h-full ${
+                  className={`bg-white p-8 rounded-2xl border relative transition-all duration-500 hover:-translate-y-1 h-full shadow-[0_4px_15px_rgba(0,0,0,0.05)] ${
                     c.featured
-                      ? "border-luxe-cyan bg-gradient-to-br from-ink/50 to-luxe-blue/10"
-                      : "border-white/5 hover:border-luxe-cyan/40"
+                      ? "border-[#004aad] bg-gradient-to-br from-[#f0f5fb] to-white"
+                      : "border-black/6 hover:border-[#004aad]/40"
                   }`}
                 >
                   {c.featured && (
-                    <span className="absolute -top-px right-6 bg-luxe-cyan text-ink text-[10px] font-bold uppercase tracking-wider px-3 py-1">
+                    <span className="absolute -top-px right-6 bg-[#004aad] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1">
                       Most Earned
                     </span>
                   )}
-                  <p className="text-xs uppercase tracking-widest text-white/50 mb-3">{c.type}</p>
-                  <p className="font-display text-5xl text-luxe-cyan leading-none">
+                  <p className="text-xs uppercase tracking-widest text-[#0d1b2e]/50 mb-3">{c.type}</p>
+                  <p className="font-display text-5xl text-[#004aad] leading-none">
                     {c.rate}<sup className="text-2xl">%</sup>
                   </p>
-                  <p className="text-sm text-white/50 mt-5 pt-5 border-t border-white/5 leading-relaxed">
+                  <p className="text-sm text-[#0d1b2e]/50 mt-5 pt-5 border-t border-black/6 leading-relaxed">
                     {c.desc}
                   </p>
                 </div>
@@ -374,13 +374,13 @@ function Page() {
 
           {/* Commission Notes */}
           <Reveal delay={0.2}>
-            <div className="glass-premium p-8 md:p-10 rounded-2xl border border-luxe-cyan/20 mt-12">
-              <h4 className="font-display text-xl text-luxe-cyan mb-6">Important Notes on Commission</h4>
+            <div className="bg-[#f0f5fb] p-8 md:p-10 rounded-2xl border border-[#004aad]/15 mt-12">
+              <h4 className="font-display text-xl text-[#004aad] mb-6">Important Notes on Commission</h4>
               <ul className="space-y-4">
                 {commissionNotes.map((n, i) => (
-                  <li key={i} className="flex gap-3 text-white/60 text-sm leading-relaxed">
-                    <span className="text-luxe-cyan text-xs mt-1 flex-shrink-0">&#10038;</span>
-                    <span dangerouslySetInnerHTML={{ __html: n.replace(/total agreed sale price|total sale price/gi, '<strong class="text-white">$&</strong>') }} />
+                  <li key={i} className="flex gap-3 text-[#0d1b2e]/60 text-sm leading-relaxed">
+                    <span className="text-[#004aad] text-xs mt-1 flex-shrink-0">&#10038;</span>
+                    <span dangerouslySetInnerHTML={{ __html: n.replace(/total agreed sale price|total sale price/gi, '<strong class="text-[#0d1b2e]">$&</strong>') }} />
                   </li>
                 ))}
               </ul>
@@ -390,26 +390,26 @@ function Page() {
       </section>
 
       {/* How It Works */}
-      <section id="how" className="py-24 md:py-32 px-6 relative">
+      <section id="how" className="py-24 md:py-32 px-6 bg-[#f4f7fc] relative">
         <Section3DBackground opacity={0.08} />
         <div className="mx-auto max-w-7xl relative z-10">
           <Reveal>
             <SectionEyebrow>Process</SectionEyebrow>
-            <h2 className="font-display text-4xl md:text-6xl text-white mb-6 tracking-tight leading-tight">
-              How the <em className="text-luxe-cyan italic font-serif">Program Works</em>
+            <h2 className="font-display text-4xl md:text-6xl text-[#0d1b2e] mb-6 tracking-tight leading-tight">
+              How the <em className="text-[#004aad] italic font-serif">Program Works</em>
             </h2>
-            <div className="w-16 h-px bg-luxe-cyan mb-16" />
+            <div className="w-16 h-px bg-[#004aad] mb-16" />
           </Reveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8 relative">
-            <div className="hidden lg:block absolute top-9 left-0 right-0 h-px bg-gradient-to-r from-transparent via-luxe-cyan to-transparent" />
+            <div className="hidden lg:block absolute top-9 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#004aad] to-transparent" />
             {steps.map((s, i) => (
               <Reveal key={i} delay={i * 0.07}>
                 <div className="relative">
-                  <div className="w-[72px] h-[72px] border border-luxe-cyan flex items-center justify-center font-display text-2xl text-luxe-cyan bg-background mb-6 relative z-10">
+                  <div className="w-[72px] h-[72px] border border-[#004aad] flex items-center justify-center font-display text-2xl text-[#004aad] bg-white rounded-full mb-6 relative z-10">
                     {s.num}
                   </div>
-                  <h4 className="font-display text-xl text-white mb-3">{s.title}</h4>
-                  <p className="text-sm text-white/50 leading-relaxed">{s.desc}</p>
+                  <h4 className="font-display text-xl text-[#0d1b2e] mb-3">{s.title}</h4>
+                  <p className="text-sm text-[#0d1b2e]/60 leading-relaxed">{s.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -418,25 +418,25 @@ function Page() {
       </section>
 
       {/* Partner Profiles */}
-      <section className="py-24 md:py-32 px-6 bg-ink/30 relative">
+      <section className="py-24 md:py-32 px-6 bg-white relative">
         <Section3DBackground opacity={0.1} />
         <div className="mx-auto max-w-7xl relative z-10">
           <Reveal>
             <SectionEyebrow>Partner Profiles</SectionEyebrow>
-            <h2 className="font-display text-4xl md:text-6xl text-white mb-6 tracking-tight leading-tight">
-              Who Can <em className="text-luxe-cyan italic font-serif">Join?</em>
+            <h2 className="font-display text-4xl md:text-6xl text-[#0d1b2e] mb-6 tracking-tight leading-tight">
+              Who Can <em className="text-[#004aad] italic font-serif">Join?</em>
             </h2>
-            <div className="w-16 h-px bg-luxe-cyan mb-6" />
-            <p className="text-white/60 max-w-2xl mb-12">
+            <div className="w-16 h-px bg-[#004aad] mb-6" />
+            <p className="text-[#0d1b2e]/60 max-w-2xl mb-12">
               Our program is open to a wide range of professionals. If you have a network of potential buyers, you qualify.
             </p>
           </Reveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {partnerTypes.map((p, i) => (
               <Reveal key={i} delay={i * 0.05}>
-                <div className="glass-premium p-8 rounded-2xl border-t-[3px] border-luxe-cyan transition-transform duration-500 hover:-translate-y-1 h-full">
-                  <h4 className="font-display text-xl text-white mb-3">{p.title}</h4>
-                  <p className="text-sm text-white/50 leading-relaxed">{p.desc}</p>
+                <div className="bg-[#f0f5fb] p-8 rounded-2xl border-t-[3px] border-[#004aad] transition-transform duration-500 hover:-translate-y-1 h-full shadow-[0_4px_15px_rgba(0,0,0,0.05)]">
+                  <h4 className="font-display text-xl text-[#0d1b2e] mb-3">{p.title}</h4>
+                  <p className="text-sm text-[#0d1b2e]/60 leading-relaxed">{p.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -445,24 +445,24 @@ function Page() {
       </section>
 
       {/* Eligibility */}
-      <section className="py-24 md:py-32 px-6 relative">
+      <section className="py-24 md:py-32 px-6 bg-[#f4f7fc] relative">
         <Section3DBackground opacity={0.08} />
         <div className="mx-auto max-w-7xl relative z-10">
           <Reveal>
             <SectionEyebrow>Eligibility</SectionEyebrow>
-            <h2 className="font-display text-4xl md:text-6xl text-white mb-6 tracking-tight leading-tight">
-              Who Is <em className="text-luxe-cyan italic font-serif">Eligible?</em>
+            <h2 className="font-display text-4xl md:text-6xl text-[#0d1b2e] mb-6 tracking-tight leading-tight">
+              Who Is <em className="text-[#004aad] italic font-serif">Eligible?</em>
             </h2>
-            <div className="w-16 h-px bg-luxe-cyan mb-12" />
+            <div className="w-16 h-px bg-[#004aad] mb-12" />
           </Reveal>
           <div className="grid md:grid-cols-2 gap-12">
             <Reveal delay={0.05}>
               <div>
-                <h4 className="font-display text-2xl text-white mb-6">&#10003; You Qualify If You Have:</h4>
+                <h4 className="font-display text-2xl text-[#0d1b2e] mb-6">&#10003; You Qualify If You Have:</h4>
                 <ul className="space-y-4">
                   {eligibleYes.map((e, i) => (
-                    <li key={i} className="flex items-start gap-3 text-white/60 text-sm">
-                      <span className="text-emerald-400 font-bold">&#10003;</span>
+                    <li key={i} className="flex items-start gap-3 text-[#0d1b2e]/60 text-sm">
+                      <span className="text-emerald-500 font-bold">&#10003;</span>
                       {e}
                     </li>
                   ))}
@@ -471,11 +471,11 @@ function Page() {
             </Reveal>
             <Reveal delay={0.1}>
               <div>
-                <h4 className="font-display text-2xl text-white mb-6">&#10007; You Are Not Eligible If:</h4>
+                <h4 className="font-display text-2xl text-[#0d1b2e] mb-6">&#10007; You Are Not Eligible If:</h4>
                 <ul className="space-y-4">
                   {eligibleNo.map((e, i) => (
-                    <li key={i} className="flex items-start gap-3 text-white/60 text-sm">
-                      <span className="text-red-400 font-bold">&#10007;</span>
+                    <li key={i} className="flex items-start gap-3 text-[#0d1b2e]/60 text-sm">
+                      <span className="text-red-500 font-bold">&#10007;</span>
                       {e}
                     </li>
                   ))}
@@ -487,28 +487,28 @@ function Page() {
       </section>
 
       {/* Payment Schedule */}
-      <section className="py-24 md:py-32 px-6 bg-ink/30 relative">
+      <section className="py-24 md:py-32 px-6 bg-white relative">
         <Section3DBackground opacity={0.1} />
         <div className="mx-auto max-w-7xl relative z-10">
           <Reveal>
             <SectionEyebrow>Payment Schedule</SectionEyebrow>
-            <h2 className="font-display text-4xl md:text-6xl text-white mb-6 tracking-tight leading-tight">
-              When You <em className="text-luxe-cyan italic font-serif">Get Paid</em>
+            <h2 className="font-display text-4xl md:text-6xl text-[#0d1b2e] mb-6 tracking-tight leading-tight">
+              When You <em className="text-[#004aad] italic font-serif">Get Paid</em>
             </h2>
-            <div className="w-16 h-px bg-luxe-cyan mb-6" />
-            <p className="text-white/60 max-w-2xl mb-12">
+            <div className="w-16 h-px bg-[#004aad] mb-6" />
+            <p className="text-[#0d1b2e]/60 max-w-2xl mb-12">
               All payouts are processed via bank transfer. We do not pay in cash. Below is the exact payout timeline after a booking is confirmed.
             </p>
           </Reveal>
           <div className="relative pl-12 md:pl-16">
-            <div className="absolute left-4 md:left-6 top-0 bottom-0 w-px bg-gradient-to-b from-luxe-cyan to-transparent" />
+            <div className="absolute left-4 md:left-6 top-0 bottom-0 w-px bg-gradient-to-b from-[#004aad] to-transparent" />
             {timeline.map((t, i) => (
               <Reveal key={i} delay={i * 0.07}>
                 <div className="relative pb-12 last:pb-0">
-                  <div className="absolute left-[-32px] md:left-[-40px] top-1 w-3.5 h-3.5 border-2 border-luxe-cyan rounded-full bg-background" />
-                  <p className="text-[10px] uppercase tracking-widest text-luxe-cyan mb-1">{t.tag}</p>
-                  <h4 className="font-display text-xl text-white mb-2">{t.title}</h4>
-                  <p className="text-sm text-white/50 leading-relaxed">{t.desc}</p>
+                  <div className="absolute left-[-32px] md:left-[-40px] top-1 w-3.5 h-3.5 border-2 border-[#004aad] rounded-full bg-white" />
+                  <p className="text-[10px] uppercase tracking-widest text-[#004aad] mb-1">{t.tag}</p>
+                  <h4 className="font-display text-xl text-[#0d1b2e] mb-2">{t.title}</h4>
+                  <p className="text-sm text-[#0d1b2e]/60 leading-relaxed">{t.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -517,22 +517,22 @@ function Page() {
       </section>
 
       {/* Terms */}
-      <section id="terms" className="py-24 md:py-32 px-6 relative">
+      <section id="terms" className="py-24 md:py-32 px-6 bg-[#f4f7fc] relative">
         <Section3DBackground opacity={0.08} />
         <div className="mx-auto max-w-7xl relative z-10">
           <Reveal>
             <SectionEyebrow>Terms and Policies</SectionEyebrow>
-            <h2 className="font-display text-4xl md:text-6xl text-white mb-6 tracking-tight leading-tight">
-              Rules of the <em className="text-luxe-cyan italic font-serif">Program</em>
+            <h2 className="font-display text-4xl md:text-6xl text-[#0d1b2e] mb-6 tracking-tight leading-tight">
+              Rules of the <em className="text-[#004aad] italic font-serif">Program</em>
             </h2>
-            <div className="w-16 h-px bg-luxe-cyan mb-12" />
+            <div className="w-16 h-px bg-[#004aad] mb-12" />
           </Reveal>
           <div className="grid md:grid-cols-2 gap-6">
             {terms.map((t, i) => (
               <Reveal key={i} delay={i * 0.04}>
-                <div className="glass-premium p-8 rounded-xl border-l-[3px] border-luxe-cyan h-full">
-                  <h4 className="font-display text-lg text-luxe-cyan mb-3">{t.title}</h4>
-                  <p className="text-sm text-white/50 leading-relaxed">{t.desc}</p>
+                <div className="bg-white p-8 rounded-xl border-l-[3px] border-[#004aad] h-full shadow-[0_4px_15px_rgba(0,0,0,0.05)]">
+                  <h4 className="font-display text-lg text-[#004aad] mb-3">{t.title}</h4>
+                  <p className="text-sm text-[#0d1b2e]/60 leading-relaxed">{t.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -541,17 +541,17 @@ function Page() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="py-24 md:py-32 px-6 bg-ink/30 relative">
+      <section id="faq" className="py-24 md:py-32 px-6 bg-white relative">
         <Section3DBackground opacity={0.1} />
         <div className="mx-auto max-w-4xl relative z-10">
           <Reveal>
             <SectionEyebrow>Frequently Asked Questions</SectionEyebrow>
-            <h2 className="font-display text-4xl md:text-6xl text-white mb-6 tracking-tight leading-tight">
-              Everything You <em className="text-luxe-cyan italic font-serif">Need to Know</em>
+            <h2 className="font-display text-4xl md:text-6xl text-[#0d1b2e] mb-6 tracking-tight leading-tight">
+              Everything You <em className="text-[#004aad] italic font-serif">Need to Know</em>
             </h2>
-            <div className="w-16 h-px bg-luxe-cyan mb-12" />
+            <div className="w-16 h-px bg-[#004aad] mb-12" />
           </Reveal>
-          <div className="divide-y divide-white/5">
+          <div className="divide-y divide-black/6">
             {faqs.map((f, i) => (
               <Reveal key={i} delay={i * 0.03}>
                 <div>
@@ -559,9 +559,9 @@ function Page() {
                     onClick={() => setOpenFaq(openFaq === i ? null : i)}
                     className="w-full flex justify-between items-center py-6 gap-6 text-left"
                   >
-                    <span className="font-display text-lg md:text-xl text-white">{f.q}</span>
+                    <span className="font-display text-lg md:text-xl text-[#0d1b2e]">{f.q}</span>
                     <span
-                      className={`w-7 h-7 border border-luxe-cyan flex items-center justify-center text-luxe-cyan flex-shrink-0 transition-transform duration-300 ${
+                      className={`w-7 h-7 border border-[#004aad] flex items-center justify-center text-[#004aad] flex-shrink-0 transition-transform duration-300 ${
                         openFaq === i ? "rotate-45" : ""
                       }`}
                     >
@@ -573,7 +573,7 @@ function Page() {
                       openFaq === i ? "max-h-48 pb-6" : "max-h-0"
                     }`}
                   >
-                    <p className="text-sm text-white/60 leading-relaxed">{f.a}</p>
+                    <p className="text-sm text-[#0d1b2e]/60 leading-relaxed">{f.a}</p>
                   </div>
                 </div>
               </Reveal>
@@ -583,21 +583,21 @@ function Page() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 md:py-32 px-6 border-y border-luxe-cyan/20 bg-gradient-to-br from-ink/50 to-luxe-blue/5 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_700px_500px_at_50%_50%,rgba(0,191,255,0.06),transparent)]" />
+      <section className="py-24 md:py-32 px-6 border-y border-[#004aad]/15 bg-[#f0f5fb] relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_700px_500px_at_50%_50%,rgba(0,74,173,0.05),transparent)]" />
         <div className="mx-auto max-w-4xl text-center relative z-10">
           <Reveal>
-            <h2 className="font-display text-4xl md:text-7xl text-white mb-6 tracking-tight leading-tight">
-              {cta.heading} <em className="text-luxe-cyan italic font-serif">{cta.heading_accent}</em>
+            <h2 className="font-display text-4xl md:text-7xl text-[#0d1b2e] mb-6 tracking-tight leading-tight">
+              {cta.heading} <em className="text-[#004aad] italic font-serif">{cta.heading_accent}</em>
             </h2>
-            <p className="text-white/60 text-lg mb-12 max-w-xl mx-auto leading-relaxed">{cta.body}</p>
+            <p className="text-[#0d1b2e]/60 text-lg mb-12 max-w-xl mx-auto leading-relaxed">{cta.body}</p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <a href={cta.cta_href} className="btn-magnetic btn-luxe px-10 py-4 rounded-full">
+              <a href={cta.cta_href} className="btn-magnetic bg-[#004aad] text-white hover:bg-[#003a8a] px-10 py-4 rounded-full transition-colors">
                 {cta.cta_label}
               </a>
               <a
                 href={`tel:${cta.phone}`}
-                className="btn-magnetic px-10 py-4 rounded-full border border-white/20 text-white hover:border-luxe-cyan hover:text-luxe-cyan transition-colors font-semibold text-xs uppercase tracking-widest"
+                className="btn-magnetic px-10 py-4 rounded-full border border-[#004aad]/25 text-[#0d1b2e]/70 hover:border-[#004aad] hover:text-[#004aad] transition-colors font-semibold text-xs uppercase tracking-widest"
               >
                 Call Us: {cta.phone}
               </a>
@@ -607,53 +607,53 @@ function Page() {
       </section>
 
       {/* Registration Form */}
-      <section id="register" className="py-24 md:py-32 px-6 relative">
+      <section id="register" className="py-24 md:py-32 px-6 bg-[#f4f7fc] relative">
         <Section3DBackground opacity={0.08} />
         <div className="mx-auto max-w-7xl relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             <Reveal>
               <div>
                 <SectionEyebrow>Get Started</SectionEyebrow>
-                <h2 className="font-display text-4xl md:text-5xl text-white mb-6 tracking-tight leading-tight">
+                <h2 className="font-display text-4xl md:text-5xl text-[#0d1b2e] mb-6 tracking-tight leading-tight">
                   Register as a<br />Channel Partner
                 </h2>
-                <p className="text-white/60 leading-relaxed mb-8">
+                <p className="text-[#0d1b2e]/60 leading-relaxed mb-8">
                   Fill in the form and our partnership team will reach out within 24 hours to complete your onboarding.
                 </p>
                 <div className="space-y-5">
                   <div className="flex gap-3 items-start">
-                    <span className="text-luxe-cyan mt-0.5">&#128205;</span>
+                    <span className="text-[#004aad] mt-0.5">&#128205;</span>
                     <div>
-                      <p className="text-xs uppercase tracking-widest text-white/50 mb-1">Office Address</p>
-                      <p className="text-white text-sm">{contact.address}</p>
+                      <p className="text-xs uppercase tracking-widest text-[#0d1b2e]/50 mb-1">Office Address</p>
+                      <p className="text-[#0d1b2e] text-sm">{contact.address}</p>
                     </div>
                   </div>
                   <div className="flex gap-3 items-start">
-                    <span className="text-luxe-cyan mt-0.5">&#128222;</span>
+                    <span className="text-[#004aad] mt-0.5">&#128222;</span>
                     <div>
-                      <p className="text-xs uppercase tracking-widest text-white/50 mb-1">Phone / WhatsApp</p>
-                      <p className="text-white text-sm">{contact.phone}</p>
+                      <p className="text-xs uppercase tracking-widest text-[#0d1b2e]/50 mb-1">Phone / WhatsApp</p>
+                      <p className="text-[#0d1b2e] text-sm">{contact.phone}</p>
                     </div>
                   </div>
                   <div className="flex gap-3 items-start">
-                    <span className="text-luxe-cyan mt-0.5">&#9993;</span>
+                    <span className="text-[#004aad] mt-0.5">&#9993;</span>
                     <div>
-                      <p className="text-xs uppercase tracking-widest text-white/50 mb-1">Email</p>
-                      <p className="text-white text-sm">{contact.email}</p>
+                      <p className="text-xs uppercase tracking-widest text-[#0d1b2e]/50 mb-1">Email</p>
+                      <p className="text-[#0d1b2e] text-sm">{contact.email}</p>
                     </div>
                   </div>
                   <div className="flex gap-3 items-start">
-                    <span className="text-luxe-cyan mt-0.5">&#9200;</span>
+                    <span className="text-[#004aad] mt-0.5">&#9200;</span>
                     <div>
-                      <p className="text-xs uppercase tracking-widest text-white/50 mb-1">Office Hours</p>
-                      <p className="text-white text-sm">{contact.hours}</p>
+                      <p className="text-xs uppercase tracking-widest text-[#0d1b2e]/50 mb-1">Office Hours</p>
+                      <p className="text-[#0d1b2e] text-sm">{contact.hours}</p>
                     </div>
                   </div>
                 </div>
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <form className="glass-premium rounded-3xl p-8 md:p-10 border border-white/10 space-y-5">
+              <form className="bg-white rounded-3xl p-8 md:p-10 border border-black/6 shadow-[0_4px_20px_rgba(0,0,0,0.05)] space-y-5">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <FormField label="Full Name" placeholder="Your full name" />
                   <FormField label="Aadhaar / PAN No." placeholder="XXXX-XXXX-XXXX" />
@@ -664,52 +664,52 @@ function Page() {
                 </div>
                 <div>
                   <label className="block">
-                    <span className="text-[10px] uppercase tracking-widest text-white/50 font-medium mb-2 block">
+                    <span className="text-[10px] uppercase tracking-widest text-[#0d1b2e]/60 font-medium mb-2 block">
                       Current Profession / Background
                     </span>
-                    <select className="w-full bg-white/[0.03] border border-white/10 rounded-lg px-4 py-3.5 text-white text-sm focus:outline-none focus:border-luxe-cyan/50 transition-colors appearance-none bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%228%22%20viewBox%3D%220%200%2012%208%22%3E%3Cpath%20fill%3D%22%2300BFFF%22%20d%3D%22M6%208L0%200h12z%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[right_16px_center] pr-10">
-                      <option value="" className="bg-ink">Select your profile</option>
-                      <option className="bg-ink">Real Estate Agent / Dealer</option>
-                      <option className="bg-ink">Property Consultant</option>
-                      <option className="bg-ink">Digital Marketer / Influencer</option>
-                      <option className="bg-ink">Professional (Doctor/Lawyer/Accountant)</option>
-                      <option className="bg-ink">Business Owner</option>
-                      <option className="bg-ink">Freelancer</option>
-                      <option className="bg-ink">Other</option>
+                    <select className="w-full bg-white border border-black/8 rounded-lg px-4 py-3.5 text-[#0d1b2e] text-sm focus:outline-none focus:border-[#004aad]/50 transition-colors appearance-none bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%228%22%20viewBox%3D%220%200%2012%208%22%3E%3Cpath%20fill%3D%22%23004aad%22%20d%3D%22M6%208L0%200h12z%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[right_16px_center] pr-10">
+                      <option value="" className="bg-white text-[#0d1b2e]">Select your profile</option>
+                      <option className="bg-white text-[#0d1b2e]">Real Estate Agent / Dealer</option>
+                      <option className="bg-white text-[#0d1b2e]">Property Consultant</option>
+                      <option className="bg-white text-[#0d1b2e]">Digital Marketer / Influencer</option>
+                      <option className="bg-white text-[#0d1b2e]">Professional (Doctor/Lawyer/Accountant)</option>
+                      <option className="bg-white text-[#0d1b2e]">Business Owner</option>
+                      <option className="bg-white text-[#0d1b2e]">Freelancer</option>
+                      <option className="bg-white text-[#0d1b2e]">Other</option>
                     </select>
                   </label>
                 </div>
                 <FormField label="City" placeholder="Your city" />
                 <div>
                   <label className="block">
-                    <span className="text-[10px] uppercase tracking-widest text-white/50 font-medium mb-2 block">
+                    <span className="text-[10px] uppercase tracking-widest text-[#0d1b2e]/60 font-medium mb-2 block">
                       How did you hear about this program?
                     </span>
-                    <select className="w-full bg-white/[0.03] border border-white/10 rounded-lg px-4 py-3.5 text-white text-sm focus:outline-none focus:border-luxe-cyan/50 transition-colors appearance-none bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%228%22%20viewBox%3D%220%200%2012%208%22%3E%3Cpath%20fill%3D%22%2300BFFF%22%20d%3D%22M6%208L0%200h12z%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[right_16px_center] pr-10">
-                      <option value="" className="bg-ink">Select source</option>
-                      <option className="bg-ink">Existing Channel Partner</option>
-                      <option className="bg-ink">Social Media</option>
-                      <option className="bg-ink">Google Search</option>
-                      <option className="bg-ink">Our Office</option>
-                      <option className="bg-ink">WhatsApp / Referral</option>
+                    <select className="w-full bg-white border border-black/8 rounded-lg px-4 py-3.5 text-[#0d1b2e] text-sm focus:outline-none focus:border-[#004aad]/50 transition-colors appearance-none bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%228%22%20viewBox%3D%220%200%2012%208%22%3E%3Cpath%20fill%3D%22%23004aad%22%20d%3D%22M6%208L0%200h12z%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[right_16px_center] pr-10">
+                      <option value="" className="bg-white text-[#0d1b2e]">Select source</option>
+                      <option className="bg-white text-[#0d1b2e]">Existing Channel Partner</option>
+                      <option className="bg-white text-[#0d1b2e]">Social Media</option>
+                      <option className="bg-white text-[#0d1b2e]">Google Search</option>
+                      <option className="bg-white text-[#0d1b2e]">Our Office</option>
+                      <option className="bg-white text-[#0d1b2e]">WhatsApp / Referral</option>
                     </select>
                   </label>
                 </div>
                 <div>
                   <label className="block">
-                    <span className="text-[10px] uppercase tracking-widest text-white/50 font-medium mb-2 block">
+                    <span className="text-[10px] uppercase tracking-widest text-[#0d1b2e]/60 font-medium mb-2 block">
                       Message / Any Questions (Optional)
                     </span>
                     <textarea
                       rows={4}
                       placeholder="Tell us about your network or any questions you have..."
-                      className="w-full bg-white/[0.03] border border-white/10 rounded-lg px-4 py-3.5 text-white text-sm focus:outline-none focus:border-luxe-cyan/50 transition-colors resize-y"
+                      className="w-full bg-white border border-black/8 rounded-lg px-4 py-3.5 text-[#0d1b2e] text-sm focus:outline-none focus:border-[#004aad]/50 transition-colors resize-y"
                     />
                   </label>
                 </div>
                 <button
                   type="submit"
-                  className="w-full btn-magnetic btn-luxe py-4 rounded-lg mt-2"
+                  className="w-full btn-magnetic bg-[#004aad] text-white hover:bg-[#003a8a] transition-colors py-4 rounded-lg mt-2"
                   onClick={(e) => {
                     e.preventDefault();
                     alert("Thank you! Our team will contact you within 24 hours.");
@@ -737,13 +737,13 @@ function FormField({
 }) {
   return (
     <label className="block">
-      <span className="text-[10px] uppercase tracking-widest text-white/50 font-medium mb-2 block">
+      <span className="text-[10px] uppercase tracking-widest text-[#0d1b2e]/60 font-medium mb-2 block">
         {label}
       </span>
       <input
         type={type}
         placeholder={placeholder}
-        className="w-full bg-white/[0.03] border border-white/10 rounded-lg px-4 py-3.5 text-white text-sm focus:outline-none focus:border-luxe-cyan/50 transition-colors"
+        className="w-full bg-white border border-black/8 rounded-lg px-4 py-3.5 text-[#0d1b2e] text-sm focus:outline-none focus:border-[#004aad]/50 transition-colors"
       />
     </label>
   );

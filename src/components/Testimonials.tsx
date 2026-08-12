@@ -36,14 +36,14 @@ function VideoCard({ item }: { item: TestimonialItem }) {
 
   return (
     <div
-      className="relative bg-[#060c16] border border-white/8 rounded-[20px] overflow-hidden flex flex-col select-none group shrink-0 hover:border-[#00BFFF]/30 transition-all duration-500"
+      className="relative bg-white border border-black/8 rounded-[20px] overflow-hidden flex flex-col select-none group shrink-0 hover:border-[#004aad]/30 transition-all duration-500"
       style={{
         width: "280px",
-        boxShadow: "0 12px 48px rgba(0,0,0,0.65), 0 0 0 1px rgba(0,191,255,0.06), 0 2px 8px rgba(0,0,0,0.4)",
+        boxShadow: "0 12px 48px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,74,173,0.06), 0 2px 8px rgba(0,0,0,0.05)",
       }}
     >
       {/* Media 4:5 portrait — video or image */}
-      <div className="relative w-full overflow-hidden bg-[#080d1a]" style={{ aspectRatio: "4/5" }}>
+      <div className="relative w-full overflow-hidden bg-[#eef2f8]" style={{ aspectRatio: "4/5" }}>
         {isMediaImage(videoUrl) ? (
           <img
             src={videoUrl}
@@ -65,14 +65,14 @@ function VideoCard({ item }: { item: TestimonialItem }) {
         )}
         <div
           className="absolute inset-0 pointer-events-none"
-          style={{ background: "linear-gradient(180deg, rgba(6,12,22,0) 40%, rgba(6,12,22,0.9) 100%)" }}
+          style={{ background: "linear-gradient(180deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.85) 100%)" }}
         />
         {/* Cyan glow on hover */}
         <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
           style={{ boxShadow: "inset 0 0 0 1px rgba(0,191,255,0.25)" }} />
-        <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-[#04090f]/75 backdrop-blur-sm border border-[#00BFFF]/30 rounded-full px-2.5 py-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#00BFFF] animate-pulse" />
-          <span className="text-[9px] uppercase tracking-[0.15em] text-[#00BFFF] font-bold">Video</span>
+        <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-white/80 backdrop-blur-sm border border-[#004aad]/25 rounded-full px-2.5 py-1">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#004aad] animate-pulse" />
+          <span className="text-[9px] uppercase tracking-[0.15em] text-[#004aad] font-bold">Video</span>
         </div>
       </div>
 
@@ -86,19 +86,19 @@ function VideoCard({ item }: { item: TestimonialItem }) {
           ))}
         </div>
 
-        <p className="text-white/55 text-sm leading-relaxed flex-1 overflow-hidden line-clamp-3 font-light italic pr-2 mb-4">
+        <p className="text-[#0d1b2e]/55 text-sm leading-relaxed flex-1 overflow-hidden line-clamp-3 font-light italic pr-2 mb-4">
           &ldquo;{item.description}&rdquo;
         </p>
 
-        <div className="pt-4 border-t border-white/[0.06] flex items-center gap-3">
+        <div className="pt-4 border-t border-black/[0.06] flex items-center gap-3">
           <img
             src={item.profile_image}
             alt={item.name}
-            className="w-8 h-8 rounded-full object-cover border border-[#00BFFF]/20"
+            className="w-8 h-8 rounded-full object-cover border border-[#004aad]/20"
           />
           <div>
-            <p className="font-semibold text-white text-sm">{item.name}</p>
-            <p className="text-[#00BFFF]/50 text-[10px] uppercase tracking-widest font-bold">{item.designation}</p>
+            <p className="font-semibold text-[#0d1b2e] text-sm">{item.name}</p>
+            <p className="text-[#004aad]/50 text-[10px] uppercase tracking-widest font-bold">{item.designation}</p>
           </div>
         </div>
       </div>
@@ -123,23 +123,23 @@ export function Testimonials() {
   const doubled = [...items, ...items];
 
   return (
-    <section className="relative py-32 bg-[#04090f] overflow-hidden">
+    <section className="relative py-32 bg-[#f0f5fb] overflow-hidden">
       <Section3DBackground opacity={0.08} />
 
       <div className="absolute top-0 left-0 w-96 h-96 opacity-[0.06]"
-        style={{ background: "radial-gradient(circle, #00BFFF, transparent)" }} />
+        style={{ background: "radial-gradient(circle, #004aad, transparent)" }} />
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] opacity-[0.05]"
-        style={{ background: "radial-gradient(circle, #00BFFF, transparent)" }} />
+        style={{ background: "radial-gradient(circle, #004aad, transparent)" }} />
 
       {/* Heading */}
       <div className="relative z-10 px-4">
         <Reveal>
-          <SectionEyebrow light>{String(c.eyebrow || "Client Narratives")}</SectionEyebrow>
-          <h2 className="font-serif text-5xl md:text-7xl text-center text-white mb-4 max-w-4xl mx-auto tracking-tight leading-tight">
+          <SectionEyebrow>{String(c.eyebrow || "Client Narratives")}</SectionEyebrow>
+          <h2 className="font-serif text-5xl md:text-7xl text-center text-[#0d1b2e] mb-4 max-w-4xl mx-auto tracking-tight leading-tight">
             {String(c.title || "Distinguished")}{" "}
-            <em className="text-[#00BFFF] italic">{String(c.title_accent || "Partnerships")}</em>
+            <em className="text-[#004aad] italic">{String(c.title_accent || "Partnerships")}</em>
           </h2>
-          <p className="text-center text-white/40 mt-4 mb-16 max-w-xl mx-auto font-light text-lg">
+          <p className="text-center text-[#0d1b2e]/60 mt-4 mb-16 max-w-xl mx-auto font-light text-lg">
             {String(c.subtitle || "Voices of excellence from our growing network of homeowners, investors, and partners.")}
           </p>
         </Reveal>
@@ -149,10 +149,10 @@ export function Testimonials() {
       <div className="relative overflow-hidden">
         {/* Left fade */}
         <div className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
-          style={{ background: "linear-gradient(to right, #04090f 0%, transparent 100%)" }} />
+          style={{ background: "linear-gradient(to right, #f0f5fb 0%, transparent 100%)" }} />
         {/* Right fade */}
         <div className="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
-          style={{ background: "linear-gradient(to left, #04090f 0%, transparent 100%)" }} />
+          style={{ background: "linear-gradient(to left, #f0f5fb 0%, transparent 100%)" }} />
 
         <div className="testimonials-marquee-track py-4 px-2">
           {doubled.map((t, idx) => (
@@ -164,12 +164,12 @@ export function Testimonials() {
       {/* CTA */}
       <div className="relative z-10 mt-16 text-center px-4">
         <Reveal>
-          <p className="font-serif italic text-2xl text-white/30 mb-8">
+          <p className="font-serif italic text-2xl text-[#0d1b2e]/30 mb-8">
             {String(c.cta_text || "Join the future of luxury real estate.")}
           </p>
           <button
             onClick={openConsultationModal}
-            className="inline-block px-12 py-5 rounded-full text-[11px] uppercase tracking-[0.3em] font-bold transition-all duration-500 border border-[#00BFFF]/40 text-[#00BFFF] hover:bg-[#00BFFF] hover:text-[#04090f]"
+            className="inline-block px-12 py-5 rounded-full text-[11px] uppercase tracking-[0.3em] font-bold transition-all duration-500 border border-[#004aad]/40 text-[#004aad] hover:bg-[#004aad] hover:text-white"
           >
             Book a Free Consultation →
           </button>
