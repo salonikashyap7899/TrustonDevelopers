@@ -117,7 +117,7 @@ export function PageHero({
   return (
     <section
       ref={ref}
-      className={`relative w-full overflow-hidden ${isFull ? "h-screen min-h-[500px]" : "h-[75vh] min-h-[420px] sm:h-[85vh] sm:min-h-[560px]"} bg-ink`}
+      className={`relative w-full overflow-hidden ${isFull ? "h-screen min-h-[500px]" : "h-[75vh] min-h-[420px] sm:h-[85vh] sm:min-h-[560px]"} bg-[#0d1b2e]`}
     >
       {/* Parallax background */}
       <motion.div style={{ y, scale }} className="absolute inset-0">
@@ -138,7 +138,7 @@ export function PageHero({
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(165deg, rgba(10, 15, 30, 0.4) 0%, rgba(5, 10, 20, 0.8) 60%, rgba(3, 5, 15, 0.95) 100%)",
+            "linear-gradient(165deg, rgba(13, 27, 46, 0.4) 0%, rgba(13, 27, 46, 0.8) 60%, rgba(13, 27, 46, 0.95) 100%)",
         }}
       />
 
@@ -196,10 +196,10 @@ export function PageHero({
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="text-luxe-cyan text-[11px] uppercase tracking-[0.5em] mb-8 flex items-center gap-4 font-bold"
+            className="text-[#004aad] text-[11px] uppercase tracking-[0.5em] mb-8 flex items-center gap-4 font-bold"
           >
             <motion.span
-              className="inline-block h-px bg-luxe-cyan"
+              className="inline-block h-px bg-[#004aad]"
               initial={{ width: 0 }}
               animate={{ width: 50 }}
               transition={{ duration: 1, delay: 0.5 }}
@@ -213,7 +213,9 @@ export function PageHero({
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 1.5, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className={`font-display text-white leading-[0.9] tracking-tighter ${
-            isFull ? "text-[11vw] sm:text-[12vw] md:text-[9.5vw]" : "text-[10vw] sm:text-[8vw] md:text-[7vw] max-w-[90vw]"
+            isFull
+              ? "text-[11vw] sm:text-[12vw] md:text-[9.5vw]"
+              : "text-[10vw] sm:text-[8vw] md:text-[7vw] max-w-[90vw]"
           }`}
         >
           {title}

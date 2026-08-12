@@ -57,8 +57,8 @@ function ROICalculator() {
   }, [investment, years, growth]);
 
   return (
-    <div className="bg-[#060c16] p-8 sm:p-10 rounded-[32px] border border-white/5">
-      <h3 className="font-serif text-2xl sm:text-3xl text-white mb-8 sm:mb-10">Project Your Investment Returns</h3>
+    <div className="bg-white p-8 sm:p-10 rounded-[32px] border border-[#004aad]/15 shadow-md">
+      <h3 className="font-serif text-2xl sm:text-3xl text-[#0d1b2e] mb-8 sm:mb-10">Project Your Investment Returns</h3>
       <div className="grid sm:grid-cols-3 gap-6 sm:gap-8 mb-8 sm:mb-12">
         {[
           { label: "Initial Investment (₹)", value: investment, setter: setInvestment },
@@ -66,12 +66,12 @@ function ROICalculator() {
           { label: "Annual Growth Rate (%)", value: growth, setter: setGrowth },
         ].map(({ label, value, setter }) => (
           <div key={label} className="space-y-3">
-            <label className="text-white/40 text-xs uppercase tracking-widest font-bold">{label}</label>
+            <label className="text-[#0d1b2e]/60 text-xs uppercase tracking-widest font-bold">{label}</label>
             <input
               type="number"
               value={value}
               onChange={(e) => setter(Number(e.target.value))}
-              className="w-full bg-[#04090f] border border-white/10 rounded-xl px-4 sm:px-6 py-3 sm:py-4 text-white focus:border-[#00BFFF] outline-none transition-all text-sm sm:text-base"
+              className="w-full bg-[#f4f7fc] border border-black/8 rounded-xl px-4 sm:px-6 py-3 sm:py-4 text-[#0d1b2e] focus:border-[#004aad] outline-none transition-all text-sm sm:text-base"
             />
           </div>
         ))}
@@ -82,9 +82,9 @@ function ROICalculator() {
           { label: "Total Profit", value: `₹${(results.profit / 10000000).toFixed(2)}Cr` },
           { label: "Return Multiple", value: `${results.multiple.toFixed(1)}x` },
         ].map(({ label, value }) => (
-          <div key={label} className="bg-[#04090f] p-6 sm:p-8 rounded-2xl text-center border border-white/5">
-            <p className="text-[#00BFFF] font-serif text-3xl sm:text-4xl mb-2">{value}</p>
-            <p className="text-white/30 text-[10px] uppercase tracking-widest font-bold">{label}</p>
+          <div key={label} className="bg-[#f0f5fb] p-6 sm:p-8 rounded-2xl text-center border border-[#004aad]/15">
+            <p className="text-[#004aad] font-serif text-3xl sm:text-4xl mb-2">{value}</p>
+            <p className="text-[#0d1b2e]/60 text-[10px] uppercase tracking-widest font-bold">{label}</p>
           </div>
         ))}
       </div>
@@ -127,7 +127,7 @@ function InvestmentConsultingPage() {
   const strategyItems: string[] = Array.isArray(strategyData.items) ? (strategyData.items as string[]) : DEFAULT_STRATEGY_ITEMS;
 
   return (
-    <div className="bg-[#04090f] text-white overflow-x-hidden selection:bg-[#00BFFF] selection:text-[#04090f]">
+    <div className="bg-background text-[#0d1b2e] overflow-x-hidden selection:bg-[#004aad] selection:text-white">
       {/* Hero Section */}
       <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 z-0">
@@ -155,7 +155,7 @@ function InvestmentConsultingPage() {
                 {String(hero.subtitle || "Data-driven real estate investment consulting for HNIs, NRIs, and first-time investors.")}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center">
-                <Link to="/contact" className="px-8 sm:px-10 py-4 sm:py-5 bg-[#00BFFF] text-[#04090f] text-xs font-bold uppercase tracking-[0.2em] rounded-full hover:scale-105 transition-all">
+                <Link to="/contact" className="px-8 sm:px-10 py-4 sm:py-5 bg-[#004aad] text-white text-xs font-bold uppercase tracking-[0.2em] rounded-full hover:bg-[#003a8a] hover:scale-105 transition-all">
                   Start Investment Planning
                 </Link>
                 <Link to="/contact" className="px-8 sm:px-10 py-4 sm:py-5 border-2 border-white/20 text-white text-xs font-bold uppercase tracking-[0.2em] rounded-full hover:border-[#00BFFF] hover:text-[#00BFFF] transition-all">
@@ -173,24 +173,24 @@ function InvestmentConsultingPage() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <Reveal>
               <div>
-                <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-white mb-8 leading-tight">
-                  {String(main.section_1_title || "Why Lucknow")} <em className="text-[#00BFFF] italic">{String(main.section_1_accent || "Now?")}</em>
+                <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#0d1b2e] mb-8 leading-tight">
+                  {String(main.section_1_title || "Why Lucknow")} <em className="text-[#004aad] italic">{String(main.section_1_accent || "Now?")}</em>
                 </h2>
-                <div className="space-y-6 text-white/50 text-base sm:text-lg leading-relaxed font-light">
+                <div className="space-y-6 text-[#0d1b2e]/60 text-base sm:text-lg leading-relaxed font-light">
                   <p>{String(main.section_1_body || "Lucknow is experiencing unprecedented infrastructure investment.")}</p>
-                  <h3 className="text-white font-serif text-xl sm:text-2xl mt-8 mb-4">Our Investment Philosophy</h3>
+                  <h3 className="text-[#0d1b2e] font-serif text-xl sm:text-2xl mt-8 mb-4">Our Investment Philosophy</h3>
                   <p>Great investment decisions are rooted in data, not hunches. We analyze location fundamentals, growth trajectories, legal clarity, and long-term appreciation potential. Every recommendation is backed by market research.</p>
                   <p>We believe in transparency above all. You'll understand why we recommend a specific plot, what its appreciation potential is, what risks exist, and how it fits into your broader goals.</p>
                 </div>
               </div>
             </Reveal>
             <Reveal delay={0.2}>
-              <div className="bg-[#060c16] border border-white/5 p-8 sm:p-12 rounded-[32px] sm:rounded-[48px]">
-                <h3 className="text-[#00BFFF] text-[10px] uppercase tracking-[0.3em] font-bold mb-6 sm:mb-8">Investment Services Include</h3>
+              <div className="bg-white border border-[#004aad]/15 shadow-sm p-8 sm:p-12 rounded-[32px] sm:rounded-[48px]">
+                <h3 className="text-[#004aad] text-[10px] uppercase tracking-[0.3em] font-bold mb-6 sm:mb-8">Investment Services Include</h3>
                 <ul className="space-y-4 sm:space-y-6">
                   {strategyItems.map((item, i) => (
-                    <li key={i} className="flex items-center gap-4 text-white/70 text-base sm:text-lg">
-                      <span className="text-[#00BFFF]">→</span>
+                    <li key={i} className="flex items-center gap-4 text-[#0d1b2e]/70 text-base sm:text-lg">
+                      <span className="text-[#004aad]">→</span>
                       {item}
                     </li>
                   ))}
@@ -202,21 +202,21 @@ function InvestmentConsultingPage() {
       </section>
 
       {/* Services Grid */}
-      <section className="py-20 sm:py-32 px-4 sm:px-6 bg-[#060c16]">
+      <section className="py-20 sm:py-32 px-4 sm:px-6 bg-[#f0f5fb]">
         <div className="max-w-7xl mx-auto">
           <Reveal>
             <div className="text-center mb-12 sm:mb-20">
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-white mb-6">
-                Our Investment <em className="text-[#00BFFF] italic">Services</em>
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#0d1b2e] mb-6">
+                Our Investment <em className="text-[#004aad] italic">Services</em>
               </h2>
             </div>
           </Reveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {investmentServices.map((service, i) => (
               <Reveal key={i} delay={i * 0.1}>
-                <div className="bg-[#04090f] border-l-4 border-transparent hover:border-[#00BFFF] p-8 sm:p-10 rounded-2xl transition-all duration-500 hover:bg-[#00BFFF]/5 h-full">
-                  <h3 className="font-serif text-xl sm:text-2xl text-white mb-4 sm:mb-6">{service.title}</h3>
-                  <p className="text-white/45 text-sm leading-relaxed">{service.desc}</p>
+                <div className="bg-white border-l-4 border-transparent hover:border-[#004aad] p-8 sm:p-10 rounded-2xl transition-all duration-500 hover:bg-[#004aad]/5 hover:shadow-md h-full">
+                  <h3 className="font-serif text-xl sm:text-2xl text-[#0d1b2e] mb-4 sm:mb-6">{service.title}</h3>
+                  <p className="text-[#0d1b2e]/60 text-sm leading-relaxed">{service.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -225,14 +225,14 @@ function InvestmentConsultingPage() {
       </section>
 
       {/* Metrics Section */}
-      <section className="py-20 sm:py-32 px-4 sm:px-6">
+      <section className="py-20 sm:py-32 px-4 sm:px-6 bg-background">
         <div className="max-w-7xl mx-auto">
           <Reveal>
             <div className="text-center mb-12 sm:mb-20">
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-white mb-6">
-                Real Estate Investment <em className="text-[#00BFFF] italic">Metrics</em>
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#0d1b2e] mb-6">
+                Real Estate Investment <em className="text-[#004aad] italic">Metrics</em>
               </h2>
-              <p className="text-white/40 max-w-2xl mx-auto text-base sm:text-lg font-light">
+              <p className="text-[#0d1b2e]/60 max-w-2xl mx-auto text-base sm:text-lg font-light">
                 Understand the numbers behind successful real estate wealth building.
               </p>
             </div>
@@ -240,10 +240,10 @@ function InvestmentConsultingPage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {metrics.map((m, i) => (
               <Reveal key={i} delay={i * 0.1}>
-                <div className="bg-[#060c16] border-t-4 border-[#00BFFF] p-6 sm:p-10 rounded-2xl text-center h-full">
-                  <p className="font-serif text-2xl sm:text-4xl text-[#00BFFF] mb-3 sm:mb-4">{m.value}</p>
-                  <h4 className="text-white font-bold mb-2 sm:mb-4 text-sm sm:text-base">{m.label}</h4>
-                  <p className="text-white/40 text-xs leading-relaxed hidden sm:block">{m.desc}</p>
+                <div className="bg-white shadow-sm border-t-4 border-[#004aad] p-6 sm:p-10 rounded-2xl text-center h-full">
+                  <p className="font-serif text-2xl sm:text-4xl text-[#004aad] mb-3 sm:mb-4">{m.value}</p>
+                  <h4 className="text-[#0d1b2e] font-bold mb-2 sm:mb-4 text-sm sm:text-base">{m.label}</h4>
+                  <p className="text-[#0d1b2e]/60 text-xs leading-relaxed hidden sm:block">{m.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -252,14 +252,14 @@ function InvestmentConsultingPage() {
       </section>
 
       {/* Investor Types */}
-      <section className="py-20 sm:py-32 px-4 sm:px-6 bg-[#060c16]">
+      <section className="py-20 sm:py-32 px-4 sm:px-6 bg-[#f4f7fc]">
         <div className="max-w-7xl mx-auto">
           <Reveal>
             <div className="text-center mb-12 sm:mb-20">
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-white mb-6 leading-tight">
-                Investment Strategies by <em className="text-[#00BFFF] italic">Investor Type</em>
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#0d1b2e] mb-6 leading-tight">
+                Investment Strategies by <em className="text-[#004aad] italic">Investor Type</em>
               </h2>
-              <p className="text-white/40 max-w-2xl mx-auto text-base sm:text-lg font-light">
+              <p className="text-[#0d1b2e]/60 max-w-2xl mx-auto text-base sm:text-lg font-light">
                 Different investors have different goals. We tailor strategies to align with your timeline and risk appetite.
               </p>
             </div>
@@ -267,13 +267,13 @@ function InvestmentConsultingPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {investorTypes.map((investor, i) => (
               <Reveal key={i} delay={i * 0.1}>
-                <div className="bg-[#04090f] border-b-4 border-[#00BFFF] p-8 sm:p-10 rounded-3xl flex flex-col h-full">
-                  <h3 className="font-serif text-xl sm:text-2xl text-white mb-4">{investor.type}</h3>
-                  <p className="text-white/45 text-sm leading-relaxed mb-8 sm:mb-10 flex-grow">{investor.desc}</p>
+                <div className="bg-white shadow-sm border-b-4 border-[#004aad] p-8 sm:p-10 rounded-3xl flex flex-col h-full">
+                  <h3 className="font-serif text-xl sm:text-2xl text-[#0d1b2e] mb-4">{investor.type}</h3>
+                  <p className="text-[#0d1b2e]/60 text-sm leading-relaxed mb-8 sm:mb-10 flex-grow">{investor.desc}</p>
                   <ul className="space-y-3 sm:space-y-4">
                     {(Array.isArray(investor.benefits) ? investor.benefits : []).map((b: string, bi: number) => (
-                      <li key={bi} className="text-white/60 text-xs flex items-start gap-3">
-                        <span className="text-[#00BFFF]">✓</span> {b}
+                      <li key={bi} className="text-[#0d1b2e]/70 text-xs flex items-start gap-3">
+                        <span className="text-[#004aad]">✓</span> {b}
                       </li>
                     ))}
                   </ul>
@@ -285,12 +285,12 @@ function InvestmentConsultingPage() {
       </section>
 
       {/* Tools Section */}
-      <section className="py-20 sm:py-32 px-4 sm:px-6">
+      <section className="py-20 sm:py-32 px-4 sm:px-6 bg-background">
         <div className="max-w-7xl mx-auto">
           <Reveal>
             <div className="text-center mb-12 sm:mb-20">
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-white mb-6">
-                Data & <em className="text-[#00BFFF] italic">Insights</em>
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#0d1b2e] mb-6">
+                Data & <em className="text-[#004aad] italic">Insights</em>
               </h2>
             </div>
           </Reveal>
@@ -306,21 +306,21 @@ function InvestmentConsultingPage() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-20 sm:py-32 px-4 sm:px-6 bg-[#060c16]">
+      <section className="py-20 sm:py-32 px-4 sm:px-6 bg-[#f0f5fb]">
         <div className="max-w-7xl mx-auto">
           <Reveal>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-white mb-12 sm:mb-20 text-center">
-              Investor <em className="text-[#00BFFF] italic">Testimonials</em>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#0d1b2e] mb-12 sm:mb-20 text-center">
+              Investor <em className="text-[#004aad] italic">Testimonials</em>
             </h2>
           </Reveal>
           <div className="grid sm:grid-cols-2 gap-6 sm:gap-8">
             {testimonials.map((t, i) => (
               <Reveal key={i} delay={i * 0.1}>
-                <div className="bg-[#04090f] border-l-4 border-[#00BFFF] p-8 sm:p-10 rounded-2xl h-full flex flex-col">
-                  <p className="text-white/60 italic text-base sm:text-lg leading-relaxed mb-6 sm:mb-8 flex-grow">"{t.quote}"</p>
+                <div className="bg-white shadow-sm border-l-4 border-[#004aad] p-8 sm:p-10 rounded-2xl h-full flex flex-col">
+                  <p className="text-[#0d1b2e]/70 italic text-base sm:text-lg leading-relaxed mb-6 sm:mb-8 flex-grow">"{t.quote}"</p>
                   <div>
-                    <p className="text-white font-bold">{t.author}</p>
-                    <p className="text-[#00BFFF] text-xs uppercase tracking-widest mt-1">{t.role}</p>
+                    <p className="text-[#0d1b2e] font-bold">{t.author}</p>
+                    <p className="text-[#004aad] text-xs uppercase tracking-widest mt-1">{t.role}</p>
                   </div>
                 </div>
               </Reveal>
@@ -330,16 +330,16 @@ function InvestmentConsultingPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 sm:py-32 px-4 sm:px-6 text-center">
+      <section className="py-20 sm:py-32 px-4 sm:px-6 text-center bg-background">
         <Reveal>
           <div className="max-w-4xl mx-auto">
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl mb-6 sm:mb-8">
-              {String(ctaData.title || "Ready to Build Your Real Estate")} <em className="text-[#00BFFF] italic">{String(ctaData.title_accent || "Wealth")}</em>?
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl mb-6 sm:mb-8 text-[#0d1b2e]">
+              {String(ctaData.title || "Ready to Build Your Real Estate")} <em className="text-[#004aad] italic">{String(ctaData.title_accent || "Wealth")}</em>?
             </h2>
-            <p className="text-white/50 text-base sm:text-lg mb-10 sm:mb-12">
+            <p className="text-[#0d1b2e]/60 text-base sm:text-lg mb-10 sm:mb-12">
               {String(ctaData.body || "Schedule a confidential consultation with our investment advisory team.")}
             </p>
-            <Link to="/contact" className="px-10 sm:px-12 py-4 sm:py-5 bg-[#00BFFF] text-[#04090f] text-xs font-bold uppercase tracking-[0.2em] rounded-full hover:scale-105 transition-all inline-block">
+            <Link to="/contact" className="px-10 sm:px-12 py-4 sm:py-5 bg-[#004aad] text-white text-xs font-bold uppercase tracking-[0.2em] rounded-full hover:bg-[#003a8a] hover:scale-105 transition-all inline-block shadow-md">
               {String(ctaData.cta_label || "Book Free Investment Consultation")}
             </Link>
           </div>

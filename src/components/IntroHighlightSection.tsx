@@ -23,7 +23,14 @@ function MediaCircle({ item, className }: { item: MediaItem; className: string }
   if (item.video_url) {
     return (
       <div className={`rounded-full overflow-hidden ${className}`}>
-        <video src={item.video_url} autoPlay muted loop playsInline className="w-full h-full object-cover" />
+        <video
+          src={item.video_url}
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full h-full object-cover"
+        />
       </div>
     );
   }
@@ -41,16 +48,18 @@ export function IntroHighlightSection() {
     title_accent: "Living",
     subtitle: "Real Estate",
     body: "Welcome to the era of TrustOn, where we blend cinematic storytelling with architectural excellence. Our mission is to create billion-dollar luxury experiences that transcend traditional real estate.",
-    body_secondary: "From interactive 3D environments to immersive lifestyle offerings, every detail is crafted for the elite.",
+    body_secondary:
+      "From interactive 3D environments to immersive lifestyle offerings, every detail is crafted for the elite.",
     cta_label: "Discover Our Vision",
     accent_label: "Innovation",
     accent_body: "Pioneering futuristic living through architectural mastery.",
     images: DEFAULT_IMAGES,
   });
 
-  const images: MediaItem[] = Array.isArray(c.images) && (c.images as MediaItem[]).length > 0
-    ? (c.images as MediaItem[]).slice(0, 4)
-    : DEFAULT_IMAGES;
+  const images: MediaItem[] =
+    Array.isArray(c.images) && (c.images as MediaItem[]).length > 0
+      ? (c.images as MediaItem[]).slice(0, 4)
+      : DEFAULT_IMAGES;
 
   while (images.length < 4) images.push(DEFAULT_IMAGES[images.length % DEFAULT_IMAGES.length]);
 
@@ -83,7 +92,10 @@ export function IntroHighlightSection() {
 
       <div className="relative z-10 max-w-7xl mx-auto w-full">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
-          <motion.div style={{ scale, y: y1 }} className="relative flex items-center justify-center">
+          <motion.div
+            style={{ scale, y: y1 }}
+            className="relative flex items-center justify-center"
+          >
             <div className="grid grid-cols-2 gap-3 sm:gap-4 relative">
               <MediaCircle
                 item={images[0]}
@@ -114,8 +126,10 @@ export function IntroHighlightSection() {
               <div className="text-[#00BFFF] text-[10px] uppercase tracking-[0.3em] mb-3 font-bold">
                 {String(c.accent_label || "Innovation")}
               </div>
-              <p className="text-white/60 text-xs lg:text-sm leading-relaxed font-light">
-                {String(c.accent_body || "Pioneering futuristic living through architectural mastery.")}
+              <p className="text-[#0d1b2e]/55 text-xs lg:text-sm leading-relaxed font-light">
+                {String(
+                  c.accent_body || "Pioneering futuristic living through architectural mastery.",
+                )}
               </p>
             </motion.div>
           </motion.div>
@@ -123,8 +137,8 @@ export function IntroHighlightSection() {
           <div className="space-y-12">
             <Reveal>
               <div className="flex items-center gap-4 mb-4">
-                <span className="w-12 h-px bg-luxe-cyan" />
-                <span className="text-luxe-cyan text-xs uppercase tracking-[0.4em] font-bold">
+                <span className="w-12 h-px text-[#004aad]" />
+                <span className="text-[#004aad] text-xs uppercase tracking-[0.4em] font-bold">
                   {c.eyebrow || "New Generation"}
                 </span>
               </div>
@@ -132,27 +146,39 @@ export function IntroHighlightSection() {
 
             <SwipeReveal text={String(c.title || "Modern")}>
               <h2 className="font-serif leading-tight tracking-tight">
-                <span className="block text-4xl md:text-5xl lg:text-6xl text-white font-light uppercase tracking-widest">
+                <span className="block text-4xl md:text-5xl lg:text-6xl text-[#0d1b2e] font-light uppercase tracking-widest">
                   {String(c.title || "Modern")}
                 </span>
                 <span className="block text-4xl md:text-5xl lg:text-6xl text-[#00BFFF] font-light italic mt-2">
                   {String(c.title_accent || "Living")}
                 </span>
-                <span className="block text-4xl md:text-5xl lg:text-6xl text-white/40 font-light mt-2">
+                <span className="block text-4xl md:text-5xl lg:text-6xl text-[#0d1b2e]/35 font-light mt-2">
                   {String(c.subtitle || "Real Estate")}
                 </span>
               </h2>
             </SwipeReveal>
 
             <Reveal delay={0.3}>
-              <div className="space-y-6 text-white/50 text-lg lg:text-xl font-light leading-relaxed">
-                <p>{String(c.body || "Welcome to the era of TrustOn, where we blend cinematic storytelling with architectural excellence.")}</p>
-                <p>{String(c.body_secondary || "From interactive 3D environments to immersive lifestyle offerings, every detail is crafted for the elite.")}</p>
+              <div className="space-y-6 text-[#0d1b2e]/50 text-lg lg:text-xl font-light leading-relaxed">
+                <p>
+                  {String(
+                    c.body ||
+                      "Welcome to the era of TrustOn, where we blend cinematic storytelling with architectural excellence.",
+                  )}
+                </p>
+                <p>
+                  {String(
+                    c.body_secondary ||
+                      "From interactive 3D environments to immersive lifestyle offerings, every detail is crafted for the elite.",
+                  )}
+                </p>
               </div>
             </Reveal>
 
             <Reveal delay={0.5}>
-              <button className="btn-magnetic btn-luxe px-12">{String(c.cta_label || "Discover Our Vision")}</button>
+              <button className="btn-magnetic btn-luxe px-12">
+                {String(c.cta_label || "Discover Our Vision")}
+              </button>
             </Reveal>
           </div>
         </div>
@@ -162,7 +188,7 @@ export function IntroHighlightSection() {
         style={{ y: y1 }}
         className="absolute top-1/2 -left-24 -translate-y-1/2 rotate-90 pointer-events-none opacity-[0.03]"
       >
-        <span className="text-[12rem] font-display text-white whitespace-nowrap uppercase tracking-tighter">
+        <span className="text-[12rem] font-display text-[#0d1b2e] whitespace-nowrap uppercase tracking-tighter">
           Truston Empire
         </span>
       </motion.div>

@@ -316,23 +316,23 @@ function PrimeEstateExtra() {
       </div>
 
       {/* ── LOCATION ADVANTAGE ── */}
-      <section className="py-20 px-6 md:px-16 border-b border-white/8">
+      <section className="py-20 px-6 md:px-16 border-b border-black/6">
         <div className="max-w-[1180px] mx-auto">
           <Reveal>
-            <p className="text-[#00BFFF] text-[11px] font-bold tracking-[0.25em] uppercase mb-3 flex items-center gap-3">
-              <span className="w-6 h-px bg-[#00BFFF]" /> {String(locationC.eyebrow || "Location Advantage")}
+            <p className="text-[#004aad] text-[11px] font-bold tracking-[0.25em] uppercase mb-3 flex items-center gap-3">
+              <span className="w-6 h-px bg-[#004aad]" /> {String(locationC.eyebrow || "Location Advantage")}
             </p>
-            <h2 className="font-serif text-[clamp(26px,3.4vw,36px)] font-semibold text-white mb-10">
-              {String(locationC.heading || "Well Connected to")} <em className="italic text-[#00BFFF]">{String(locationC.heading_em || "Every Corner of Lucknow")}</em>
+            <h2 className="font-serif text-[clamp(26px,3.4vw,36px)] font-semibold text-[#0d1b2e] mb-10">
+              {String(locationC.heading || "Well Connected to")} <em className="italic text-[#004aad]">{String(locationC.heading_em || "Every Corner of Lucknow")}</em>
             </h2>
           </Reveal>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/5 border border-white/5 rounded-2xl overflow-hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-black/6 border border-black/6 rounded-2xl overflow-hidden">
             {locations.map((loc, i) => (
               <Reveal key={loc.num} delay={i * 0.07}>
-                <div className="bg-[#060c16] hover:bg-[#080d1a] transition-colors duration-300 p-8">
-                  <p className="font-serif italic text-[#00BFFF]/50 text-sm mb-4 tracking-wider">{loc.num}</p>
-                  <h3 className="font-serif text-xl font-semibold text-white mb-3">{loc.title}</h3>
-                  <p className="text-[13.5px] text-white/45 leading-[1.7]">{loc.desc}</p>
+                <div className="bg-[#f0f5fb] hover:bg-white transition-colors duration-300 p-8">
+                  <p className="font-serif italic text-[#004aad]/50 text-sm mb-4 tracking-wider">{loc.num}</p>
+                  <h3 className="font-serif text-xl font-semibold text-[#0d1b2e] mb-3">{loc.title}</h3>
+                  <p className="text-[13.5px] text-[#0d1b2e]/60 leading-[1.7]">{loc.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -341,14 +341,14 @@ function PrimeEstateExtra() {
       </section>
 
       {/* ── DEVELOPMENT PHASES ── */}
-      <section className="py-20 px-6 md:px-16 border-b border-white/8 bg-[#060c16]">
+      <section className="py-20 px-6 md:px-16 border-b border-black/6 bg-white">
         <div className="max-w-[1180px] mx-auto">
           <Reveal>
-            <p className="text-[#00BFFF] text-[11px] font-bold tracking-[0.25em] uppercase mb-3 flex items-center gap-3">
-              <span className="w-6 h-px bg-[#00BFFF]" /> Development Phases
+            <p className="text-[#004aad] text-[11px] font-bold tracking-[0.25em] uppercase mb-3 flex items-center gap-3">
+              <span className="w-6 h-px bg-[#004aad]" /> Development Phases
             </p>
-            <h2 className="font-serif text-[clamp(26px,3.4vw,36px)] font-semibold text-white mb-10">
-              Structured in <em className="italic text-[#00BFFF]">Two Phases</em>
+            <h2 className="font-serif text-[clamp(26px,3.4vw,36px)] font-semibold text-[#0d1b2e] mb-10">
+              Structured in <em className="italic text-[#004aad]">Two Phases</em>
             </h2>
           </Reveal>
           <div className="grid md:grid-cols-2 gap-7">
@@ -357,13 +357,13 @@ function PrimeEstateExtra() {
                 <div
                   className="rounded-2xl p-8 border relative overflow-hidden"
                   style={{
-                    borderColor: ph.active ? "rgba(0,191,255,0.35)" : "rgba(255,255,255,0.08)",
-                    background: ph.active ? "rgba(0,191,255,0.04)" : "#04090f",
+                    borderColor: ph.active ? "rgba(0,74,173,0.35)" : "rgba(0,0,0,0.08)",
+                    background: ph.active ? "rgba(0,74,173,0.04)" : "#f4f7fc",
                   }}
                 >
                   <p
                     className="absolute top-6 right-6 font-serif text-[6rem] font-semibold leading-none select-none pointer-events-none"
-                    style={{ color: ph.active ? "rgba(0,191,255,0.06)" : "rgba(255,255,255,0.04)" }}
+                    style={{ color: ph.active ? "rgba(0,74,173,0.06)" : "rgba(0,0,0,0.04)" }}
                   >
                     {ph.num}
                   </p>
@@ -371,18 +371,18 @@ function PrimeEstateExtra() {
                     className="inline-block text-[10px] font-bold tracking-[0.18em] uppercase px-3 py-1.5 rounded-full mb-5"
                     style={
                       ph.active
-                        ? { background: "rgba(0,191,255,0.12)", color: "#00BFFF" }
-                        : { background: "rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.4)" }
+                        ? { background: "rgba(0,74,173,0.12)", color: "#004aad" }
+                        : { background: "rgba(0,0,0,0.06)", color: "rgba(13,27,46,0.6)" }
                     }
                   >
                     {ph.badge}
                   </span>
-                  <h3 className="font-serif text-2xl font-semibold text-white mb-3">{ph.title}</h3>
-                  <p className="text-[13.5px] text-white/45 leading-[1.7] mb-6">{ph.desc}</p>
+                  <h3 className="font-serif text-2xl font-semibold text-[#0d1b2e] mb-3">{ph.title}</h3>
+                  <p className="text-[13.5px] text-[#0d1b2e]/60 leading-[1.7] mb-6">{ph.desc}</p>
                   <ul className="space-y-2.5">
                     {ph.items.map((item) => (
-                      <li key={item} className="flex items-center gap-3 text-[13px] text-white/55">
-                        <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: ph.active ? "#00BFFF" : "rgba(255,255,255,0.25)" }} />
+                      <li key={item} className="flex items-center gap-3 text-[13px] text-[#0d1b2e]/60">
+                        <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: ph.active ? "#004aad" : "rgba(0,0,0,0.25)" }} />
                         {item}
                       </li>
                     ))}
@@ -395,24 +395,24 @@ function PrimeEstateExtra() {
       </section>
 
       {/* ── WHY PRIME ESTATE ── */}
-      <section className="py-20 px-6 md:px-16 border-b border-white/8">
+      <section className="py-20 px-6 md:px-16 border-b border-black/6 bg-[#f4f7fc]">
         <div className="max-w-[1180px] mx-auto">
           <Reveal>
-            <p className="text-[#00BFFF] text-[11px] font-bold tracking-[0.25em] uppercase mb-3 flex items-center gap-3">
-              <span className="w-6 h-px bg-[#00BFFF]" /> {String(whyC.eyebrow || "Why Prime Estate")}
+            <p className="text-[#004aad] text-[11px] font-bold tracking-[0.25em] uppercase mb-3 flex items-center gap-3">
+              <span className="w-6 h-px bg-[#004aad]" /> {String(whyC.eyebrow || "Why Prime Estate")}
             </p>
-            <h2 className="font-serif text-[clamp(26px,3.4vw,36px)] font-semibold text-white mb-10">
-              {String(whyC.heading || "Invest with")} <em className="italic text-[#00BFFF]">{String(whyC.heading_em || "Clarity & Confidence")}</em>
+            <h2 className="font-serif text-[clamp(26px,3.4vw,36px)] font-semibold text-[#0d1b2e] mb-10">
+              {String(whyC.heading || "Invest with")} <em className="italic text-[#004aad]">{String(whyC.heading_em || "Clarity & Confidence")}</em>
             </h2>
           </Reveal>
-          <div className="divide-y divide-white/8 border-y border-white/8">
+          <div className="divide-y divide-black/6 border-y border-black/6">
             {reasons.map((r, i) => (
               <Reveal key={r.num} delay={i * 0.06}>
                 <div className="grid grid-cols-[4rem_1fr] gap-8 py-8 items-start group hover:pl-2 transition-all duration-300">
-                  <p className="font-serif italic text-[2.2rem] text-[#00BFFF]/20 leading-none text-right pt-1 group-hover:text-[#00BFFF]/40 transition-colors">{r.num}</p>
+                  <p className="font-serif italic text-[2.2rem] text-[#004aad]/30 leading-none text-right pt-1 group-hover:text-[#004aad]/60 transition-colors">{r.num}</p>
                   <div>
-                    <h3 className="font-serif text-[1.25rem] font-semibold text-white mb-2">{r.title}</h3>
-                    <p className="text-[13.5px] text-white/45 leading-[1.7]">{r.desc}</p>
+                    <h3 className="font-serif text-[1.25rem] font-semibold text-[#0d1b2e] mb-2">{r.title}</h3>
+                    <p className="text-[13.5px] text-[#0d1b2e]/60 leading-[1.7]">{r.desc}</p>
                   </div>
                 </div>
               </Reveal>
@@ -422,30 +422,30 @@ function PrimeEstateExtra() {
       </section>
 
       {/* ── FAQ ── */}
-      <section className="py-20 px-6 md:px-16 border-b border-white/8 bg-[#060c16]">
+      <section className="py-20 px-6 md:px-16 border-b border-black/6 bg-white">
         <div className="max-w-[1180px] mx-auto">
           <Reveal>
-            <p className="text-[#00BFFF] text-[11px] font-bold tracking-[0.25em] uppercase mb-3 flex items-center gap-3">
-              <span className="w-6 h-px bg-[#00BFFF]" /> {String(faqC.eyebrow || "Frequently Asked")}
+            <p className="text-[#004aad] text-[11px] font-bold tracking-[0.25em] uppercase mb-3 flex items-center gap-3">
+              <span className="w-6 h-px bg-[#004aad]" /> {String(faqC.eyebrow || "Frequently Asked")}
             </p>
-            <h2 className="font-serif text-[clamp(26px,3.4vw,36px)] font-semibold text-white mb-10">
-              {String(faqC.heading || "Common Questions About")} <em className="italic text-[#00BFFF]">{String(faqC.heading_em || "Prime Estate")}</em>
+            <h2 className="font-serif text-[clamp(26px,3.4vw,36px)] font-semibold text-[#0d1b2e] mb-10">
+              {String(faqC.heading || "Common Questions About")} <em className="italic text-[#004aad]">{String(faqC.heading_em || "Prime Estate")}</em>
             </h2>
           </Reveal>
-          <div className="divide-y divide-white/8 border-y border-white/8">
+          <div className="divide-y divide-black/6 border-y border-black/6">
             {faqs.map((faq, i) => (
               <div key={i}>
                 <button
                   className="w-full flex items-center justify-between gap-6 py-6 text-left"
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                 >
-                  <span className="font-serif text-[1.05rem] font-medium text-white leading-snug">{faq.q}</span>
+                  <span className="font-serif text-[1.05rem] font-medium text-[#0d1b2e] leading-snug">{faq.q}</span>
                   <span
                     className="w-7 h-7 rounded-full border flex items-center justify-center shrink-0 text-lg font-light transition-all duration-300"
                     style={{
-                      borderColor: openFaq === i ? "#00BFFF" : "rgba(255,255,255,0.15)",
-                      color: openFaq === i ? "#00BFFF" : "rgba(255,255,255,0.4)",
-                      background: openFaq === i ? "rgba(0,191,255,0.08)" : "transparent",
+                      borderColor: openFaq === i ? "#004aad" : "rgba(0,0,0,0.15)",
+                      color: openFaq === i ? "#004aad" : "rgba(13,27,46,0.4)",
+                      background: openFaq === i ? "rgba(0,74,173,0.08)" : "transparent",
                       transform: openFaq === i ? "rotate(45deg)" : "none",
                     }}
                   >
@@ -456,7 +456,7 @@ function PrimeEstateExtra() {
                   className="overflow-hidden transition-all duration-400"
                   style={{ maxHeight: openFaq === i ? "200px" : "0px" }}
                 >
-                  <p className="pb-6 text-[13.5px] text-white/45 leading-[1.9]">{faq.a}</p>
+                  <p className="pb-6 text-[13.5px] text-[#0d1b2e]/60 leading-[1.9]">{faq.a}</p>
                 </div>
               </div>
             ))}
@@ -467,7 +467,7 @@ function PrimeEstateExtra() {
       {/* ── PRIME ESTATE CTA ── */}
       <section
         className="py-24 px-6 md:px-16 text-center relative overflow-hidden"
-        style={{ background: "#060c16" }}
+        style={{ background: "#f0f5fb" }}
       >
         <div
           className="absolute inset-0 opacity-[0.06]"
@@ -479,27 +479,27 @@ function PrimeEstateExtra() {
         />
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] pointer-events-none"
-          style={{ background: "radial-gradient(circle, rgba(0,191,255,0.1) 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, rgba(0,74,173,0.1) 0%, transparent 70%)" }}
         />
         <div className="relative z-10 max-w-2xl mx-auto">
-          <p className="text-[#00BFFF] text-[10px] font-bold tracking-[0.3em] uppercase mb-5">{String(primeCta.eyebrow || "47 Plots Still Available · Prime Estate · Dubagga, Lucknow")}</p>
-          <h2 className="font-serif text-[clamp(2.2rem,4.5vw,3.6rem)] font-semibold text-white leading-[1.1] mb-4">
-            {String(primeCta.title || "Ready to Claim")}<br />Your <em className="italic text-[#00BFFF]">{String(primeCta.title_em || "Plot?")}</em>
+          <p className="text-[#004aad] text-[10px] font-bold tracking-[0.3em] uppercase mb-5">{String(primeCta.eyebrow || "47 Plots Still Available · Prime Estate · Dubagga, Lucknow")}</p>
+          <h2 className="font-serif text-[clamp(2.2rem,4.5vw,3.6rem)] font-semibold text-[#0d1b2e] leading-[1.1] mb-4">
+            {String(primeCta.title || "Ready to Claim")}<br />Your <em className="italic text-[#004aad]">{String(primeCta.title_em || "Plot?")}</em>
           </h2>
-          <p className="text-white/45 text-[15px] leading-[1.8] mb-10">
+          <p className="text-[#0d1b2e]/60 text-[15px] leading-[1.8] mb-10">
             {String(primeCta.subtitle || "Prices starting at ₹12 Lakhs. Talk to our team today — no obligations, just complete clarity about your investment.")}
           </p>
           <div className="flex justify-center gap-4 flex-wrap">
             <a
               href={`tel:${String(primeCta.phone || "+919616061166").replace(/\s/g, "")}`}
-              className="px-8 py-3.5 text-[12px] font-bold tracking-[0.1em] uppercase transition-all duration-200 hover:opacity-85 hover:scale-105"
-              style={{ background: "#00BFFF", color: "#04090f" }}
+              className="px-8 py-3.5 text-[12px] font-bold tracking-[0.1em] uppercase transition-all duration-200 hover:bg-[#003a8a] hover:scale-105 rounded-full"
+              style={{ background: "#004aad", color: "#ffffff" }}
             >
               {String(primeCta.phone || "+91 96160-61166")}
             </a>
             <a
               href={`mailto:${String(primeCta.email || "trustondevelopers01@gmail.com")}`}
-              className="px-8 py-3.5 text-[12px] font-bold tracking-[0.1em] uppercase border border-white/20 text-white/65 hover:border-[#00BFFF]/50 hover:text-[#00BFFF] transition-all duration-200"
+              className="px-8 py-3.5 text-[12px] font-bold tracking-[0.1em] uppercase border border-[#004aad]/25 text-[#0d1b2e]/60 hover:border-[#004aad] hover:text-[#004aad] transition-all duration-200 rounded-full bg-white/50"
             >
               Email Us
             </a>
@@ -562,22 +562,22 @@ function ProjectDetailPage() {
   ];
 
   return (
-    <div className="bg-[#04090f] text-white overflow-x-hidden">
+    <div className="bg-background text-[#0d1b2e] overflow-x-hidden">
 
       {/* ── HERO ── */}
-      <section className="relative h-[85vh] min-h-[520px] overflow-hidden">
+      <section className="relative h-[85vh] min-h-[520px] overflow-hidden text-white">
         <img
           src={project.image}
           alt={project.name}
           className="w-full h-full object-cover"
           style={{ filter: "brightness(0.5) saturate(0.8)" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#04090f] via-[#04090f]/30 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#04090f]/60 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0d1b2e] via-[#0d1b2e]/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0d1b2e]/60 via-transparent to-transparent" />
 
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] pointer-events-none opacity-40"
-          style={{ background: "radial-gradient(circle, rgba(0,191,255,0.12) 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, rgba(0,74,173,0.12) 0%, transparent 70%)" }}
         />
 
         <div className="absolute bottom-12 left-6 md:left-16 right-6 md:right-16">
@@ -621,28 +621,28 @@ function ProjectDetailPage() {
       </section>
 
       {/* ── OVERVIEW + SPECS ── */}
-      <section className="py-20 px-6 md:px-16 border-b border-white/8">
+      <section className="py-20 px-6 md:px-16 border-b border-black/6 bg-white">
         <div className="max-w-[1180px] mx-auto grid lg:grid-cols-[1.3fr_1fr] gap-16 items-start">
           <Reveal>
-            <p className="text-[#00BFFF] text-[11px] font-bold tracking-[0.25em] uppercase mb-4 flex items-center gap-3">
-              <span className="w-6 h-px bg-[#00BFFF]" /> Project Overview
+            <p className="text-[#004aad] text-[11px] font-bold tracking-[0.25em] uppercase mb-4 flex items-center gap-3">
+              <span className="w-6 h-px bg-[#004aad]" /> Project Overview
             </p>
-            <h2 className="font-serif text-3xl md:text-4xl text-white leading-tight mb-6">
-              About <em className="italic text-[#00BFFF]">{project.name}</em>
+            <h2 className="font-serif text-3xl md:text-4xl text-[#0d1b2e] leading-tight mb-6">
+              About <em className="italic text-[#004aad]">{project.name}</em>
             </h2>
-            <p className="text-white/50 text-base leading-[1.9] mb-8 font-light">{project.overview}</p>
+            <p className="text-[#0d1b2e]/70 text-base leading-[1.9] mb-8 font-light">{project.overview}</p>
             {isPrimeEstate && (
               <div
                 className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.12em] uppercase px-4 py-2 mb-6"
-                style={{ background: "rgba(0,191,255,0.08)", color: "#00BFFF", border: "1px solid rgba(0,191,255,0.2)" }}
+                style={{ background: "rgba(0,74,173,0.08)", color: "#004aad", border: "1px solid rgba(0,74,173,0.2)" }}
               >
                 ✓ &nbsp; Jila Panchayat Approved · Clear Title Deeds
               </div>
             )}
             <div className="grid grid-cols-2 gap-3">
               {project.highlights.map((h) => (
-                <div key={h} className="flex items-center gap-3 text-white/60 text-sm">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#00BFFF]/70 shrink-0" />
+                <div key={h} className="flex items-center gap-3 text-[#0d1b2e]/60 text-sm">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#004aad]/70 shrink-0" />
                   {h}
                 </div>
               ))}
@@ -650,21 +650,21 @@ function ProjectDetailPage() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="border border-white/8 rounded-2xl overflow-hidden">
+            <div className="border border-black/6 rounded-2xl overflow-hidden">
               {specs.map(([k, v], i) => (
                 <div
                   key={k}
-                  className={`flex items-center px-6 py-4 border-b border-white/5 last:border-b-0 ${i % 2 === 0 ? "bg-[#060c16]" : "bg-[#080d1a]"}`}
+                  className={`flex items-center px-6 py-4 border-b border-black/5 last:border-b-0 ${i % 2 === 0 ? "bg-[#f4f7fc]" : "bg-white"}`}
                 >
-                  <span className="text-white/30 text-[10px] uppercase tracking-[0.15em] font-bold w-36 shrink-0">{k}</span>
+                  <span className="text-[#0d1b2e]/50 text-[10px] uppercase tracking-[0.15em] font-bold w-36 shrink-0">{k}</span>
                   <span
                     className="text-sm font-light"
                     style={
                       k === "Status"
                         ? { color: statusColor }
                         : k === "Approval"
-                        ? { color: "#00BFFF" }
-                        : { color: "rgba(255,255,255,0.8)" }
+                        ? { color: "#004aad" }
+                        : { color: "rgba(13,27,46,0.8)" }
                     }
                   >
                     {v}
@@ -677,13 +677,13 @@ function ProjectDetailPage() {
               <a
                 href="tel:+919616061166"
                 className="flex-1 text-center py-3.5 rounded-full text-[12px] font-bold tracking-[0.1em] uppercase transition-all duration-300 hover:scale-105"
-                style={{ background: "#00BFFF", color: "#04090f" }}
+                style={{ background: "#004aad", color: "#ffffff" }}
               >
                 Book a Site Visit
               </a>
               <a
                 href="#enquire"
-                className="flex-1 text-center py-3.5 rounded-full text-[12px] font-bold tracking-[0.1em] uppercase border border-white/20 text-white/70 hover:border-[#00BFFF]/50 hover:text-[#00BFFF] transition-all duration-300"
+                className="flex-1 text-center py-3.5 rounded-full text-[12px] font-bold tracking-[0.1em] uppercase border border-black/15 text-[#0d1b2e]/70 hover:border-[#004aad]/50 hover:text-[#004aad] transition-all duration-300"
               >
                 Enquire Now
               </a>
@@ -691,7 +691,7 @@ function ProjectDetailPage() {
 
             <button
               onClick={() => exportProjectPDF(project)}
-              className="mt-3 w-full flex items-center justify-center gap-2 py-3 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase border border-white/10 text-white/40 hover:border-[#00BFFF]/40 hover:text-[#00BFFF]/80 transition-all duration-300 group"
+              className="mt-3 w-full flex items-center justify-center gap-2 py-3 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase border border-black/10 text-[#0d1b2e]/50 hover:border-[#004aad]/40 hover:text-[#004aad]/80 transition-all duration-300 group"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-y-0.5 transition-transform">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -705,25 +705,25 @@ function ProjectDetailPage() {
       </section>
 
       {/* ── GALLERY ── */}
-      <section className="py-20 px-6 md:px-16 border-b border-white/8 bg-[#060c16]">
+      <section className="py-20 px-6 md:px-16 border-b border-black/6 bg-[#f0f5fb]">
         <div className="max-w-[1180px] mx-auto">
           <Reveal>
-            <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-white/30 mb-3">Project Gallery</p>
-            <h2 className="font-serif text-[clamp(26px,3.4vw,36px)] font-semibold text-white mb-10">
-              Inside <em className="italic text-[#00BFFF]">{project.name}</em>
+            <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#0d1b2e]/50 mb-3">Project Gallery</p>
+            <h2 className="font-serif text-[clamp(26px,3.4vw,36px)] font-semibold text-[#0d1b2e] mb-10">
+              Inside <em className="italic text-[#004aad]">{project.name}</em>
             </h2>
           </Reveal>
 
           <Reveal>
-            <div className="relative rounded-2xl overflow-hidden aspect-[16/7] mb-4 border border-white/8 group cursor-pointer">
+            <div className="relative rounded-2xl overflow-hidden aspect-[16/7] mb-4 border border-black/6 group cursor-pointer">
               <img
                 src={project.gallery[activeImage]}
                 alt={`${project.name} gallery`}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                style={{ filter: "brightness(0.85)" }}
+                style={{ filter: "brightness(0.9)" }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#060c16]/50 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-5 left-5 text-[11px] uppercase tracking-[0.2em] text-white/50 font-semibold">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0d1b2e]/50 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-5 left-5 text-[11px] uppercase tracking-[0.2em] text-white/80 font-semibold">
                 {activeImage + 1} / {project.gallery.length}
               </div>
             </div>
@@ -735,12 +735,12 @@ function ProjectDetailPage() {
                 key={i}
                 onClick={() => setActiveImage(i)}
                 className={`relative rounded-lg overflow-hidden aspect-square border-2 transition-all duration-200 ${
-                  activeImage === i ? "border-[#00BFFF]" : "border-transparent hover:border-white/30"
+                  activeImage === i ? "border-[#004aad]" : "border-transparent hover:border-black/20"
                 }`}
               >
-                <img src={img} alt="" className="w-full h-full object-cover" style={{ filter: "brightness(0.7)" }} />
+                <img src={img} alt="" className="w-full h-full object-cover" style={{ filter: "brightness(0.9)" }} />
                 {activeImage === i && (
-                  <div className="absolute inset-0 bg-[#00BFFF]/15" />
+                  <div className="absolute inset-0 bg-[#004aad]/15" />
                 )}
               </button>
             ))}
@@ -749,28 +749,28 @@ function ProjectDetailPage() {
       </section>
 
       {/* ── AMENITIES ── */}
-      <section className="py-20 px-6 md:px-16 border-b border-white/8">
+      <section className="py-20 px-6 md:px-16 border-b border-black/6 bg-white">
         <div className="max-w-[1180px] mx-auto">
           <Reveal>
-            <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-white/30 mb-3">Amenities</p>
-            <h2 className="font-serif text-[clamp(26px,3.4vw,36px)] font-semibold text-white mb-10">
-              Everything <em className="italic text-[#00BFFF]">Included</em>
+            <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#0d1b2e]/50 mb-3">Amenities</p>
+            <h2 className="font-serif text-[clamp(26px,3.4vw,36px)] font-semibold text-[#0d1b2e] mb-10">
+              Everything <em className="italic text-[#004aad]">Included</em>
             </h2>
           </Reveal>
 
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-px bg-white/5 border border-white/5 rounded-2xl overflow-hidden">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-px bg-black/6 border border-black/6 rounded-2xl overflow-hidden">
             {project.amenities.map((a, i) => (
               <Reveal key={a} delay={i * 0.06}>
-                <div className="bg-[#060c16] hover:bg-[#080d1a] transition-colors duration-300 p-8 flex items-center gap-5 group cursor-pointer">
+                <div className="bg-[#f0f5fb] hover:bg-white transition-colors duration-300 p-8 flex items-center gap-5 group cursor-pointer">
                   <span
-                    className="w-8 h-8 rounded-full flex items-center justify-center text-[#00BFFF] shrink-0 border border-[#00BFFF]/20 group-hover:border-[#00BFFF]/60 transition-colors"
-                    style={{ background: "rgba(0,191,255,0.08)" }}
+                    className="w-8 h-8 rounded-full flex items-center justify-center text-[#004aad] shrink-0 border border-[#004aad]/20 group-hover:border-[#004aad]/60 transition-colors"
+                    style={{ background: "rgba(0,74,173,0.08)" }}
                   >
                     <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                     </svg>
                   </span>
-                  <p className="text-[12px] uppercase tracking-[0.15em] text-white/60 font-medium group-hover:text-[#00BFFF] transition-colors duration-300">
+                  <p className="text-[12px] uppercase tracking-[0.15em] text-[#0d1b2e]/70 font-medium group-hover:text-[#004aad] transition-colors duration-300">
                     {a}
                   </p>
                 </div>
@@ -784,76 +784,75 @@ function ProjectDetailPage() {
       {isPrimeEstate && <PrimeEstateExtra />}
 
       {/* ── ENQUIRY CTA ── */}
-      <section className="py-20 px-6 md:px-16 bg-[#060c16] relative overflow-hidden" id="enquire">
+      <section className="py-20 px-6 md:px-16 bg-[#f0f5fb] relative overflow-hidden" id="enquire">
         <div
           className="absolute bottom-[-160px] right-[-100px] w-[420px] h-[420px] pointer-events-none"
-          style={{ background: "radial-gradient(circle, rgba(0,191,255,0.1) 0%, rgba(0,191,255,0) 70%)" }}
+          style={{ background: "radial-gradient(circle, rgba(0,74,173,0.1) 0%, rgba(0,74,173,0) 70%)" }}
         />
         <div className="max-w-[1180px] mx-auto grid md:grid-cols-[1.1fr_0.9fr] gap-12 items-center relative">
           <Reveal>
-            <p className="text-[#00BFFF] text-[11px] font-bold tracking-[0.25em] uppercase mb-4 flex items-center gap-3">
-              <span className="w-6 h-px bg-[#00BFFF]" /> Reserve Your Unit
+            <p className="text-[#004aad] text-[11px] font-bold tracking-[0.25em] uppercase mb-4 flex items-center gap-3">
+              <span className="w-6 h-px bg-[#004aad]" /> Reserve Your Unit
             </p>
-            <h2 className="font-serif text-[clamp(28px,3.6vw,40px)] font-semibold text-white leading-[1.15]">
-              Interested in <em className="italic text-[#00BFFF]">{project.name}?</em>
+            <h2 className="font-serif text-[clamp(28px,3.6vw,40px)] font-semibold text-[#0d1b2e] leading-[1.15]">
+              Interested in <em className="italic text-[#004aad]">{project.name}?</em>
             </h2>
-            <p className="mt-4 text-white/45 text-[15px] leading-relaxed max-w-[440px]">
+            <p className="mt-4 text-[#0d1b2e]/60 text-[15px] leading-relaxed max-w-[440px]">
               Leave your details and our team will get back to you within 24 hours with full pricing, availability, and documentation.
             </p>
             <div className="mt-8 flex items-center gap-4">
-              <a href="tel:+919616061166" className="text-[#00BFFF] text-sm font-semibold hover:opacity-70 transition-opacity">
+              <a href="tel:+919616061166" className="text-[#004aad] text-sm font-semibold hover:opacity-70 transition-opacity">
                 +91 96160-61166
               </a>
-              <span className="text-white/20">·</span>
-              <span className="text-white/35 text-sm">info@trustonadvertising.com</span>
+              <span className="text-[#0d1b2e]/30">·</span>
+              <span className="text-[#0d1b2e]/60 text-sm">info@trustonadvertising.com</span>
             </div>
           </Reveal>
 
           <Reveal delay={0.1}>
             <form
-              className="bg-[#04090f] border border-white/8 rounded-2xl p-7"
+              className="bg-white border border-black/6 rounded-2xl p-7 shadow-sm"
               onSubmit={(e) => {
                 e.preventDefault();
                 alert("Thanks — our team will be in touch within 24 hours.");
               }}
             >
-              <p className="text-white/60 text-xs uppercase tracking-widest mb-5 font-bold">Enquiry for: <span className="text-[#00BFFF]">{project.name}</span></p>
+              <p className="text-[#0d1b2e]/60 text-xs uppercase tracking-widest mb-5 font-bold">Enquiry for: <span className="text-[#004aad]">{project.name}</span></p>
               <div className="mb-4">
-                <label className="block text-[11px] font-bold tracking-[0.08em] uppercase text-white/30 mb-2">Full Name</label>
+                <label className="block text-[11px] font-bold tracking-[0.08em] uppercase text-[#0d1b2e]/50 mb-2">Full Name</label>
                 <input
                   type="text"
                   placeholder="Your name"
                   required
                   value={formData.name}
                   onChange={(e) => setFormData((f) => ({ ...f, name: e.target.value }))}
-                  className="w-full bg-[#060c16] border border-white/8 rounded-lg px-3.5 py-3 text-white text-sm placeholder:text-white/25 focus:outline-none focus:border-[#00BFFF]/60 transition-colors"
+                  className="w-full bg-[#f4f7fc] border border-black/6 rounded-lg px-3.5 py-3 text-[#0d1b2e] text-sm placeholder:text-[#0d1b2e]/40 focus:outline-none focus:border-[#004aad]/50 transition-colors"
                 />
               </div>
               <div className="mb-4">
-                <label className="block text-[11px] font-bold tracking-[0.08em] uppercase text-white/30 mb-2">Phone Number</label>
+                <label className="block text-[11px] font-bold tracking-[0.08em] uppercase text-[#0d1b2e]/50 mb-2">Phone Number</label>
                 <input
                   type="tel"
                   placeholder="+91 00000 00000"
                   required
                   value={formData.phone}
                   onChange={(e) => setFormData((f) => ({ ...f, phone: e.target.value }))}
-                  className="w-full bg-[#060c16] border border-white/8 rounded-lg px-3.5 py-3 text-white text-sm placeholder:text-white/25 focus:outline-none focus:border-[#00BFFF]/60 transition-colors"
+                  className="w-full bg-[#f4f7fc] border border-black/6 rounded-lg px-3.5 py-3 text-[#0d1b2e] text-sm placeholder:text-[#0d1b2e]/40 focus:outline-none focus:border-[#004aad]/50 transition-colors"
                 />
               </div>
               <div className="mb-5">
-                <label className="block text-[11px] font-bold tracking-[0.08em] uppercase text-white/30 mb-2">Message (Optional)</label>
+                <label className="block text-[11px] font-bold tracking-[0.08em] uppercase text-[#0d1b2e]/50 mb-2">Message (Optional)</label>
                 <textarea
                   placeholder="Any specific questions or requirements..."
                   rows={3}
                   value={formData.message}
                   onChange={(e) => setFormData((f) => ({ ...f, message: e.target.value }))}
-                  className="w-full bg-[#060c16] border border-white/8 rounded-lg px-3.5 py-3 text-white text-sm placeholder:text-white/25 focus:outline-none focus:border-[#00BFFF]/60 transition-colors resize-none"
+                  className="w-full bg-[#f4f7fc] border border-black/6 rounded-lg px-3.5 py-3 text-[#0d1b2e] text-sm placeholder:text-[#0d1b2e]/40 focus:outline-none focus:border-[#004aad]/50 transition-colors resize-none"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-full text-[12px] font-bold tracking-[0.1em] uppercase transition-opacity duration-200 hover:opacity-85"
-                style={{ background: "#00BFFF", color: "#04090f" }}
+                className="w-full py-3.5 rounded-full text-[12px] font-bold tracking-[0.1em] uppercase transition-opacity duration-200 hover:bg-[#003a8a] bg-[#004aad] text-white"
               >
                 Send Enquiry
               </button>
@@ -863,15 +862,15 @@ function ProjectDetailPage() {
       </section>
 
       {/* ── More Projects ── */}
-      <section className="py-16 px-6 md:px-16 border-t border-white/8">
+      <section className="py-16 px-6 md:px-16 border-t border-black/6 bg-white">
         <div className="max-w-[1180px] mx-auto flex items-center justify-between flex-wrap gap-6">
           <div>
-            <p className="text-white/30 text-[11px] uppercase tracking-[0.2em] font-bold mb-1">Explore More</p>
-            <p className="font-serif text-xl text-white">Browse the full TrustOn portfolio</p>
+            <p className="text-[#0d1b2e]/50 text-[11px] uppercase tracking-[0.2em] font-bold mb-1">Explore More</p>
+            <p className="font-serif text-xl text-[#0d1b2e]">Browse the full TrustOn portfolio</p>
           </div>
           <Link
             to="/project"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/20 text-white/70 text-[12px] uppercase tracking-[0.1em] font-semibold hover:border-[#00BFFF]/50 hover:text-[#00BFFF] transition-all duration-300"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-black/15 text-[#0d1b2e]/60 text-[12px] uppercase tracking-[0.1em] font-semibold hover:border-[#004aad]/50 hover:text-[#004aad] transition-all duration-300"
           >
             View All Projects →
           </Link>

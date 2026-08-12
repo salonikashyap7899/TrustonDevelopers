@@ -90,7 +90,7 @@ function ArchitectureDesignPage() {
   const testimonials = Array.isArray(testimonialsData.items) ? (testimonialsData.items as typeof DEFAULT_TESTIMONIALS) : DEFAULT_TESTIMONIALS;
 
   return (
-    <div className="bg-[#04090f] text-white overflow-x-hidden selection:bg-[#00BFFF] selection:text-[#04090f]">
+    <div className="bg-[#f4f7fc] text-[#0d1b2e] overflow-x-hidden selection:bg-[#004aad]/20 selection:text-[#004aad]">
       {/* Hero Section */}
       <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 z-0">
@@ -101,13 +101,13 @@ function ArchitectureDesignPage() {
             loading="eager"
             style={{ filter: "brightness(0.22) saturate(0.7)" }}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#04090f]/60 via-transparent to-[#04090f]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#04090f]/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0d1b2e]/60 via-transparent to-[#f4f7fc]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0d1b2e]/40 to-transparent" />
         </div>
         <Section3DBackground opacity={0.08} />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <Reveal>
-            <div className="text-center max-w-4xl mx-auto">
+            <div className="text-center max-w-4xl mx-auto text-white">
               <p className="text-[10px] uppercase tracking-[0.45em] text-[#00BFFF] font-bold mb-6">
                 {String(hero.eyebrow || "Crafting Spaces")}
               </p>
@@ -118,10 +118,10 @@ function ArchitectureDesignPage() {
                 {String(hero.subtitle || "Transform your vision into architectural reality.")}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center">
-                <Link to="/contact" className="px-8 sm:px-10 py-4 sm:py-5 bg-[#00BFFF] text-[#04090f] text-xs font-bold uppercase tracking-[0.2em] rounded-full hover:scale-105 transition-all">
+                <Link to="/contact" className="px-8 sm:px-10 py-4 sm:py-5 bg-[#004aad] text-white text-xs font-bold uppercase tracking-[0.2em] rounded-full hover:bg-[#003a8a] hover:scale-105 transition-all">
                   Start Your Design
                 </Link>
-                <Link to="/contact" className="px-8 sm:px-10 py-4 sm:py-5 border-2 border-white/20 text-white text-xs font-bold uppercase tracking-[0.2em] rounded-full hover:border-[#00BFFF] hover:text-[#00BFFF] transition-all">
+                <Link to="/contact" className="px-8 sm:px-10 py-4 sm:py-5 border-2 border-white/20 text-white text-xs font-bold uppercase tracking-[0.2em] rounded-full hover:border-white transition-all">
                   Schedule Consultation
                 </Link>
               </div>
@@ -136,12 +136,12 @@ function ArchitectureDesignPage() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <Reveal>
               <div>
-                <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-white mb-8">
-                  {String(main.section_1_title || "Your Vision, Our")} <em className="text-[#00BFFF] italic">{String(main.section_1_accent || "Design")}</em>
+                <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#0d1b2e] mb-8">
+                  {String(main.section_1_title || "Your Vision, Our")} <em className="text-[#004aad] italic">{String(main.section_1_accent || "Design")}</em>
                 </h2>
-                <div className="space-y-6 text-white/50 text-base sm:text-lg leading-relaxed font-light">
+                <div className="space-y-6 text-[#0d1b2e]/60 text-base sm:text-lg leading-relaxed font-light">
                   <p>{String(main.section_1_body || "At TrustOn, we believe exceptional design is where dreams take tangible form.")}</p>
-                  <h3 className="text-white font-serif text-xl sm:text-2xl mt-8 sm:mt-12 mb-4 sm:mb-6">{String(main.section_1_philosophy_title || "Design Philosophy")}</h3>
+                  <h3 className="text-[#0d1b2e] font-serif text-xl sm:text-2xl mt-8 sm:mt-12 mb-4 sm:mb-6">{String(main.section_1_philosophy_title || "Design Philosophy")}</h3>
                   <p>{String(main.section_1_philosophy_body || "Great architecture speaks before words are spoken. It reflects the way you want to live, work, and grow.")}</p>
                   <p>From concept sketches to photorealistic 3D renderings, we walk with you through every decision. Each design is tailored to Lucknow's climate, cultural context, and growth trajectories.</p>
                 </div>
@@ -149,12 +149,12 @@ function ArchitectureDesignPage() {
             </Reveal>
 
             <Reveal delay={0.2}>
-              <div className="bg-[#060c16] border border-white/5 p-8 sm:p-12 rounded-[32px] sm:rounded-[48px]">
-                <h3 className="text-[#00BFFF] text-[10px] uppercase tracking-[0.3em] font-bold mb-6 sm:mb-8">What We Deliver</h3>
+              <div className="bg-white border border-black/8 shadow-sm p-8 sm:p-12 rounded-[32px] sm:rounded-[48px]">
+                <h3 className="text-[#004aad] text-[10px] uppercase tracking-[0.3em] font-bold mb-6 sm:mb-8">What We Deliver</h3>
                 <ul className="space-y-4 sm:space-y-6">
                   {deliveryItems.map((item, i) => (
-                    <li key={i} className="flex items-center gap-4 text-white/70 text-base sm:text-lg">
-                      <span className="w-6 sm:w-8 h-px bg-[#00BFFF] shrink-0" />
+                    <li key={i} className="flex items-center gap-4 text-[#0d1b2e]/70 text-base sm:text-lg">
+                      <span className="w-6 sm:w-8 h-px bg-[#004aad] shrink-0" />
                       {item}
                     </li>
                   ))}
@@ -166,21 +166,21 @@ function ArchitectureDesignPage() {
       </section>
 
       {/* Services Grid */}
-      <section className="py-20 sm:py-32 px-4 sm:px-6 bg-[#060c16]">
+      <section className="py-20 sm:py-32 px-4 sm:px-6 bg-[#f0f5fb]">
         <div className="max-w-7xl mx-auto">
           <Reveal>
             <div className="text-center mb-12 sm:mb-20">
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-white mb-6">
-                Our <em className="text-[#00BFFF] italic">Design</em> Services
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#0d1b2e] mb-6">
+                Our <em className="text-[#004aad] italic">Design</em> Services
               </h2>
             </div>
           </Reveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {designServices.map((service, i) => (
               <Reveal key={i} delay={i * 0.1}>
-                <div className="bg-[#04090f] border-l-4 border-transparent hover:border-[#00BFFF] p-8 sm:p-10 rounded-2xl transition-all duration-500 hover:bg-[#00BFFF]/5 h-full">
-                  <h3 className="font-serif text-xl sm:text-2xl text-white mb-4 sm:mb-6">{service.title}</h3>
-                  <p className="text-white/45 text-sm leading-relaxed">{service.desc}</p>
+                <div className="bg-white border-l-4 border-transparent hover:border-[#004aad] p-8 sm:p-10 rounded-2xl transition-all duration-500 hover:shadow-md h-full">
+                  <h3 className="font-serif text-xl sm:text-2xl text-[#0d1b2e] mb-4 sm:mb-6">{service.title}</h3>
+                  <p className="text-[#0d1b2e]/60 text-sm leading-relaxed">{service.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -193,10 +193,10 @@ function ArchitectureDesignPage() {
         <div className="max-w-7xl mx-auto">
           <Reveal>
             <div className="text-center mb-12 sm:mb-20">
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-white mb-6">
-                The Design <em className="text-[#00BFFF] italic">Process</em>
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#0d1b2e] mb-6">
+                The Design <em className="text-[#004aad] italic">Process</em>
               </h2>
-              <p className="text-white/40 max-w-2xl mx-auto text-base sm:text-lg font-light">
+              <p className="text-[#0d1b2e]/60 max-w-2xl mx-auto text-base sm:text-lg font-light">
                 From your first consultation to handing over your blueprints, we follow a structured yet flexible design methodology.
               </p>
             </div>
@@ -205,9 +205,9 @@ function ArchitectureDesignPage() {
             {processSteps.map((step, i) => (
               <Reveal key={i} delay={i * 0.1}>
                 <div className="text-center">
-                  <div className="font-serif text-5xl sm:text-6xl text-[#00BFFF] mb-4 sm:mb-6">{step.num}</div>
-                  <h4 className="font-serif text-lg sm:text-xl text-white mb-3 sm:mb-4">{step.title}</h4>
-                  <p className="text-white/40 text-sm leading-relaxed">{step.desc}</p>
+                  <div className="font-serif text-5xl sm:text-6xl text-[#004aad] mb-4 sm:mb-6">{step.num}</div>
+                  <h4 className="font-serif text-lg sm:text-xl text-[#0d1b2e] mb-3 sm:mb-4">{step.title}</h4>
+                  <p className="text-[#0d1b2e]/60 text-sm leading-relaxed">{step.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -216,14 +216,14 @@ function ArchitectureDesignPage() {
       </section>
 
       {/* Why Choose TrustOn Design */}
-      <section className="py-20 sm:py-32 px-4 sm:px-6 bg-[#060c16]">
+      <section className="py-20 sm:py-32 px-4 sm:px-6 bg-[#e8edf5]">
         <div className="max-w-7xl mx-auto">
           <Reveal>
             <div className="text-center mb-12 sm:mb-20">
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-white mb-6">
-                Why Choose <em className="text-[#00BFFF] italic">TrustOn Design</em>
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#0d1b2e] mb-6">
+                Why Choose <em className="text-[#004aad] italic">TrustOn Design</em>
               </h2>
-              <p className="text-white/40 max-w-2xl mx-auto text-base sm:text-lg font-light">
+              <p className="text-[#0d1b2e]/60 max-w-2xl mx-auto text-base sm:text-lg font-light">
                 Excellence in design isn't just aesthetics—it's the seamless marriage of beauty, functionality, and buildability.
               </p>
             </div>
@@ -231,9 +231,9 @@ function ArchitectureDesignPage() {
           <div className="grid sm:grid-cols-2 gap-6 sm:gap-8">
             {excellenceReasons.map((reason, i) => (
               <Reveal key={i} delay={i * 0.1}>
-                <div className="bg-[#04090f] p-8 sm:p-10 rounded-3xl border border-white/5 hover:border-[#00BFFF]/30 transition-all h-full">
-                  <h3 className="font-serif text-xl sm:text-2xl text-white mb-4">{reason.title}</h3>
-                  <p className="text-white/45 text-sm leading-relaxed">{reason.desc}</p>
+                <div className="bg-white p-8 sm:p-10 rounded-3xl border border-black/6 hover:border-[#004aad]/30 transition-all h-full hover:shadow-sm">
+                  <h3 className="font-serif text-xl sm:text-2xl text-[#0d1b2e] mb-4">{reason.title}</h3>
+                  <p className="text-[#0d1b2e]/60 text-sm leading-relaxed">{reason.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -246,16 +246,16 @@ function ArchitectureDesignPage() {
         <div className="max-w-7xl mx-auto">
           <Reveal>
             <div className="text-center mb-12 sm:mb-20">
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-white mb-6">
-                Design <em className="text-[#00BFFF] italic">Gallery</em>
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#0d1b2e] mb-6">
+                Design <em className="text-[#004aad] italic">Gallery</em>
               </h2>
             </div>
           </Reveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {galleryItems.map((item, i) => (
               <Reveal key={i} delay={i * 0.05}>
-                <div className="relative group aspect-[4/5] overflow-hidden rounded-2xl bg-[#060c16]">
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#04090f] via-transparent to-transparent z-10" />
+                <div className="relative group aspect-[4/5] overflow-hidden rounded-2xl bg-[#f0f5fb]">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d1b2e]/90 via-transparent to-transparent z-10" />
                   <div className="absolute inset-0 flex items-end p-6 sm:p-8 z-20 translate-y-4 group-hover:translate-y-0 transition-all duration-500 opacity-0 group-hover:opacity-100">
                     <div>
                       <p className="text-white font-serif text-lg sm:text-xl">{item.title}</p>
@@ -276,21 +276,21 @@ function ArchitectureDesignPage() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-20 sm:py-32 px-4 sm:px-6 bg-[#060c16]">
+      <section className="py-20 sm:py-32 px-4 sm:px-6 bg-[#f0f5fb]">
         <div className="max-w-7xl mx-auto">
           <Reveal>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-white mb-12 sm:mb-20 text-center">
-              What Our Clients <em className="text-[#00BFFF] italic">Say</em>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#0d1b2e] mb-12 sm:mb-20 text-center">
+              What Our Clients <em className="text-[#004aad] italic">Say</em>
             </h2>
           </Reveal>
           <div className="grid sm:grid-cols-2 gap-6 sm:gap-8">
             {testimonials.map((t, i) => (
               <Reveal key={i} delay={i * 0.1}>
-                <div className="bg-[#04090f] border-l-4 border-[#00BFFF] p-8 sm:p-10 rounded-2xl">
-                  <p className="text-white/60 italic text-base sm:text-lg leading-relaxed mb-6 sm:mb-8 flex-grow">"{t.quote}"</p>
+                <div className="bg-white border-l-4 border-[#004aad] p-8 sm:p-10 rounded-2xl shadow-sm">
+                  <p className="text-[#0d1b2e]/70 italic text-base sm:text-lg leading-relaxed mb-6 sm:mb-8 flex-grow">"{t.quote}"</p>
                   <div>
-                    <p className="text-white font-bold">{t.author}</p>
-                    <p className="text-[#00BFFF] text-xs uppercase tracking-widest mt-1">{t.role}</p>
+                    <p className="text-[#0d1b2e] font-bold">{t.author}</p>
+                    <p className="text-[#004aad] text-xs uppercase tracking-widest mt-1">{t.role}</p>
                   </div>
                 </div>
               </Reveal>
@@ -303,13 +303,13 @@ function ArchitectureDesignPage() {
       <section className="py-20 sm:py-32 px-4 sm:px-6 text-center">
         <Reveal>
           <div className="max-w-4xl mx-auto">
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl mb-6 sm:mb-8">
-              {String(ctaData.title || "Ready to Design Your Dream")} <em className="text-[#00BFFF] italic">{String(ctaData.title_accent || "Home")}</em>?
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl mb-6 sm:mb-8 text-[#0d1b2e]">
+              {String(ctaData.title || "Ready to Design Your Dream")} <em className="text-[#004aad] italic">{String(ctaData.title_accent || "Home")}</em>?
             </h2>
-            <p className="text-white/50 text-base sm:text-lg mb-10 sm:mb-12">
+            <p className="text-[#0d1b2e]/60 text-base sm:text-lg mb-10 sm:mb-12">
               {String(ctaData.body || "Schedule a consultation with our architecture team.")}
             </p>
-            <Link to="/contact" className="px-10 sm:px-12 py-4 sm:py-5 bg-[#00BFFF] text-[#04090f] text-xs font-bold uppercase tracking-[0.2em] rounded-full hover:scale-105 transition-all inline-block">
+            <Link to="/contact" className="px-10 sm:px-12 py-4 sm:py-5 bg-[#004aad] text-white text-xs font-bold uppercase tracking-[0.2em] rounded-full hover:bg-[#003a8a] hover:scale-105 transition-all inline-block">
               {String(ctaData.cta_label || "Book Free Consultation")}
             </Link>
           </div>

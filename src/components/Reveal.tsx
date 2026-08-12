@@ -45,7 +45,12 @@ export function Reveal({
   const isMobile = useIsMobile();
 
   const desktopV = direction === "left" ? slideLeft : direction === "right" ? slideRight : variants;
-  const mobileV = direction === "left" ? mobileSlideLeft : direction === "right" ? mobileSlideRight : mobileVariants;
+  const mobileV =
+    direction === "left"
+      ? mobileSlideLeft
+      : direction === "right"
+        ? mobileSlideRight
+        : mobileVariants;
   const v = isMobile ? mobileV : desktopV;
 
   return (
@@ -65,11 +70,11 @@ export function Reveal({
 export function SectionEyebrow({ children, light }: { children: ReactNode; light?: boolean }) {
   return (
     <p
-      className={`text-[11px] uppercase tracking-luxe flex items-center gap-3 justify-center mb-5 ${light ? "text-white/60" : "text-luxe-cyan font-bold"}`}
+      className={`text-[11px] uppercase tracking-luxe flex items-center gap-3 justify-center mb-5 ${light ? "text-white/60" : "text-[#004aad] font-bold"}`}
     >
-      <span className={`inline-block w-10 h-px ${light ? "bg-white/40" : "bg-luxe-cyan"}`} />
+      <span className={`inline-block w-10 h-px ${light ? "bg-white/40" : "bg-[#004aad]"}`} />
       {children}
-      <span className={`inline-block w-10 h-px ${light ? "bg-white/40" : "bg-luxe-cyan"}`} />
+      <span className={`inline-block w-10 h-px ${light ? "bg-white/40" : "bg-[#004aad]"}`} />
     </p>
   );
 }

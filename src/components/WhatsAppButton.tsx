@@ -14,7 +14,7 @@ export function WhatsAppButton() {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 12, scale: 0.92 }}
             transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
-            className="relative flex items-center gap-2 bg-white/95 backdrop-blur-sm text-[var(--ink)] text-[11px] font-medium tracking-wider uppercase px-5 py-3 shadow-2xl whitespace-nowrap"
+            className="relative flex items-center gap-2 bg-white/95 backdrop-blur-sm text-[#0d1b2e] text-[11px] font-medium tracking-wider uppercase px-5 py-3 shadow-2xl whitespace-nowrap"
             style={{ boxShadow: "0 8px 32px rgba(0,0,0,0.12)" }}
           >
             <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
