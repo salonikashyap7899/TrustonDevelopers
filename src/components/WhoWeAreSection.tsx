@@ -65,7 +65,7 @@ export function WhoWeAreSection() {
   const nightOpacity = isMobile ? 0 : nightOpacityRaw;
 
   return (
-    <section ref={sectionRef} className="relative bg-[#f4f7fc] overflow-hidden ">
+    <section ref={sectionRef} className="theme-surface relative overflow-hidden ">
       <div
         className="absolute inset-0 opacity-[0.035] pointer-events-none"
         style={{
@@ -85,12 +85,12 @@ export function WhoWeAreSection() {
             <div className="relative z-10">
             <div className="flex items-center justify-center gap-4 mb-5">
               <span className="w-10 h-px bg-[#004aad]" />
-              <p className="text-[10px] uppercase tracking-[0.5em] text-[#004aad] font-bold">
+              <p className="text-[10px] uppercase tracking-[0.5em] theme-accent font-bold">
                 {content.eyebrow}
               </p>
               <span className="w-10 h-px bg-[#004aad]" />
             </div>
-            <h2 className="font-serif text-4xl md:text-[3.5rem] lg:text-[4.5rem] text-[#0d1b2e] leading-[0.9] tracking-tight">
+            <h2 className="font-serif text-4xl md:text-[3.5rem] lg:text-[4.5rem] theme-ink leading-[0.9] tracking-tight">
               {content.title}{" "}
               <em className="italic text-[#00BFFF] font-light">{content.title_accent}</em>
               <br />
@@ -116,22 +116,22 @@ export function WhoWeAreSection() {
             />
             <div className="absolute inset-x-0 top-1/2 h-[1px] bg-gradient-to-r from-transparent via-[#00BFFF]/20 to-transparent pointer-events-none" />
             <div className="absolute bottom-4 left-4 right-4">
-              <div className="bg-white/90 backdrop-blur-xl border border-[#004aad]/20 rounded-xl p-3">
-                <p className="text-[8px] uppercase tracking-[0.4em] text-[#004aad] mb-1 font-bold">
+              <div className="theme-card backdrop-blur-xl border border-[#004aad]/20 rounded-xl p-3">
+                <p className="text-[8px] uppercase tracking-[0.4em] theme-accent mb-1 font-bold">
                   Prime Estate · 2025
                 </p>
-                <p className="font-serif text-[#0d1b2e]/80 text-sm leading-snug italic">
+                <p className="font-serif theme-ink text-sm leading-snug italic">
                   &ldquo;{quote}&rdquo;
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="flex-1 bg-white p-5 sm:p-6 md:p-8 flex flex-col justify-center">
-            <p className="text-[#0d1b2e]/65 text-sm md:text-base leading-relaxed mb-3 font-light">
+          <div className="theme-card flex-1 p-5 sm:p-6 md:p-8 flex flex-col justify-center">
+            <p className="theme-ink text-sm md:text-base leading-relaxed mb-3 font-light">
               {String(content.body || "")}
             </p>
-            <p className="text-[#0d1b2e]/40 text-sm leading-relaxed mb-6 font-light">
+            <p className="theme-ink text-sm leading-relaxed mb-6 font-light">
               {String(content.body_secondary || "")}
             </p>
 
@@ -143,14 +143,14 @@ export function WhoWeAreSection() {
                   whileHover={{ x: 4 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <span className="font-serif text-xl text-[#004aad]/30 font-light leading-none shrink-0 w-8 group-hover:text-[#004aad]/70 transition-colors duration-500">
+                  <span className="font-serif text-xl theme-accent font-light leading-none shrink-0 w-8 group-hover:text-[#004aad]/70 transition-colors duration-500">
                     {p.num}
                   </span>
                   <div>
-                    <p className="text-[#0d1b2e] font-semibold text-xs mb-1 tracking-wide group-hover:text-[#004aad] transition-colors duration-500 uppercase">
+                    <p className="theme-ink font-semibold text-xs mb-1 tracking-wide group-hover:text-[#004aad] transition-colors duration-500 uppercase">
                       {p.title}
                     </p>
-                    <p className="text-[#0d1b2e]/35 text-xs leading-relaxed font-light">{p.desc}</p>
+                    <p className="theme-ink text-xs leading-relaxed font-light">{p.desc}</p>
                   </div>
                 </motion.div>
               ))}
