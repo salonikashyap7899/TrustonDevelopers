@@ -755,7 +755,7 @@ html {
   background: var(--background);
 }
 
-html[data-theme="dark"] {
+body[data-theme="dark"] {
   color-scheme: dark;
 }
 
@@ -763,6 +763,45 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   transition: background-color 180ms ease, color 180ms ease;
+}
+
+.text-luxe-blue {
+  color: var(--luxe-blue);
+}
+
+/* Subtle real-estate image backdrop for the Who We Are title. */
+.who-we-are-title-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 24px 24px 0 0;
+  opacity: 0.22;
+}
+
+.who-we-are-title-backdrop img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 52%;
+  filter: saturate(0.78);
+}
+
+.who-we-are-title-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--surface-soft) 0%, color-mix(in srgb, var(--surface-soft) 55%, transparent) 52%, var(--surface-soft) 100%),
+    linear-gradient(180deg, var(--surface-soft) 0%, transparent 36%, var(--surface-soft) 100%);
+}
+
+@media (max-width: 767px) {
+  .who-we-are-title-backdrop {
+    opacity: 0.12;
+  }
 }
 
 /* Compact, high-contrast navigation. */
@@ -783,6 +822,7 @@ body {
 }
 
 .site-nav-inner {
+  position: relative;
   width: min(100%, 1440px);
   height: 68px;
   margin-inline: auto;
@@ -800,6 +840,8 @@ body {
 
 .site-nav-left,
 .site-nav-right {
+  position: relative;
+  z-index: 2;
   flex: 1 1 0;
   min-width: 0;
   display: flex;
@@ -850,6 +892,11 @@ body {
 }
 
 .site-nav-brand {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   flex: 0 0 auto;
   display: inline-flex;
   justify-content: center;
@@ -860,14 +907,14 @@ body {
 .site-nav-brand img {
   display: block;
   width: auto;
-  height: 38px;
-  max-width: 180px;
+  height: 48px;
+  max-width: 230px;
   object-fit: contain;
   transition: height 180ms ease;
 }
 
 .site-nav-scrolled .site-nav-brand img {
-  height: 34px;
+  height: 44px;
 }
 
 .site-nav-cta,
@@ -1068,6 +1115,8 @@ body {
   }
 
   .site-nav-brand {
+    position: static;
+    transform: none;
     flex: 1 1 auto;
     justify-content: flex-start;
     padding: 0;
@@ -1075,8 +1124,8 @@ body {
 
   .site-nav-brand img,
   .site-nav-scrolled .site-nav-brand img {
-    height: 36px;
-    max-width: 164px;
+    height: 42px;
+    max-width: 190px;
   }
 
   .site-nav-mobile-actions {
@@ -1109,6 +1158,50 @@ body {
 body::after {
   /* The old remote noise overlay created an extra fixed compositing layer. */
   display: none !important;
+}
+
+/* Dark mode contrast for legacy sections with hard-coded light surfaces.
+   These backgrounds are deliberately limited to the public <main>; image
+   overlays, the cinematic hero, dark sections and blue CTA buttons are untouched. */
+body[data-theme="dark"] main [class*="bg-[#f4f7fc]"],
+body[data-theme="dark"] main [class*="bg-[#f0f5fb]"],
+body[data-theme="dark"] main [class*="bg-[#eef2f8]"],
+body[data-theme="dark"] main [class*="bg-[#e8edf5]"],
+body[data-theme="dark"] main [style*="#f4f7fc"],
+body[data-theme="dark"] main [style*="#f0f5fb"],
+body[data-theme="dark"] main [style*="#eef2f8"],
+body[data-theme="dark"] main [style*="#e8edf5"],
+body[data-theme="dark"] main [style*="rgb(244, 247, 252)"],
+body[data-theme="dark"] main [style*="rgb(240, 245, 251)"],
+body[data-theme="dark"] main [style*="rgb(238, 242, 248)"],
+body[data-theme="dark"] main [style*="rgb(232, 237, 245)"] {
+  background: var(--surface-soft) !important;
+  color: var(--foreground);
+}
+
+body[data-theme="dark"] main [class*="bg-white"] {
+  background-color: var(--surface-elevated) !important;
+  border-color: var(--surface-border) !important;
+}
+
+/* Low-opacity navy copy was designed for white backgrounds. Replace it with
+   a readable muted foreground, rather than carrying the old low contrast over. */
+body[data-theme="dark"] main [class*="text-[#0d1b2e]/"] {
+  color: var(--muted-foreground) !important;
+}
+
+body[data-theme="dark"] main [class*="text-[#004aad]"] {
+  color: var(--luxe-blue) !important;
+}
+
+/* Preserve strong hierarchy and high-contrast headings. */
+body[data-theme="dark"] main [class*="text-[#0d1b2e]"]:not([class*="/"]) {
+  color: var(--foreground) !important;
+}
+
+body[data-theme="dark"] main {
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 /* Keep the public footer and common light cards readable in dark mode. */
