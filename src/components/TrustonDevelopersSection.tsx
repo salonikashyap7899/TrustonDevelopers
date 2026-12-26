@@ -239,26 +239,26 @@ export function TrustonServicesSection() {
     Array.isArray(c.cards) && c.cards.length > 0 ? (c.cards as ServiceCard[]) : DEFAULT_CARDS;
 
   return (
-    <section className="bg-[#f4f7fc] text-[#0d1b2e] relative z-10 border-t border-black/6">
+    <section className="theme-surface relative z-10 border-t border-black/6">
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20 mb-12">
           <div>
             <Reveal>
-              <p className="text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] text-[#004aad] mb-4 flex items-center gap-3">
+              <p className="text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] theme-accent mb-4 flex items-center gap-3">
                 <span className="w-8 h-px bg-[#004aad]" />
                 {c.eyebrow || "What We Offer"}
               </p>
             </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="font-serif text-4xl md:text-5xl font-light leading-tight text-[#0d1b2e]">
+              <h2 className="font-serif text-4xl md:text-5xl font-light leading-tight theme-ink">
                 {c.title || "Four Pillars of"}
                 <br />
-                <em className="text-[#004aad] italic">{c.title_accent || "Our Expertise"}</em>
+                <em className="theme-accent italic">{c.title_accent || "Our Expertise"}</em>
               </h2>
             </Reveal>
           </div>
           <Reveal delay={0.2}>
-            <p className="text-base md:text-lg text-[#0d1b2e]/55 leading-relaxed font-light self-end">
+            <p className="text-base md:text-lg theme-ink leading-relaxed font-light self-end">
               {c.body || "Truston Developers is your complete real estate ecosystem in Lucknow."}
             </p>
           </Reveal>
@@ -267,26 +267,26 @@ export function TrustonServicesSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/5">
           {services.map((service, idx) => (
             <Reveal key={service.num ?? idx} delay={idx * 0.1}>
-              <div className="bg-[#f4f7fc] relative overflow-hidden group cursor-pointer h-full hover:bg-white transition-colors duration-300 border border-transparent hover:border-[#004aad]/20 flex flex-col">
-                <div className="relative h-32 sm:h-36 flex items-center justify-center bg-gradient-to-br from-white to-[#f0f5fb] shrink-0">
+              <div className="theme-card relative overflow-hidden group cursor-pointer h-full hover:bg-white transition-colors duration-300 border border-transparent hover:border-[#004aad]/20 flex flex-col">
+                <div className="relative h-32 sm:h-36 flex items-center justify-center theme-card bg-gradient-to-br from-white to-slate-100 dark:from-slate-800 dark:to-slate-900 shrink-0">
                   <div
-                    className="text-[#004aad] group-hover:text-[#003a8a] group-hover:scale-110 transition-all duration-500"
+                    className="theme-accent group-hover:text-[#003a8a] group-hover:scale-110 transition-all duration-500"
                     style={{ filter: "drop-shadow(0 0 8px rgba(0,74,173,0.3))" }}
                   >
                     {SERVICE_ICONS[idx] ?? SERVICE_ICONS[0]}
                   </div>
-                  <span className="absolute top-3 right-4 font-serif text-[3rem] font-light text-[#0d1b2e]/10 leading-none select-none pointer-events-none">
+                  <span className="absolute top-3 right-4 font-serif text-[3rem] font-light theme-ink leading-none select-none pointer-events-none">
                     {service.num}
                   </span>
                 </div>
                 <div className="p-5 sm:p-8 flex flex-col flex-1">
-                  <h3 className="text-base font-medium text-[#0d1b2e] mb-3 tracking-wide group-hover:text-[#004aad] transition-colors duration-300">
+                  <h3 className="text-base font-medium theme-ink mb-3 tracking-wide group-hover:text-[#004aad] transition-colors duration-300">
                     {service.name}
                   </h3>
-                  <p className="text-sm text-[#0d1b2e]/50 leading-relaxed mb-6 flex-1">
+                  <p className="text-sm theme-ink leading-relaxed mb-6 flex-1">
                     {service.desc}
                   </p>
-                  <span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.15em] text-[#004aad] font-medium group-hover:gap-4 transition-all duration-300">
+                  <span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.15em] theme-accent font-medium group-hover:gap-4 transition-all duration-300">
                     {service.linkText} <span>→</span>
                   </span>
                 </div>
@@ -343,13 +343,13 @@ export function TrustonWhySection() {
   const reasons = rawReasons.map((r: Reason) => ({ ...r, text: r.desc || r.text || "" }));
 
   return (
-    <section className="relative py-24 md:py-32 px-6 overflow-hidden bg-[#f4f7fc]">
+    <section className="theme-surface relative py-24 md:py-32 px-6 overflow-hidden">
       <Section3DBackground opacity={0.15} />
 
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="mb-4">
           <SwipeReveal delay={0.1}>
-            <p className="text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] text-[#004aad] flex items-center gap-3">
+            <p className="text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] theme-accent flex items-center gap-3">
               <span className="w-8 h-px bg-[#004aad]" />
               {c.eyebrow || "The Truston Difference"}
             </p>
@@ -358,7 +358,7 @@ export function TrustonWhySection() {
 
         <div className="mb-16">
           <SwipeReveal delay={0.3}>
-            <h2 className="font-serif text-4xl md:text-6xl font-light leading-tight text-[#0d1b2e]">
+            <h2 className="font-serif text-4xl md:text-6xl font-light leading-tight theme-ink">
               {c.title || "Why Buyers Choose"}
               <br />
               <em className="text-[#00BFFF] italic">{c.title_accent || "Truston"}</em>
@@ -369,14 +369,14 @@ export function TrustonWhySection() {
         <div className="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-12 lg:gap-20">
           <Reveal delay={0.2}>
             <div className="lg:sticky lg:top-24 self-start">
-              <span className="font-serif text-[10rem] font-light leading-none text-[#0d1b2e]/5 block -mb-10">
+              <span className="font-serif text-[10rem] font-light leading-none theme-ink block -mb-10">
                 5
               </span>
-              <p className="font-serif text-xl md:text-2xl font-light italic text-[#0d1b2e]/55 leading-relaxed">
+              <p className="font-serif text-xl md:text-2xl font-light italic theme-ink leading-relaxed">
                 Reasons to make Truston your real estate partner
               </p>
               <div className="w-10 h-px bg-[#004aad]/40 my-6" />
-              <p className="text-xs text-[#0d1b2e]/30 tracking-wide uppercase">
+              <p className="text-xs theme-ink tracking-wide uppercase">
                 Lucknow · Uttar Pradesh · Since 2025
               </p>
             </div>
@@ -389,15 +389,15 @@ export function TrustonWhySection() {
                   <AccordionItem value={`item-${idx}`} className="border-black/10 group">
                     <AccordionTrigger className="hover:no-underline py-6">
                       <div className="flex items-center gap-6 text-left">
-                        <span className="text-xs text-[#004aad] tracking-wide font-light shrink-0">
+                        <span className="text-xs theme-accent tracking-wide font-light shrink-0">
                           {reason.num}
                         </span>
-                        <h3 className="text-base md:text-lg font-medium text-[#0d1b2e] tracking-wide group-data-[state=open]:text-[#004aad] transition-colors duration-300">
+                        <h3 className="text-base md:text-lg font-medium theme-ink tracking-wide group-data-[state=open]:text-[#004aad] transition-colors duration-300">
                           {reason.title}
                         </h3>
                       </div>
                     </AccordionTrigger>
-                    <AccordionContent className="text-[#0d1b2e]/55 leading-relaxed font-light pb-8 pl-[calc(1.5rem+3rem)]">
+                    <AccordionContent className="theme-ink leading-relaxed font-light pb-8 pl-[calc(1.5rem+3rem)]">
                       {reason.text}
                     </AccordionContent>
                   </AccordionItem>
@@ -420,7 +420,7 @@ export function TrustonCTAStrip() {
   });
 
   return (
-    <section className="relative py-24 md:py-32 px-6 overflow-hidden bg-[#f4f7fc] border-t border-black/6">
+    <section className="theme-surface relative py-24 md:py-32 px-6 overflow-hidden border-t border-black/6">
       <div className="absolute inset-0 pointer-events-none">
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full"
@@ -437,21 +437,21 @@ export function TrustonCTAStrip() {
 
       <div className="max-w-4xl mx-auto text-center relative z-10">
         <Reveal>
-          <p className="text-[10px] md:text-xs uppercase tracking-[0.3em] text-[#004aad] mb-6">
+          <p className="text-[10px] md:text-xs uppercase tracking-[0.3em] theme-accent mb-6">
             {c.eyebrow || "47 Plots Still Available · Prime Estate · Dubagga"}
           </p>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <h2 className="font-serif text-4xl md:text-7xl font-light leading-tight text-[#0d1b2e] mb-6">
+          <h2 className="font-serif text-4xl md:text-7xl font-light leading-tight theme-ink mb-6">
             {c.title || "Ready to Claim"}
             <br />
-            <em className="text-[#004aad] italic">{c.title_accent || "Your Plot?"}</em>
+            <em className="theme-accent italic">{c.title_accent || "Your Plot?"}</em>
           </h2>
         </Reveal>
 
         <Reveal delay={0.2}>
-          <p className="text-base md:text-lg text-[#0d1b2e]/55 max-w-lg mx-auto mb-10 font-light leading-relaxed">
+          <p className="text-base md:text-lg theme-ink max-w-lg mx-auto mb-10 font-light leading-relaxed">
             {c.body ||
               "Prices starting at ₹12 Lakhs. Talk to our team today — no obligations, just complete clarity about your investment."}
           </p>
@@ -467,7 +467,7 @@ export function TrustonCTAStrip() {
             </button>
             <a
               href="tel:+919616061166"
-              className="font-serif text-2xl md:text-3xl text-[#0d1b2e]/60 hover:text-[#004aad] transition-colors duration-300 flex items-center gap-3"
+              className="font-serif text-2xl md:text-3xl theme-ink hover:text-[#004aad] transition-colors duration-300 flex items-center gap-3"
             >
               <span className="w-px h-8 bg-black/10 hidden sm:block" />
               +91 96160-61166
