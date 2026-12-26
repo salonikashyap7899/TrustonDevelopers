@@ -1082,9 +1082,6 @@ body {
     display: inline-flex;
   }
 
-  .site-nav-drawer {
-    inset-top: 60px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
