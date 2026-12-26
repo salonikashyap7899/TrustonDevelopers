@@ -126,7 +126,7 @@ export function IntroHighlightSection() {
               <div className="text-[#00BFFF] text-[10px] uppercase tracking-[0.3em] mb-3 font-bold">
                 {String(c.accent_label || "Innovation")}
               </div>
-              <p className="text-[#0d1b2e]/55 text-xs lg:text-sm leading-relaxed font-light">
+              <p className="theme-ink text-xs lg:text-sm leading-relaxed font-light">
                 {String(
                   c.accent_body || "Pioneering futuristic living through architectural mastery.",
                 )}
@@ -137,8 +137,8 @@ export function IntroHighlightSection() {
           <div className="space-y-12">
             <Reveal>
               <div className="flex items-center gap-4 mb-4">
-                <span className="w-12 h-px text-[#004aad]" />
-                <span className="text-[#004aad] text-xs uppercase tracking-[0.4em] font-bold">
+                <span className="w-12 h-px theme-accent" />
+                <span className="theme-accent text-xs uppercase tracking-[0.4em] font-bold">
                   {c.eyebrow || "New Generation"}
                 </span>
               </div>
@@ -146,20 +146,20 @@ export function IntroHighlightSection() {
 
             <SwipeReveal text={String(c.title || "Modern")}>
               <h2 className="font-serif leading-tight tracking-tight">
-                <span className="block text-4xl md:text-5xl lg:text-6xl text-[#0d1b2e] font-light uppercase tracking-widest">
+                <span className="block text-4xl md:text-5xl lg:text-6xl theme-ink font-light uppercase tracking-widest">
                   {String(c.title || "Modern")}
                 </span>
                 <span className="block text-4xl md:text-5xl lg:text-6xl text-[#00BFFF] font-light italic mt-2">
                   {String(c.title_accent || "Living")}
                 </span>
-                <span className="block text-4xl md:text-5xl lg:text-6xl text-[#0d1b2e]/35 font-light mt-2">
+                <span className="block text-4xl md:text-5xl lg:text-6xl theme-ink font-light mt-2">
                   {String(c.subtitle || "Real Estate")}
                 </span>
               </h2>
             </SwipeReveal>
 
             <Reveal delay={0.3}>
-              <div className="space-y-6 text-[#0d1b2e]/50 text-lg lg:text-xl font-light leading-relaxed">
+              <div className="space-y-6 theme-ink text-lg lg:text-xl font-light leading-relaxed">
                 <p>
                   {String(
                     c.body ||
@@ -188,7 +188,7 @@ export function IntroHighlightSection() {
         style={{ y: y1 }}
         className="absolute top-1/2 -left-24 -translate-y-1/2 rotate-90 pointer-events-none opacity-[0.03]"
       >
-        <span className="text-[12rem] font-display text-[#0d1b2e] whitespace-nowrap uppercase tracking-tighter">
+        <span className="text-[12rem] font-display theme-ink whitespace-nowrap uppercase tracking-tighter">
           Truston Empire
         </span>
       </motion.div>
