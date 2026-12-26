@@ -3,7 +3,7 @@
 @import "tw-animate-css";
 @import "./styles/image-effects.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is(.dark *, [data-theme="dark"] *));
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 2px);
@@ -899,7 +899,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 38px;
+  min-height: 42px;
   padding: 0 12px;
   border: 1px solid var(--nav-border);
   border-radius: 999px;
@@ -921,8 +921,9 @@ body {
   height: 16px;
 }
 
-.site-theme-toggle-compact {
-  width: 38px;
+ .site-theme-toggle-compact {
+  width: 42px;
+  min-height: 42px;
   padding: 0;
 }
 
