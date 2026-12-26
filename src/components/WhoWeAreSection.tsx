@@ -78,7 +78,11 @@ export function WhoWeAreSection() {
 
       <ContainerScroll
         titleComponent={
-          <div className="px-4 mt-12">
+          <div className="relative isolate px-4 mt-12 min-h-[230px] flex flex-col items-center justify-center overflow-hidden rounded-t-3xl">
+            <div className="who-we-are-title-backdrop" aria-hidden="true">
+              <img src={morningImage} alt="" loading="lazy" />
+            </div>
+            <div className="relative z-10">
             <div className="flex items-center justify-center gap-4 mb-5">
               <span className="w-10 h-px bg-[#004aad]" />
               <p className="text-[10px] uppercase tracking-[0.5em] text-[#004aad] font-bold">
@@ -92,6 +96,7 @@ export function WhoWeAreSection() {
               <br />
               {content.subtitle}
             </h2>
+            </div>
           </div>
         }
       >
