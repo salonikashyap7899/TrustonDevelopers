@@ -80,7 +80,7 @@ export function WhoWeAreSection() {
         titleComponent={
           <div className="relative isolate px-4 mt-12 min-h-[230px] flex flex-col items-center justify-center overflow-hidden rounded-t-3xl">
             <div className="who-we-are-title-backdrop" aria-hidden="true">
-              <img src={morningImage} alt="" loading="lazy" />
+              <img src={morningImage} alt="" loading="eager" decoding="async" />
             </div>
             <div className="relative z-10">
             <div className="flex items-center justify-center gap-4 mb-5">
@@ -105,12 +105,17 @@ export function WhoWeAreSection() {
             <motion.img
               src={morningImage}
               alt="Prime Estate — Morning View"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               style={{ opacity: morningOpacity }}
               className="w-full h-full object-cover absolute inset-0"
             />
             <motion.img
               src={nightImage}
               alt="Prime Estate — Night View"
+              loading="lazy"
+              decoding="async"
               style={{ opacity: nightOpacity }}
               className="w-full h-full object-cover absolute inset-0"
             />
@@ -143,11 +148,11 @@ export function WhoWeAreSection() {
                   whileHover={{ x: 4 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <span className="font-serif text-xl theme-accent font-light leading-none shrink-0 w-8 group-hover:text-[#004aad]/70 transition-colors duration-500">
+                  <span className="font-serif text-xl theme-accent font-light leading-none shrink-0 w-8 group-hover:text-[var(--theme-accent)] transition-colors duration-500">
                     {p.num}
                   </span>
                   <div>
-                    <p className="theme-ink font-semibold text-xs mb-1 tracking-wide group-hover:text-[#004aad] transition-colors duration-500 uppercase">
+                    <p className="theme-ink font-semibold text-xs mb-1 tracking-wide group-hover:text-[var(--theme-accent)] transition-colors duration-500 uppercase">
                       {p.title}
                     </p>
                     <p className="theme-ink text-xs leading-relaxed font-light">{p.desc}</p>
