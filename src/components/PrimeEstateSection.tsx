@@ -70,25 +70,25 @@ export function PrimeEstateSection() {
   const imgUrl = String(c.image_url || "/assets/prime-estate-gate2.jpg");
 
   return (
-    <section className="bg-[#f4f7fc] py-24 md:py-32 px-6 md:px-16 overflow-hidden">
+    <section className="theme-surface py-24 md:py-32 px-6 md:px-16 overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20 items-end mb-16">
           <div>
             <Reveal>
-              <p className="text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] text-[#004aad] mb-4 flex items-center gap-3">
+              <p className="text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] theme-accent mb-4 flex items-center gap-3">
                 <span className="w-7 h-px bg-[#004aad]" />
                 {String(c.eyebrow || "Flagship Project")}
               </p>
             </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="font-serif text-4xl md:text-6xl font-light leading-tight text-[#0d1b2e]">
+              <h2 className="font-serif text-4xl md:text-6xl font-light leading-tight theme-ink">
                 {String(c.title || "Prime")}{" "}
-                <em className="italic text-[#004aad]">{String(c.title_accent || "Estate")}</em>
+                <em className="italic theme-accent">{String(c.title_accent || "Estate")}</em>
               </h2>
             </Reveal>
           </div>
           <Reveal delay={0.2}>
-            <p className="text-base md:text-lg text-[#0d1b2e]/45 leading-relaxed font-light">
+            <p className="text-base md:text-lg theme-ink leading-relaxed font-light">
               {String(
                 c.body || "A masterfully planned residential plot colony at Dubagga, Lucknow.",
               )}
@@ -108,6 +108,8 @@ export function PrimeEstateSection() {
               <img
                 src={imgUrl}
                 alt="Prime Estate — Main Gate Entrance"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0d1b2e] via-[#0d1b2e]/50 to-transparent" />
@@ -127,18 +129,18 @@ export function PrimeEstateSection() {
               </div>
             </div>
 
-            <div className="bg-white p-8 md:p-12 flex flex-col border-l border-[#004aad]/10">
+            <div className="theme-card p-8 md:p-12 flex flex-col border-l border-[#004aad]/10">
               <div className="grid grid-cols-2 gap-px bg-[#004aad]/06">
                 {stats.map((s, i) => (
                   <div
                     key={s.label}
-                    className={`bg-white p-6 md:p-8 ${i < 2 ? "border-b border-[#004aad]/06" : ""}`}
+                    className={`theme-card p-6 md:p-8 ${i < 2 ? "border-b border-[#004aad]/06" : ""}`}
                   >
-                    <p className="font-serif text-3xl md:text-4xl font-light text-[#0d1b2e] leading-none">
+                    <p className="font-serif text-3xl md:text-4xl font-light theme-ink leading-none">
                       {s.val}
-                      {s.sup && <sup className="text-base md:text-lg text-[#004aad]">{s.sup}</sup>}
+                      {s.sup && <sup className="text-base md:text-lg theme-accent">{s.sup}</sup>}
                     </p>
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-[#0d1b2e]/30 mt-2">
+                    <p className="text-[10px] uppercase tracking-[0.18em] theme-ink mt-2">
                       {s.label}
                     </p>
                   </div>
@@ -153,7 +155,7 @@ export function PrimeEstateSection() {
                   {amenities.map((item) => (
                     <div
                       key={item}
-                      className="text-sm text-[#0d1b2e]/45 py-2.5 border-b border-black/[0.06] flex items-center gap-2 font-light"
+                      className="text-sm theme-ink py-2.5 border-b border-black/[0.06] flex items-center gap-2 font-light"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-[#00BFFF] opacity-60 flex-shrink-0" />
                       {item}
@@ -163,9 +165,9 @@ export function PrimeEstateSection() {
               </div>
 
               <div className="mt-6 p-4 border border-[#004aad]/15 bg-[#004aad]/[0.04] rounded-sm">
-                <p className="text-xs text-[#0d1b2e]/45 leading-relaxed">
+                <p className="text-xs theme-ink leading-relaxed">
                   All plots are{" "}
-                  <strong className="text-[#004aad] font-medium">Jila Panchayat Approved</strong>{" "}
+                  <strong className="theme-accent font-medium">Jila Panchayat Approved</strong>{" "}
                   with clear title deeds. Structured layout planning, transparent pricing, and full
                   legal documentation provided at every stage.
                 </p>
@@ -180,7 +182,7 @@ export function PrimeEstateSection() {
                 </Link>
                 <Link
                   to="/contact"
-                  className="flex-1 text-center border border-[#004aad]/25 text-[#0d1b2e]/50 py-3.5 text-[11px] uppercase tracking-[0.15em] font-medium hover:border-[#004aad]/60 hover:text-[#004aad] transition-all duration-400 rounded-full"
+                  className="flex-1 text-center border border-[#004aad]/25 theme-ink py-3.5 text-[11px] uppercase tracking-[0.15em] font-medium hover:border-[#004aad]/60 hover:text-[var(--theme-accent)] transition-all duration-400 rounded-full"
                 >
                   Schedule Visit →
                 </Link>

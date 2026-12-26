@@ -47,6 +47,7 @@ function Index() {
             loop
             playsInline
             preload="metadata"
+            poster={heroImg}
             className="w-full h-full object-cover"
             style={{ opacity: 0.88, transform: "translateZ(0)" }}
           >
@@ -194,7 +195,7 @@ function PhilosophySection() {
   });
 
   return (
-    <section className="py-28 md:py-36 px-6 bg-[#f4f7fc] relative overflow-hidden">
+    <section className="theme-surface py-28 md:py-36 px-6 relative overflow-hidden">
       <Section3DBackground opacity={0.1} />
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#004aad]/20 to-transparent" />
 
@@ -203,34 +204,34 @@ function PhilosophySection() {
           <Reveal>
             <div className="flex items-center gap-3 mb-6">
               <span className="w-8 h-px bg-[#004aad]" />
-              <p className="text-[10px] uppercase tracking-[0.5em] text-[#004aad] font-bold">
+              <p className="text-[10px] uppercase tracking-[0.5em] theme-accent font-bold">
                 {content.eyebrow}
               </p>
             </div>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-[#0d1b2e] mb-6 leading-[1.1] tracking-tight">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif theme-ink mb-6 leading-[1.1] tracking-tight">
               {content.title}{" "}
-              <em className="text-[#004aad] italic font-light">{content.title_accent}</em>
+              <em className="theme-accent italic font-light">{content.title_accent}</em>
               <br />
               {content.subtitle}
             </h2>
             <div className="w-16 h-px bg-[#004aad]/25 mb-8" />
-            <p className="text-[#0d1b2e]/60 text-base md:text-lg leading-relaxed mb-4 font-light">
+            <p className="theme-ink text-base md:text-lg leading-relaxed mb-4 font-light">
               {content.body}
             </p>
-            <p className="text-[#0d1b2e]/40 text-base leading-relaxed mb-10 font-light">
+            <p className="theme-ink text-base leading-relaxed mb-10 font-light">
               {content.body_secondary}
             </p>
-            <div className="flex items-stretch divide-x divide-black/8 border border-black/8 rounded-2xl overflow-hidden bg-white/60">
+            <div className="theme-card flex items-stretch divide-x divide-black/8 border rounded-2xl overflow-hidden">
               {[
                 { val: "100%", label: "Transparency" },
                 { val: "Prime", label: "Locations" },
                 { val: "5+", label: "Years of Trust" },
               ].map((s) => (
                 <div key={s.label} className="flex-1 px-6 py-5 text-center">
-                  <p className="text-2xl md:text-3xl font-serif text-[#004aad] leading-none mb-1">
+                  <p className="text-2xl md:text-3xl font-serif theme-accent leading-none mb-1">
                     {s.val}
                   </p>
-                  <p className="text-[9px] uppercase tracking-[0.35em] text-[#0d1b2e]/35 font-bold">
+                  <p className="text-[9px] uppercase tracking-[0.35em] theme-ink font-bold">
                     {s.label}
                   </p>
                 </div>
@@ -250,11 +251,14 @@ function PhilosophySection() {
               {content.video_url ? (
                 <video
                   src={String(content.video_url)}
-                  autoPlay
-                  muted
-                  loop
+                  poster={String(
+                    content.image_url ||
+                      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/photo_2026-05-25_23-25-53-thbQTIwazkPXtZmxwz9M0Fc8S5PCNo.jpg",
+                  )}
+                  controls
                   playsInline
-                  className="w-full h-full object-cover brightness-75"
+                  preload="none"
+                  className="w-full h-full object-cover brightness-90"
                 />
               ) : (
                 <img
@@ -263,17 +267,19 @@ function PhilosophySection() {
                       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/photo_2026-05-25_23-25-53-thbQTIwazkPXtZmxwz9M0Fc8S5PCNo.jpg",
                   )}
                   alt="Prime Estate — Aerial Township Layout"
-                  className="w-full h-full object-cover brightness-75"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover brightness-90"
                 />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
             </div>
-            <div className="absolute -bottom-6 -left-6 bg-white/95 border border-[#004aad]/20 rounded-2xl px-8 py-6 shadow-2xl backdrop-blur-xl flex flex-col items-center justify-center text-center group hover:border-[#004aad]/50 transition-all duration-500">
-              <div className="mb-3 p-3 rounded-full bg-[#004aad]/10 text-[#004aad] group-hover:scale-110 transition-transform duration-500">
+            <div className="theme-card absolute -bottom-6 -left-6 border border-[#004aad]/20 rounded-2xl px-8 py-6 shadow-2xl backdrop-blur-xl flex flex-col items-center justify-center text-center group hover:border-[#004aad]/50 transition-all duration-500">
+              <div className="mb-3 p-3 rounded-full bg-[#004aad]/10 theme-accent group-hover:scale-110 transition-transform duration-500">
                 <Home size={28} strokeWidth={1.5} />
               </div>
-              <p className="font-serif text-2xl text-[#004aad] leading-none mb-2">₹12L+</p>
-              <p className="text-[10px] uppercase tracking-[0.4em] text-[#0d1b2e]/40 font-bold">
+              <p className="font-serif text-2xl theme-accent leading-none mb-2">₹12L+</p>
+              <p className="text-[10px] uppercase tracking-[0.4em] theme-ink font-bold">
                 Starting Unit
               </p>
             </div>
@@ -306,8 +312,7 @@ function MarqueeBanner() {
   const items = [...words, ...words, ...words];
   return (
     <div
-      className="border-y border-black/6 py-8 overflow-hidden relative"
-      style={{ background: "#e8edf5" }}
+      className="theme-surface border-y border-black/6 py-8 overflow-hidden relative"
     >
       <div
         className="flex whitespace-nowrap"
@@ -316,9 +321,9 @@ function MarqueeBanner() {
         {items.map((w, i) => (
           <span
             key={i}
-            className="font-serif text-xl italic text-[#0d1b2e]/30 hover:text-[#004aad] transition-colors duration-500 cursor-default uppercase tracking-widest shrink-0 px-10"
+            className="font-serif text-xl italic theme-ink hover:text-[var(--theme-accent)] transition-colors duration-500 cursor-default uppercase tracking-widest shrink-0 px-10"
           >
-            {w} <span className="text-[#004aad]/40 not-italic text-xs mx-1">·</span>
+            {w} <span className="theme-accent not-italic text-xs mx-1">·</span>
           </span>
         ))}
       </div>
@@ -354,8 +359,7 @@ function EnhancedStatsBar() {
 
   return (
     <section
-      className="border-y border-black/6 px-6 relative overflow-hidden"
-      style={{ background: "#f0f5fb" }}
+      className="theme-surface border-y border-black/6 px-6 relative overflow-hidden"
     >
       <div className="mx-auto max-w-7xl grid grid-cols-2 md:grid-cols-4">
         {stats.map((s, i) => (
@@ -380,14 +384,14 @@ function EnhancedStatsBar() {
               >
                 {s.icon}
               </motion.span>
-              <p className="font-serif text-4xl md:text-6xl text-[#0d1b2e] font-light leading-none tracking-tight">
+              <p className="font-serif text-4xl md:text-6xl theme-ink font-light leading-none tracking-tight">
                 <CountUp to={s.num} suffix={s.suffix} />
               </p>
               <motion.div className="w-6 h-px bg-black/10 my-5 group-hover:w-12 group-hover:bg-[#004aad] transition-all duration-500" />
-              <p className="text-[10px] uppercase tracking-[0.35em] text-[#0d1b2e]/35 group-hover:text-[#004aad] transition-colors duration-500 font-bold">
+              <p className="text-[10px] uppercase tracking-[0.35em] theme-ink group-hover:text-[var(--theme-accent)] transition-colors duration-500 font-bold">
                 {s.label}
               </p>
-              <p className="text-[10px] text-[#0d1b2e]/25 mt-2 group-hover:text-[#0d1b2e]/55 transition-colors duration-300">
+              <p className="text-[10px] theme-ink mt-2 group-hover:text-[var(--theme-muted)] transition-colors duration-300">
                 {s.desc}
               </p>
             </motion.div>

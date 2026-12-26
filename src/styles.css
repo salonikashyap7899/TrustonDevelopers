@@ -228,42 +228,20 @@
     max-width: 100%;
   }
 
-  /* Custom luxury cursor — hide default on desktop */
+  /* Use the native system cursor on desktop and mobile. */
   @media (pointer: fine) {
-    *,
-    *::before,
-    *::after {
-      cursor: none !important;
+    a,
+    button,
+    [role="button"],
+    select,
+    label[for] {
+      cursor: pointer;
     }
-    /* Restore cursor inside admin panel */
-    [data-admin-panel],
-    [data-admin-panel] *,
-    [data-admin-panel] *::before,
-    [data-admin-panel] *::after {
-      cursor: auto !important;
-    }
-    [data-admin-panel] button,
-    [data-admin-panel] a,
-    [data-admin-panel] [role="button"],
-    [data-admin-panel] label[for],
-    [data-admin-panel] label:has(input) {
-      cursor: pointer !important;
-    }
-    [data-admin-panel] input[type="text"],
-    [data-admin-panel] input[type="number"],
-    [data-admin-panel] input[type="email"],
-    [data-admin-panel] input[type="password"],
-    [data-admin-panel] input[type="search"],
-    [data-admin-panel] textarea {
-      cursor: text !important;
-    }
-    [data-admin-panel] select {
-      cursor: pointer !important;
-    }
-    [data-admin-panel] input[type="file"],
-    [data-admin-panel] input[type="checkbox"],
-    [data-admin-panel] input[type="radio"] {
-      cursor: pointer !important;
+
+    input:not([type="checkbox"]):not([type="radio"]),
+    textarea,
+    [contenteditable="true"] {
+      cursor: text;
     }
   }
 
@@ -1242,3 +1220,79 @@ body[data-theme="dark"] main {
 [data-theme="dark"] textarea::placeholder {
   color: var(--muted-foreground);
 }
+
+
+/* Semantic home-page surfaces: use the same tokens in both appearance modes. */
+:root {
+  --theme-surface: #f4f7fc;
+  --theme-ink: #0d1b2e;
+  --theme-muted: #50647b;
+  --theme-card: #ffffff;
+  --theme-border: rgba(13, 27, 46, 0.12);
+  --theme-accent: #004aad;
+}
+
+[data-theme="dark"] {
+  --theme-surface: #101c2e;
+  --theme-ink: #edf4fd;
+  --theme-muted: #c0cddd;
+  --theme-card: #19283d;
+  --theme-border: rgba(220, 235, 255, 0.15);
+  --theme-accent: #79c9f3;
+}
+
+.theme-surface {
+  background-color: var(--theme-surface) !important;
+  color: var(--theme-ink);
+}
+
+.theme-card {
+  background-color: var(--theme-card) !important;
+  color: var(--theme-ink);
+  border-color: var(--theme-border) !important;
+}
+
+.theme-ink {
+  color: var(--theme-ink) !important;
+}
+
+.theme-muted {
+  color: var(--theme-muted) !important;
+}
+
+.theme-accent {
+  color: var(--theme-accent) !important;
+}
+
+.theme-surface .border-black,
+.theme-surface [class*="border-black/"] {
+  border-color: var(--theme-border) !important;
+}
+
+.theme-surface .theme-card .theme-ink,
+.theme-surface .theme-card .theme-muted {
+  color: var(--theme-ink) !important;
+}
+
+.theme-surface .theme-card .theme-muted {
+  color: var(--theme-muted) !important;
+}
+
+/* Keep all home-page copy readable even where old sections used opacity-based navy colors. */
+body[data-theme="dark"] .theme-surface {
+  background-image: none;
+}
+
+body[data-theme="dark"] .theme-surface .theme-ink,
+body[data-theme="dark"] .theme-surface h1.theme-ink,
+body[data-theme="dark"] .theme-surface h2.theme-ink,
+body[data-theme="dark"] .theme-surface h3.theme-ink {
+  color: var(--theme-ink) !important;
+}
+
+/* Native image/video rendering should not wait for long cosmetic transitions. */
+img,
+video {
+  backface-visibility: hidden;
+}
+

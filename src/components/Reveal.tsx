@@ -70,11 +70,11 @@ export function Reveal({
 export function SectionEyebrow({ children, light }: { children: ReactNode; light?: boolean }) {
   return (
     <p
-      className={`text-[11px] uppercase tracking-luxe flex items-center gap-3 justify-center mb-5 ${light ? "text-white/60" : "text-[#004aad] font-bold"}`}
+      className={`text-[11px] uppercase tracking-luxe flex items-center gap-3 justify-center mb-5 ${light ? "text-white/60" : "theme-accent font-bold"}`}
     >
-      <span className={`inline-block w-10 h-px ${light ? "bg-white/40" : "bg-[#004aad]"}`} />
+      <span className={`inline-block w-10 h-px ${light ? "bg-white/40" : "bg-[var(--theme-accent)]"}`} />
       {children}
-      <span className={`inline-block w-10 h-px ${light ? "bg-white/40" : "bg-[#004aad]"}`} />
+      <span className={`inline-block w-10 h-px ${light ? "bg-white/40" : "bg-[var(--theme-accent)]"}`} />
     </p>
   );
 }
