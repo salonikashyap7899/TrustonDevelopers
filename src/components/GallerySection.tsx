@@ -106,7 +106,7 @@ export function GallerySection() {
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <img src={img1.src} alt={img1.alt} className="w-full h-full object-cover" />
+          <img src={img1.src} alt={img1.alt} loading="eager" fetchPriority="high" decoding="async" className="w-full h-full object-cover" />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 60%)" }} />
           <div className="absolute inset-0 flex items-end justify-center pointer-events-none pb-6 px-4">
             <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "clamp(1.5rem, 6.5vw, 2.6rem)", fontWeight: 300, lineHeight: 1.2, textAlign: "center", color: "#fff", textShadow: "0 4px 24px rgba(0,0,0,0.5)", margin: 0 }}>
@@ -170,7 +170,7 @@ export function GallerySection() {
                 top: "4%", left: "4%",
               }}
             >
-              <img src={img2.src} alt={img2.alt} style={imgStyle} />
+              <img src={img2.src} alt={img2.alt} loading="lazy" decoding="async" style={imgStyle} />
             </motion.div>
 
             {/* Bottom-left */}
@@ -182,7 +182,7 @@ export function GallerySection() {
                 bottom: "4%", left: "6%",
               }}
             >
-              <img src={img3.src} alt={img3.alt} style={imgStyle} />
+              <img src={img3.src} alt={img3.alt} loading="lazy" decoding="async" style={imgStyle} />
             </motion.div>
 
             {/* Top-right */}
@@ -194,7 +194,7 @@ export function GallerySection() {
                 top: "4%", right: "6%",
               }}
             >
-              <img src={img4.src} alt={img4.alt} style={imgStyle} />
+              <img src={img4.src} alt={img4.alt} loading="lazy" decoding="async" style={imgStyle} />
             </motion.div>
 
             {/* Bottom-right */}
@@ -206,7 +206,7 @@ export function GallerySection() {
                 bottom: "4%", right: "4%",
               }}
             >
-              <img src={img5.src} alt={img5.alt} style={imgStyle} />
+              <img src={img5.src} alt={img5.alt} loading="lazy" decoding="async" style={imgStyle} />
             </motion.div>
 
             {/* Hero centre image */}
@@ -225,6 +225,9 @@ export function GallerySection() {
                 <img
                   src={img1.src}
                   alt={img1.alt}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
                 />
                 <div
