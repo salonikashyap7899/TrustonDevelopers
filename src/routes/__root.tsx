@@ -16,8 +16,7 @@ import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 import { ConsultationModal } from "@/components/ConsultationModal";
 import { getSiteContentBlocks } from "@/lib/content.functions";
 import { PreloadedContentContext, type ContentBlock } from "@/hooks/usePageContent";
-import Lenis from "lenis";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
 import appCss from "../styles.css?url";
 import sobhaAnimationsCss from "../styles/sobha-animations.css?url";
@@ -99,6 +98,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: sobhaAnimationsCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "preconnect", href: "https://images.unsplash.com", crossOrigin: "anonymous" },
+      { rel: "preconnect", href: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap",
@@ -154,45 +155,6 @@ function RootShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-// Keep the smooth-scroll loop scoped to the public layout and always clean it up.
-function useLenis(isAdmin: boolean) {
-  const lenisRef = useRef<Lenis | null>(null);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
-
-    if (isAdmin || prefersReducedMotion || isTouchDevice) return;
-
-    const lenis = new Lenis({
-      duration: 0.82,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      lerp: 0.12,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1,
-      infinite: false,
-    });
-
-    lenisRef.current = lenis;
-    let rafId = 0;
-
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    };
-
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, [isAdmin]);
-
-  return lenisRef;
-}
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
@@ -214,21 +176,12 @@ function RootComponent() {
     document.documentElement.style.colorScheme = theme;
   }, [isAdmin]);
 
-  const lenisRef = useLenis(isAdmin);
-
-  // A shorter route transition keeps navigation responsive without fighting
-  // the browser's native scrolling on touch and reduced-motion devices.
+  // Use native scrolling for route changes. Removing the perpetual Lenis RAF
+  // loop keeps the main thread free for image decoding and page interactions.
   useEffect(() => {
     if (isAdmin) return;
-
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: false, duration: 0.38 });
-      return;
-    }
-
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
-  }, [location.pathname, isAdmin, lenisRef]);
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [location.pathname, isAdmin]);
 
   if (isAdmin) {
     return (
