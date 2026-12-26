@@ -14,7 +14,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 function applyTheme(theme: SiteTheme) {
   if (typeof document === "undefined") return;
 
-  document.documentElement.dataset.theme = theme;
+  document.body.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
 
   try {
@@ -30,7 +30,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<SiteTheme>("light");
 
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    setTheme(document.body.dataset.theme === "dark" ? "dark" : "light");
   }, []);
 
   const toggleTheme = useCallback(() => {
