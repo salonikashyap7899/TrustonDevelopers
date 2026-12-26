@@ -280,7 +280,7 @@ export function TrustonServicesSection() {
                   </span>
                 </div>
                 <div className="p-5 sm:p-8 flex flex-col flex-1">
-                  <h3 className="text-base font-medium theme-ink mb-3 tracking-wide group-hover:text-[#004aad] transition-colors duration-300">
+                  <h3 className="text-base font-medium theme-ink mb-3 tracking-wide group-hover:text-[var(--theme-accent)] transition-colors duration-300">
                     {service.name}
                   </h3>
                   <p className="text-sm theme-ink leading-relaxed mb-6 flex-1">
@@ -392,7 +392,7 @@ export function TrustonWhySection() {
                         <span className="text-xs theme-accent tracking-wide font-light shrink-0">
                           {reason.num}
                         </span>
-                        <h3 className="text-base md:text-lg font-medium theme-ink tracking-wide group-data-[state=open]:text-[#004aad] transition-colors duration-300">
+                        <h3 className="text-base md:text-lg font-medium theme-ink tracking-wide group-data-[state=open]:text-[var(--theme-accent)] transition-colors duration-300">
                           {reason.title}
                         </h3>
                       </div>
@@ -467,7 +467,7 @@ export function TrustonCTAStrip() {
             </button>
             <a
               href="tel:+919616061166"
-              className="font-serif text-2xl md:text-3xl theme-ink hover:text-[#004aad] transition-colors duration-300 flex items-center gap-3"
+              className="font-serif text-2xl md:text-3xl theme-ink hover:text-[var(--theme-accent)] transition-colors duration-300 flex items-center gap-3"
             >
               <span className="w-px h-8 bg-black/10 hidden sm:block" />
               +91 96160-61166
