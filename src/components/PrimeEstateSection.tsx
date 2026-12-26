@@ -108,6 +108,8 @@ export function PrimeEstateSection() {
               <img
                 src={imgUrl}
                 alt="Prime Estate — Main Gate Entrance"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0d1b2e] via-[#0d1b2e]/50 to-transparent" />
@@ -180,7 +182,7 @@ export function PrimeEstateSection() {
                 </Link>
                 <Link
                   to="/contact"
-                  className="flex-1 text-center border border-[#004aad]/25 theme-ink py-3.5 text-[11px] uppercase tracking-[0.15em] font-medium hover:border-[#004aad]/60 hover:text-[#004aad] transition-all duration-400 rounded-full"
+                  className="flex-1 text-center border border-[#004aad]/25 theme-ink py-3.5 text-[11px] uppercase tracking-[0.15em] font-medium hover:border-[#004aad]/60 hover:text-[var(--theme-accent)] transition-all duration-400 rounded-full"
                 >
                   Schedule Visit →
                 </Link>
