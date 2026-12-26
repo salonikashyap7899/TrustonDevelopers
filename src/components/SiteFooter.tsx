@@ -86,7 +86,7 @@ export function SiteFooter() {
               {String(cta.title || "Own the Ground.")}
               <br />
               Build the{" "}
-              <span style={{ color: "#004aad" }}>{String(cta.title_accent || "Legacy.")}</span>
+              <span className="text-luxe-blue">{String(cta.title_accent || "Legacy.")}</span>
             </motion.h3>
           </div>
           <motion.div
