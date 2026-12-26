@@ -25,10 +25,11 @@ function MediaCircle({ item, className }: { item: MediaItem; className: string }
       <div className={`rounded-full overflow-hidden ${className}`}>
         <video
           src={item.video_url}
-          autoPlay
           muted
           loop
           playsInline
+          preload="none"
+          poster={item.src}
           className="w-full h-full object-cover"
         />
       </div>
@@ -36,7 +37,7 @@ function MediaCircle({ item, className }: { item: MediaItem; className: string }
   }
   return (
     <div className={`rounded-full overflow-hidden ${className}`}>
-      <img src={item.src} className="w-full h-full object-cover" alt={item.alt} />
+      <img src={item.src} loading="lazy" decoding="async" className="w-full h-full object-cover" alt={item.alt} />
     </div>
   );
 }
