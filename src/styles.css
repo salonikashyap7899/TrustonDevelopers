@@ -1129,6 +1129,10 @@ body::after {
   color: var(--foreground) !important;
 }
 
+[data-theme="dark"] [class*="text-[#004aad]"] {
+  color: var(--luxe-blue) !important;
+}
+
 [data-theme="dark"] [class*="border-black"] {
   border-color: var(--surface-border) !important;
 }
