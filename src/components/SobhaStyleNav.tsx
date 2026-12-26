@@ -70,7 +70,7 @@ export function SobhaStyleNav() {
   return (
     <>
       <header className={`site-nav ${scrolled ? "site-nav-scrolled" : ""}`}>
-        <div className="site-nav-inner">
+        <div className="site-nav-inner site-nav-inner-centered">
           <nav className="site-nav-left" aria-label="Primary navigation">
             {leftLinks.map((link) => (
               <Link
