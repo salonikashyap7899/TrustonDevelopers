@@ -321,7 +321,7 @@ function MarqueeBanner() {
         {items.map((w, i) => (
           <span
             key={i}
-            className="font-serif text-xl italic theme-ink hover:text-[#004aad] transition-colors duration-500 cursor-default uppercase tracking-widest shrink-0 px-10"
+            className="font-serif text-xl italic theme-ink hover:text-[var(--theme-accent)] transition-colors duration-500 cursor-default uppercase tracking-widest shrink-0 px-10"
           >
             {w} <span className="theme-accent not-italic text-xs mx-1">·</span>
           </span>
@@ -388,10 +388,10 @@ function EnhancedStatsBar() {
                 <CountUp to={s.num} suffix={s.suffix} />
               </p>
               <motion.div className="w-6 h-px bg-black/10 my-5 group-hover:w-12 group-hover:bg-[#004aad] transition-all duration-500" />
-              <p className="text-[10px] uppercase tracking-[0.35em] theme-ink group-hover:text-[#004aad] transition-colors duration-500 font-bold">
+              <p className="text-[10px] uppercase tracking-[0.35em] theme-ink group-hover:text-[var(--theme-accent)] transition-colors duration-500 font-bold">
                 {s.label}
               </p>
-              <p className="text-[10px] theme-ink mt-2 group-hover:text-[#0d1b2e]/55 transition-colors duration-300">
+              <p className="text-[10px] theme-ink mt-2 group-hover:text-[var(--theme-muted)] transition-colors duration-300">
                 {s.desc}
               </p>
             </motion.div>
