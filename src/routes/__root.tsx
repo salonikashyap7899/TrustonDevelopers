@@ -130,21 +130,23 @@ function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try {
-              const saved = localStorage.getItem("truston-theme");
-              const theme = saved === "dark" ? "dark" : "light";
-              document.documentElement.dataset.theme = theme;
-              document.documentElement.style.colorScheme = theme;
-            } catch {
-              document.documentElement.dataset.theme = "light";
-            }`,
-          }}
-        />
         <HeadContent />
       </head>
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+              const isAdmin = window.location.pathname.startsWith("/admin");
+              const saved = localStorage.getItem("truston-theme");
+              const theme = !isAdmin && saved === "dark" ? "dark" : "light";
+              document.body.dataset.theme = theme;
+              document.documentElement.style.colorScheme = theme;
+            } catch {
+              document.body.dataset.theme = "light";
+              document.documentElement.style.colorScheme = "light";
+            }`,
+          }}
+        />
         {children}
         <Scripts />
       </body>
@@ -197,6 +199,20 @@ function RootComponent() {
   const { content } = Route.useLoaderData();
   const location = useLocation();
   const isAdmin = location.pathname.startsWith("/admin");
+
+  // Keep the public-site appearance preference from leaking into the admin UI
+  // when the user navigates between public and admin routes in one session.
+  useEffect(() => {
+    if (isAdmin) {
+      delete document.body.dataset.theme;
+      document.documentElement.style.colorScheme = "light";
+      return;
+    }
+
+    const theme = window.localStorage.getItem("truston-theme") === "dark" ? "dark" : "light";
+    document.body.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  }, [isAdmin]);
 
   const lenisRef = useLenis(isAdmin);
 
