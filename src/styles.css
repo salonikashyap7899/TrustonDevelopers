@@ -769,6 +769,41 @@ body {
   color: var(--luxe-blue);
 }
 
+/* Subtle real-estate image backdrop for the Who We Are title. */
+.who-we-are-title-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 24px 24px 0 0;
+  opacity: 0.22;
+}
+
+.who-we-are-title-backdrop img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 52%;
+  filter: saturate(0.78);
+}
+
+.who-we-are-title-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--surface-soft) 0%, color-mix(in srgb, var(--surface-soft) 55%, transparent) 52%, var(--surface-soft) 100%),
+    linear-gradient(180deg, var(--surface-soft) 0%, transparent 36%, var(--surface-soft) 100%);
+}
+
+@media (max-width: 767px) {
+  .who-we-are-title-backdrop {
+    opacity: 0.12;
+  }
+}
+
 /* Compact, high-contrast navigation. */
 .site-nav {
   position: fixed;
@@ -787,6 +822,7 @@ body {
 }
 
 .site-nav-inner {
+  position: relative;
   width: min(100%, 1440px);
   height: 68px;
   margin-inline: auto;
@@ -804,6 +840,8 @@ body {
 
 .site-nav-left,
 .site-nav-right {
+  position: relative;
+  z-index: 2;
   flex: 1 1 0;
   min-width: 0;
   display: flex;
@@ -854,6 +892,11 @@ body {
 }
 
 .site-nav-brand {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   flex: 0 0 auto;
   display: inline-flex;
   justify-content: center;
@@ -864,14 +907,14 @@ body {
 .site-nav-brand img {
   display: block;
   width: auto;
-  height: 38px;
-  max-width: 180px;
+  height: 48px;
+  max-width: 230px;
   object-fit: contain;
   transition: height 180ms ease;
 }
 
 .site-nav-scrolled .site-nav-brand img {
-  height: 34px;
+  height: 44px;
 }
 
 .site-nav-cta,
@@ -1072,6 +1115,8 @@ body {
   }
 
   .site-nav-brand {
+    position: static;
+    transform: none;
     flex: 1 1 auto;
     justify-content: flex-start;
     padding: 0;
@@ -1079,8 +1124,8 @@ body {
 
   .site-nav-brand img,
   .site-nav-scrolled .site-nav-brand img {
-    height: 36px;
-    max-width: 164px;
+    height: 42px;
+    max-width: 190px;
   }
 
   .site-nav-mobile-actions {
