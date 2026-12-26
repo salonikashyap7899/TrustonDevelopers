@@ -1115,6 +1115,46 @@ body::after {
   display: none !important;
 }
 
+/* Dark mode contrast for legacy sections with hard-coded light surfaces.
+   These backgrounds are deliberately limited to the public <main>; image
+   overlays, the cinematic hero, dark sections and blue CTA buttons are untouched. */
+body[data-theme="dark"] main [class*="bg-[#f4f7fc]"],
+body[data-theme="dark"] main [class*="bg-[#f0f5fb]"],
+body[data-theme="dark"] main [class*="bg-[#eef2f8]"],
+body[data-theme="dark"] main [class*="bg-[#e8edf5]"],
+body[data-theme="dark"] main [style*="#f4f7fc"],
+body[data-theme="dark"] main [style*="#f0f5fb"],
+body[data-theme="dark"] main [style*="#eef2f8"],
+body[data-theme="dark"] main [style*="#e8edf5"] {
+  background: var(--surface-soft) !important;
+  color: var(--foreground);
+}
+
+body[data-theme="dark"] main [class*="bg-white"] {
+  background-color: var(--surface-elevated) !important;
+  border-color: var(--surface-border) !important;
+}
+
+/* Low-opacity navy copy was designed for white backgrounds. Replace it with
+   a readable muted foreground, rather than carrying the old low contrast over. */
+body[data-theme="dark"] main [class*="text-[#0d1b2e]/"] {
+  color: var(--muted-foreground) !important;
+}
+
+body[data-theme="dark"] main [class*="text-[#004aad]"] {
+  color: var(--luxe-blue) !important;
+}
+
+/* Preserve strong hierarchy and high-contrast headings. */
+body[data-theme="dark"] main [class*="text-[#0d1b2e]"]:not([class*="/"]) {
+  color: var(--foreground) !important;
+}
+
+body[data-theme="dark"] main {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
 /* Keep the public footer and common light cards readable in dark mode. */
 .site-footer {
   color: var(--foreground);
