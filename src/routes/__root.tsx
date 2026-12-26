@@ -8,17 +8,16 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { LuxeNav } from "@/components/LuxeNav";
 import { SobhaStyleNav } from "@/components/SobhaStyleNav";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { CursorGlow } from "@/components/CursorGlow";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 import { ConsultationModal } from "@/components/ConsultationModal";
 import { getSiteContentBlocks } from "@/lib/content.functions";
 import { PreloadedContentContext, type ContentBlock } from "@/hooks/usePageContent";
 import Lenis from "lenis";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 import appCss from "../styles.css?url";
 import sobhaAnimationsCss from "../styles/sobha-animations.css?url";
@@ -131,6 +130,18 @@ function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+              const saved = localStorage.getItem("truston-theme");
+              const theme = saved === "dark" ? "dark" : "light";
+              document.documentElement.dataset.theme = theme;
+              document.documentElement.style.colorScheme = theme;
+            } catch {
+              document.documentElement.dataset.theme = "light";
+            }`,
+          }}
+        />
         <HeadContent />
       </head>
       <body>
@@ -141,47 +152,44 @@ function RootShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-// Single persistent Lenis instance shared across all pages
-let globalLenis: Lenis | null = null;
-
+// Keep the smooth-scroll loop scoped to the public layout and always clean it up.
 function useLenis(isAdmin: boolean) {
+  const lenisRef = useRef<Lenis | null>(null);
+
   useEffect(() => {
-    if (isAdmin) {
-      // Clean up if navigating to admin
-      if (globalLenis) { globalLenis.destroy(); globalLenis = null; }
-      return;
-    }
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
 
-    // Disable Lenis on touch/mobile devices to prevent lagging
-    const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
-    if (isTouch) return;
+    if (isAdmin || prefersReducedMotion || isTouchDevice) return;
 
-    if (!globalLenis) {
-      globalLenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-        lerp: 0.08,
-        wheelMultiplier: 1.0,
-        touchMultiplier: 1.5,
-        infinite: false,
-      });
+    const lenis = new Lenis({
+      duration: 0.82,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      lerp: 0.12,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1,
+      infinite: false,
+    });
 
-      let rafId: number;
-      function raf(time: number) {
-        globalLenis?.raf(time);
-        rafId = requestAnimationFrame(raf);
-      }
+    lenisRef.current = lenis;
+    let rafId = 0;
+
+    const raf = (time: number) => {
+      lenis.raf(time);
       rafId = requestAnimationFrame(raf);
+    };
 
-      // Store cleanup ref on lenis instance for teardown
-      (globalLenis as unknown as { _rafId: number })._rafId = rafId;
-    }
+    rafId = requestAnimationFrame(raf);
 
     return () => {
-      // Don't destroy on unmount — keep alive across navigation
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
     };
   }, [isAdmin]);
+
+  return lenisRef;
 }
 
 function RootComponent() {
@@ -190,17 +198,21 @@ function RootComponent() {
   const location = useLocation();
   const isAdmin = location.pathname.startsWith("/admin");
 
-  useLenis(isAdmin);
+  const lenisRef = useLenis(isAdmin);
 
-  // Scroll to top on every page navigation — smooth via Lenis
+  // A shorter route transition keeps navigation responsive without fighting
+  // the browser's native scrolling on touch and reduced-motion devices.
   useEffect(() => {
     if (isAdmin) return;
-    if (globalLenis) {
-      globalLenis.scrollTo(0, { immediate: false, duration: 0.6 });
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: false, duration: 0.38 });
+      return;
     }
-  }, [location.pathname, isAdmin]);
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+  }, [location.pathname, isAdmin, lenisRef]);
 
   if (isAdmin) {
     return (
@@ -214,15 +226,16 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <PreloadedContentContext.Provider value={content}>
-        <ScrollProgressBar />
-        <CursorGlow />
-        <SobhaStyleNav />
-        <main className="min-h-screen">
-          <Outlet />
-        </main>
-        <SiteFooter />
-        <WhatsAppButton />
-        <ConsultationModal />
+        <ThemeProvider>
+          <ScrollProgressBar />
+          <SobhaStyleNav />
+          <main className="min-h-screen">
+            <Outlet />
+          </main>
+          <SiteFooter />
+          <WhatsAppButton />
+          <ConsultationModal />
+        </ThemeProvider>
       </PreloadedContentContext.Provider>
     </QueryClientProvider>
   );
