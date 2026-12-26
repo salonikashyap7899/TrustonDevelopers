@@ -47,7 +47,7 @@ export function SiteFooter() {
   const ctaPhoneHref = "tel:" + ctaPhone.replace(/[^+\d]/g, "");
 
   return (
-    <footer style={{ background: "#f0f5fb" }} className="text-[#0d1b2e]/70 border-t border-black/8">
+    <footer className="site-footer text-[#0d1b2e]/70 border-t border-black/8">
       <div className="relative overflow-hidden border-b border-black/6 py-10 md:py-14 px-6">
         <div className="absolute inset-0 pointer-events-none">
           <div
@@ -86,7 +86,7 @@ export function SiteFooter() {
               {String(cta.title || "Own the Ground.")}
               <br />
               Build the{" "}
-              <span style={{ color: "#004aad" }}>{String(cta.title_accent || "Legacy.")}</span>
+              <span className="text-luxe-blue">{String(cta.title_accent || "Legacy.")}</span>
             </motion.h3>
           </div>
           <motion.div
