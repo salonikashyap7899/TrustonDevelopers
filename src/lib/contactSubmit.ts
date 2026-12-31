@@ -10,7 +10,7 @@ interface ContactData {
 }
 
 export const submitContactMessage = createServerFn({ method: "POST" })
-  .inputValidator((data: unknown) => data as ContactData)
+  .validator((data: unknown) => data as ContactData)
   .handler(async ({ data }) => {
     // Switching to Supabase client for consistency and using contact_submissions table
     const { error } = await supabaseAdmin

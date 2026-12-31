@@ -1462,7 +1462,7 @@ export const getSiteContentBlocks = createServerFn({ method: "POST" })
   });
 
 export const saveSiteContentBlock = createServerFn({ method: "POST" })
-  .inputValidator((payload: unknown) => {
+  .validator((payload: unknown) => {
     if (!payload || typeof payload !== "object" || Array.isArray(payload)) throw new Error("Invalid payload");
     const { key, label, data } = payload as Record<string, unknown>;
     return { key: assertString(key, "key"), label: assertString(label, "label"), data: assertJson(data) } as SaveContentPayload;
@@ -1480,7 +1480,7 @@ export const saveSiteContentBlock = createServerFn({ method: "POST" })
   });
 
 export const seedDefaultContent = createServerFn({ method: "POST" })
-  .inputValidator((payload: unknown) => {
+  .validator((payload: unknown) => {
     const p = payload as Record<string, unknown> | null | undefined;
     return { overwrite: !!(p?.overwrite) };
   })
@@ -1500,7 +1500,7 @@ export const seedDefaultContent = createServerFn({ method: "POST" })
   });
 
 export const uploadMedia = createServerFn({ method: "POST" })
-  .inputValidator((payload: unknown) => {
+  .validator((payload: unknown) => {
     if (!payload || typeof payload !== "object" || Array.isArray(payload)) throw new Error("Invalid upload payload");
     const { filename, contentType, base64 } = payload as Record<string, unknown>;
     return { filename: assertString(filename, "filename"), contentType: assertString(contentType, "contentType"), base64: assertString(base64, "base64") } as UploadMediaPayload;
