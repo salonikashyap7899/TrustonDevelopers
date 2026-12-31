@@ -126,6 +126,7 @@ export function KasmandiSpotlight() {
             </Link>
             <Link
               to="/kasmandi-kalan/site-visit"
+              search={{}}
               className="px-6 py-3.5 rounded-full bg-[#004aad] text-white text-xs font-bold uppercase tracking-[0.18em] inline-flex items-center gap-2 hover:bg-[#005cd4] transition-all duration-300"
             >
               <Calendar className="w-4 h-4" /> Book Visit

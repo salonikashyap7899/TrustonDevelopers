@@ -192,6 +192,7 @@ function KasmandiOverviewPage() {
               </Link>
               <Link
                 to="/kasmandi-kalan/site-visit"
+                search={{}}
                 className="kk-light-pill px-7 py-3.5 rounded-full bg-white text-[#071326] text-xs font-bold uppercase tracking-[0.18em] hover:bg-[#f0f5ff] transition-all duration-300 hover:-translate-y-0.5 inline-flex items-center gap-2 shadow-lg"
               >
                 <Calendar className="w-4 h-4 text-[#004aad]" /> Book Site Visit

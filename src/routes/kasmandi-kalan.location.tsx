@@ -56,6 +56,7 @@ function LocationConnectivityPage() {
             </a>
             <Link
               to="/kasmandi-kalan/site-visit"
+              search={{}}
               className="px-5 py-2.5 rounded-full bg-[#004aad] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 hover:bg-[#003a8c] transition"
             >
               <Calendar className="w-3.5 h-3.5" /> Book Free Pickup Visit
