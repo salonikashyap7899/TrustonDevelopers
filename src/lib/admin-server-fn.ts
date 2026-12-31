@@ -4,7 +4,7 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 const ALLOWED_ADMIN_EMAIL = "trustondevelopers@gmail.com";
 
 export const checkAdminStatus = createServerFn({ method: "POST" })
-  .inputValidator((userId: unknown) => {
+  .validator((userId: unknown) => {
     if (typeof userId !== "string" || !userId) throw new Error("Invalid userId");
     return userId;
   })
@@ -27,7 +27,7 @@ export const checkAdminStatus = createServerFn({ method: "POST" })
   });
 
 export const ensureFirstAdmin = createServerFn({ method: "POST" })
-  .inputValidator((userId: unknown) => {
+  .validator((userId: unknown) => {
     if (typeof userId !== "string" || !userId) throw new Error("Invalid userId");
     return userId;
   })
