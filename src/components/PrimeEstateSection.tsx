@@ -67,7 +67,11 @@ export function PrimeEstateSection() {
     },
   ];
 
-  const imgUrl = String(c.image_url || "/assets/prime-estate-gate2.jpg");
+  const rawImgUrl = String(c.image_url || "").trim();
+  const imgUrl =
+    !rawImgUrl || rawImgUrl.includes("blob.vercel-storage.com")
+      ? "/assets/prime-estate-gate2.jpg"
+      : rawImgUrl;
 
   return (
     <section className="bg-[#f4f7fc] py-24 md:py-32 px-6 md:px-16 overflow-hidden">
@@ -107,6 +111,9 @@ export function PrimeEstateSection() {
             <div className="relative overflow-hidden min-h-[420px] md:min-h-[600px] flex flex-col justify-end p-10 md:p-12 bg-[#0d1b2e]">
               <img
                 src={imgUrl}
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = "/assets/prime-estate-gate.jpg";
+                }}
                 alt="Prime Estate — Main Gate Entrance"
                 className="absolute inset-0 w-full h-full object-cover"
               />

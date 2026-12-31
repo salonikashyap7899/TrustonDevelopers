@@ -120,13 +120,20 @@ export function IntroHighlightSection() {
             </div>
 
             <motion.div
-              style={{ y: y2 }}
-              className="absolute -bottom-8 -right-4 lg:-right-8 glass-premium p-6 lg:p-8 rounded-2xl max-w-[200px] lg:max-w-xs shadow-luxe border-white/10 z-20"
+              style={{
+                y: y2,
+                background: "var(--surface-elevated)",
+                borderColor: "var(--surface-border)",
+              }}
+              className="absolute -bottom-8 -right-4 lg:-right-8 border p-6 lg:p-8 rounded-2xl max-w-[220px] lg:max-w-xs shadow-2xl backdrop-blur-xl z-20"
             >
-              <div className="text-[#00BFFF] text-[10px] uppercase tracking-[0.3em] mb-3 font-bold">
+              <div className="text-[#00BFFF] text-[10px] uppercase tracking-[0.3em] mb-2.5 font-bold">
                 {String(c.accent_label || "Innovation")}
               </div>
-              <p className="text-[#0d1b2e]/55 text-xs lg:text-sm leading-relaxed font-light">
+              <p
+                className="text-xs lg:text-sm leading-relaxed font-normal"
+                style={{ color: "var(--foreground)" }}
+              >
                 {String(
                   c.accent_body || "Pioneering futuristic living through architectural mastery.",
                 )}
@@ -146,13 +153,13 @@ export function IntroHighlightSection() {
 
             <SwipeReveal text={String(c.title || "Modern")}>
               <h2 className="font-serif leading-tight tracking-tight">
-                <span className="block text-4xl md:text-5xl lg:text-6xl text-[#0d1b2e] font-light uppercase tracking-widest">
+                <span className="block text-4xl md:text-5xl lg:text-6xl font-light uppercase tracking-widest" style={{ color: "var(--foreground)" }}>
                   {String(c.title || "Modern")}
                 </span>
-                <span className="block text-4xl md:text-5xl lg:text-6xl text-[#00BFFF] font-light italic mt-2">
+                <span className="block text-4xl md:text-5xl lg:text-6xl kk-gold-text font-normal italic mt-2">
                   {String(c.title_accent || "Living")}
                 </span>
-                <span className="block text-4xl md:text-5xl lg:text-6xl text-[#0d1b2e]/35 font-light mt-2">
+                <span className="block text-4xl md:text-5xl lg:text-6xl font-light mt-2" style={{ color: "var(--muted-foreground)" }}>
                   {String(c.subtitle || "Real Estate")}
                 </span>
               </h2>

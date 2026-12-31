@@ -130,70 +130,69 @@ export function ConsultationModal() {
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <label className="block">
-                        <span className="text-[10px] uppercase tracking-[0.2em] text-[#0d1b2e]/60 font-bold mb-2 block">
-                          Full Name <span className="text-[#004aad]">*</span>
+                        <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)] font-bold mb-2 block">
+                          Full Name <span className="text-[#00BFFF]">*</span>
                         </span>
                         <div className="relative">
-                          <User className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#0d1b2e]/40" />
+                          <User className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--muted-foreground)]" />
                           <input
                             type="text" name="name" required value={form.name} onChange={handleChange}
                             placeholder="Your name"
-                            className="w-full bg-black/4 border border-black/8 focus:border-[#004aad] outline-none rounded-lg py-3 pl-9 pr-3 text-[#0d1b2e] text-sm font-light transition-colors duration-300 placeholder:text-[#0d1b2e]/40"
+                            className="w-full bg-[var(--surface-soft)] border border-[var(--surface-border)] focus:border-[#00BFFF] outline-none rounded-lg py-3 pl-9 pr-3 text-[var(--foreground)] text-sm font-normal transition-colors duration-300 placeholder:text-[var(--muted-foreground)]"
                           />
                         </div>
                       </label>
                       <label className="block">
-                        <span className="text-[10px] uppercase tracking-[0.2em] text-[#0d1b2e]/60 font-bold mb-2 block">
-                          Phone <span className="text-[#004aad]">*</span>
+                        <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)] font-bold mb-2 block">
+                          Phone <span className="text-[#00BFFF]">*</span>
                         </span>
                         <div className="relative">
-                          <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#0d1b2e]/40" />
+                          <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--muted-foreground)]" />
                           <input
                             type="tel" name="phone" required value={form.phone} onChange={handleChange}
                             placeholder="+91 XXXXX XXXXX"
-                            className="w-full bg-black/4 border border-black/8 focus:border-[#004aad] outline-none rounded-lg py-3 pl-9 pr-3 text-[#0d1b2e] text-sm font-light transition-colors duration-300 placeholder:text-[#0d1b2e]/40"
+                            className="w-full bg-[var(--surface-soft)] border border-[var(--surface-border)] focus:border-[#00BFFF] outline-none rounded-lg py-3 pl-9 pr-3 text-[var(--foreground)] text-sm font-normal transition-colors duration-300 placeholder:text-[var(--muted-foreground)]"
                           />
                         </div>
                       </label>
                     </div>
 
                     <label className="block">
-                      <span className="text-[10px] uppercase tracking-[0.2em] text-[#0d1b2e]/60 font-bold mb-2 block">Email Address</span>
+                      <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)] font-bold mb-2 block">Email Address</span>
                       <div className="relative">
-                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#0d1b2e]/40" />
+                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--muted-foreground)]" />
                         <input
                           type="email" name="email" value={form.email} onChange={handleChange}
                           placeholder="your@email.com"
-                          className="w-full bg-black/4 border border-black/8 focus:border-[#004aad] outline-none rounded-lg py-3 pl-9 pr-3 text-[#0d1b2e] text-sm font-light transition-colors duration-300 placeholder:text-[#0d1b2e]/40"
+                          className="w-full bg-[var(--surface-soft)] border border-[var(--surface-border)] focus:border-[#00BFFF] outline-none rounded-lg py-3 pl-9 pr-3 text-[var(--foreground)] text-sm font-normal transition-colors duration-300 placeholder:text-[var(--muted-foreground)]"
                         />
                       </div>
                     </label>
 
                     <label className="block">
-                      <span className="text-[10px] uppercase tracking-[0.2em] text-[#0d1b2e]/60 font-bold mb-2 block">Service Interested In</span>
+                      <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)] font-bold mb-2 block">Service Interested In</span>
                       <div className="relative">
-                        <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#0d1b2e]/40 pointer-events-none" />
+                        <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--muted-foreground)] pointer-events-none" />
                         <select
                           name="service" value={form.service} onChange={handleChange}
-                          className="w-full bg-black/4 border border-black/8 focus:border-[#004aad] outline-none rounded-lg py-3 px-3 text-[#0d1b2e] text-sm font-light transition-colors duration-300 cursor-pointer appearance-none"
-                          style={{ background: "rgba(0,0,0,0.04)" }}
+                          className="w-full bg-[var(--surface-soft)] border border-[var(--surface-border)] focus:border-[#00BFFF] outline-none rounded-lg py-3 px-3 text-[var(--foreground)] text-sm font-normal transition-colors duration-300 cursor-pointer appearance-none"
                         >
-                          <option value="" className="bg-white">Select a service…</option>
+                          <option value="">Select a service…</option>
                           {services.map((s) => (
-                            <option key={s} value={s} className="bg-white">{s}</option>
+                            <option key={s} value={s}>{s}</option>
                           ))}
                         </select>
                       </div>
                     </label>
 
                     <label className="block">
-                      <span className="text-[10px] uppercase tracking-[0.2em] text-[#0d1b2e]/60 font-bold mb-2 block">Message</span>
+                      <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)] font-bold mb-2 block">Message</span>
                       <div className="relative">
-                        <MessageSquare className="absolute left-3 top-3 w-3.5 h-3.5 text-[#0d1b2e]/40" />
+                        <MessageSquare className="absolute left-3 top-3 w-3.5 h-3.5 text-[var(--muted-foreground)]" />
                         <textarea
                           name="message" value={form.message} onChange={handleChange} rows={3}
                           placeholder="Tell us your requirements…"
-                          className="w-full bg-black/4 border border-black/8 focus:border-[#004aad] outline-none rounded-lg py-3 pl-9 pr-3 text-[#0d1b2e] text-sm font-light transition-colors duration-300 resize-none placeholder:text-[#0d1b2e]/40"
+                          className="w-full bg-[var(--surface-soft)] border border-[var(--surface-border)] focus:border-[#00BFFF] outline-none rounded-lg py-3 pl-9 pr-3 text-[var(--foreground)] text-sm font-normal transition-colors duration-300 resize-none placeholder:text-[var(--muted-foreground)]"
                         />
                       </div>
                     </label>

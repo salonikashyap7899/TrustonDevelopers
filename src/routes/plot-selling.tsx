@@ -145,11 +145,11 @@ function SitePlanMap({ visible, selectedId, onSelect }: { visible: Plot[]; selec
             <g key={p.id} onClick={() => !isSold && onSelect(p)} style={{ cursor: isSold ? "not-allowed" : "pointer" }}>
               <rect x={x} y={y} width={CW} height={CH} rx={3} fill={isSelected ? "rgba(0,74,173,0.15)" : statusFill(p.status)} stroke={isSelected ? "#004aad" : statusStroke(p.status)} strokeWidth={isSelected ? 1.5 : 0.5} />
               <rect x={x} y={y} width={CW} height={4} rx={2} fill={tabFill(p.status)} opacity={0.9} />
-              <text x={x + 10} y={y + 22} fontFamily="monospace" fontSize={11} fill={isSold ? "rgba(13,27,46,0.3)" : "#0d1b2e"} fontWeight={600}>{p.id}</text>
-              <text x={x + 10} y={y + 40} fontFamily="Inter,sans-serif" fontSize={9} fill="rgba(13,27,46,0.45)">{p.project}</text>
-              <text x={x + 10} y={y + CH - 24} fontFamily="Inter,sans-serif" fontSize={8} fill="rgba(13,27,46,0.5)" style={{ textTransform: "uppercase", letterSpacing: "0.05em" }}>{p.areaSqFt} sq ft</text>
-              <text x={x + 10} y={y + CH - 10} fontFamily="Inter,sans-serif" fontSize={8} fill={textFill(p.status)} style={{ textTransform: "uppercase", letterSpacing: "0.04em" }}>{p.status}</text>
-              {isSold && <rect x={x} y={y} width={CW} height={CH} fill="rgba(255,255,255,0.5)" rx={3} />}
+              <text x={x + 10} y={y + 22} fontFamily="monospace" fontSize={11} fill={isSold ? "#475569" : "#0d1b2e"} fontWeight={700}>{p.id}</text>
+              <text x={x + 10} y={y + 40} fontFamily="Inter,sans-serif" fontSize={9} fill="#334155">{p.project}</text>
+              <text x={x + 10} y={y + CH - 24} fontFamily="Inter,sans-serif" fontSize={8} fill="#334155" fontWeight={600} style={{ textTransform: "uppercase", letterSpacing: "0.05em" }}>{p.areaSqFt} sq ft</text>
+              <text x={x + 10} y={y + CH - 10} fontFamily="Inter,sans-serif" fontSize={8} fill={isSold ? "#b91c1c" : textFill(p.status)} fontWeight={700} style={{ textTransform: "uppercase", letterSpacing: "0.04em" }}>{p.status}</text>
+              {isSold && <rect x={x} y={y} width={CW} height={CH} fill="rgba(241,245,249,0.45)" rx={3} />}
             </g>
           );
         })}
@@ -493,8 +493,8 @@ function PlotSellingPage() {
                 </button>
               )}
             </div>
-            <span style={{ fontSize: 12, color: "rgba(13,27,46,0.5)", fontFamily: "monospace", whiteSpace: "nowrap" }}>
-              {filteredPlots.length} plots · <span style={{ color: "#004aad", fontWeight: 600 }}>{totalAvailable} available</span>
+            <span style={{ fontSize: 12, color: "var(--muted-foreground)", fontFamily: "monospace", whiteSpace: "nowrap" }}>
+              {filteredPlots.length} plots · <span style={{ color: "var(--luxe-cyan)", fontWeight: 700 }}>{totalAvailable} available</span>
             </span>
           </div>
 
@@ -504,30 +504,30 @@ function PlotSellingPage() {
       </section>
 
       {/* ── Process ── */}
-      <section style={{ padding: "72px 0", borderBottom: "0.5px solid rgba(13,27,46,0.08)", background: "#f0f5fb" }} id="process">
+      <section style={{ padding: "72px 0", borderBottom: "0.5px solid var(--surface-border)", background: "var(--surface-soft)" }} id="process">
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 28px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 24, marginBottom: 40, flexWrap: "wrap" }}>
             <div>
-              <p style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#004aad", marginBottom: 10 }}>
+              <p style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--luxe-blue)", marginBottom: 10, fontWeight: 700 }}>
                 {String(plotProcess.eyebrow || "Our Process")}
               </p>
-              <h2 style={{ fontFamily: "serif", fontSize: "clamp(24px, 3.2vw, 36px)", fontWeight: 400, letterSpacing: "-0.01em", color: "#0d1b2e" }}>
+              <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(26px, 3.6vw, 42px)", fontWeight: 400, letterSpacing: "-0.01em", color: "var(--foreground)" }}>
                 {String(plotProcess.title || "From enquiry to")}{" "}
-                <em style={{ fontStyle: "italic", color: "#004aad" }}>{String(plotProcess.title_accent || "ownership")}</em>
+                <em style={{ fontStyle: "italic", color: "var(--luxe-cyan)" }}>{String(plotProcess.title_accent || "ownership")}</em>
               </h2>
             </div>
-            <p style={{ color: "rgba(13,27,46,0.55)", fontSize: 13.5, maxWidth: 280 }}>
+            <p style={{ color: "var(--muted-foreground)", fontSize: 14, maxWidth: 300 }}>
               {String(plotProcess.body || "Four steps. No ambiguity at any of them.")}
             </p>
           </div>
           <div>
             {steps.map((step) => (
-              <div key={step.num} className="ps-process-item">
-                <div style={{ fontFamily: "monospace", color: "#004aad", fontSize: 12, paddingTop: 4, letterSpacing: "0.04em" }}>{step.num}</div>
+              <div key={step.num} className="ps-process-item" style={{ borderColor: "var(--surface-border)" }}>
+                <div style={{ fontFamily: "monospace", color: "var(--luxe-cyan)", fontSize: 13, fontWeight: 700, paddingTop: 4, letterSpacing: "0.06em" }}>{step.num}</div>
                 <div>
-                  <h4 style={{ fontSize: 17, fontWeight: 500, marginBottom: 8, color: "#0d1b2e" }}>{step.title}</h4>
-                  <p style={{ color: "rgba(13,27,46,0.55)", fontSize: 13.5, lineHeight: 1.65, maxWidth: 560, marginBottom: 10 }}>{step.desc}</p>
-                  <span style={{ fontSize: 10, color: "#004aad", textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: 600 }}>{step.tag}</span>
+                  <h4 style={{ fontSize: 18, fontWeight: 600, marginBottom: 8, color: "var(--foreground)" }}>{step.title}</h4>
+                  <p style={{ color: "var(--muted-foreground)", fontSize: 14, lineHeight: 1.65, maxWidth: 580, marginBottom: 10 }}>{step.desc}</p>
+                  <span style={{ fontSize: 10, color: "var(--luxe-cyan)", textTransform: "uppercase", letterSpacing: "0.14em", fontWeight: 700 }}>{step.tag}</span>
                 </div>
               </div>
             ))}
@@ -536,29 +536,29 @@ function PlotSellingPage() {
       </section>
 
       {/* ── Why TrustOn ── */}
-      <section style={{ padding: "72px 0", borderBottom: "0.5px solid rgba(13,27,46,0.08)", background: "#ffffff" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 28px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56, alignItems: "center" }}>
+      <section style={{ padding: "72px 0", borderBottom: "0.5px solid var(--surface-border)", background: "var(--surface-elevated)" }}>
+        <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 28px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: 56, alignItems: "center" }}>
           <div style={{ position: "relative" }}>
-            <div style={{ position: "absolute", inset: "-16px", background: "rgba(0,74,173,0.06)", borderRadius: 20, filter: "blur(40px)" }} />
-            <div style={{ position: "relative", border: "0.5px solid rgba(13,27,46,0.1)", borderRadius: 12, overflow: "hidden" }}>
+            <div style={{ position: "absolute", inset: "-16px", background: "rgba(0,74,173,0.08)", borderRadius: 20, filter: "blur(40px)" }} />
+            <div style={{ position: "relative", border: "0.5px solid var(--surface-border)", borderRadius: 16, overflow: "hidden" }}>
               <img src={luxuryInteriorImg} alt="Why TrustOn" style={{ width: "100%", objectFit: "cover", aspectRatio: "4/3", display: "block" }} loading="lazy" />
             </div>
-            <div style={{ position: "absolute", bottom: -20, right: -20, border: "0.5px solid rgba(13,27,46,0.1)", borderRadius: 12, padding: "20px 24px", background: "#ffffff", boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}>
-              <p style={{ fontFamily: "serif", fontSize: 40, color: "#004aad", lineHeight: 1 }}>{String(plotWhy.families_count || "73")}</p>
-              <p style={{ fontSize: 10, color: "rgba(13,27,46,0.45)", textTransform: "uppercase", letterSpacing: "0.1em", marginTop: 4 }}>{String(plotWhy.families_label || "Families Already Invested")}</p>
+            <div style={{ position: "absolute", bottom: -20, right: -12, border: "0.5px solid var(--surface-border)", borderRadius: 14, padding: "20px 24px", background: "var(--surface-elevated)", boxShadow: "0 18px 40px rgba(0,0,0,0.22)" }}>
+              <p style={{ fontFamily: "var(--font-serif)", fontSize: 40, color: "var(--luxe-blue)", lineHeight: 1 }}>{String(plotWhy.families_count || "73")}</p>
+              <p style={{ fontSize: 10, color: "var(--muted-foreground)", textTransform: "uppercase", letterSpacing: "0.12em", marginTop: 4, fontWeight: 600 }}>{String(plotWhy.families_label || "Families Already Invested")}</p>
             </div>
           </div>
           <div>
-            <p style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#004aad", marginBottom: 16, display: "flex", alignItems: "center", gap: 10 }}>
-              <span style={{ width: 20, height: "0.5px", background: "#004aad", display: "inline-block" }} />
+            <p style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--luxe-blue)", marginBottom: 16, display: "flex", alignItems: "center", gap: 10, fontWeight: 700 }}>
+              <span style={{ width: 20, height: "1px", background: "var(--luxe-blue)", display: "inline-block" }} />
               {String(plotWhy.eyebrow || "Why Choose TrustOn")}
             </p>
-            <h2 style={{ fontFamily: "serif", fontSize: "clamp(26px, 3.2vw, 38px)", fontWeight: 400, color: "#0d1b2e", lineHeight: 1.2, marginBottom: 20 }}>
+            <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(26px, 3.6vw, 42px)", fontWeight: 400, color: "var(--foreground)", lineHeight: 1.15, marginBottom: 20 }}>
               {String(plotWhy.title || "The")}{" "}
-              <em style={{ fontStyle: "italic", color: "#004aad" }}>{String(plotWhy.title_accent || "Trusted")}</em> Choice
+              <em style={{ fontStyle: "italic", color: "var(--luxe-cyan)" }}>{String(plotWhy.title_accent || "Trusted")}</em> Choice
               <br />{String(plotWhy.title_suffix || "in Lucknow")}
             </h2>
-            <p style={{ color: "rgba(13,27,46,0.6)", fontSize: 13.5, lineHeight: 1.65, marginBottom: 28 }}>
+            <p style={{ color: "var(--muted-foreground)", fontSize: 14, lineHeight: 1.7, marginBottom: 28 }}>
               {String(plotWhy.body || "With 73 families already invested across our projects, TrustOn has built its reputation on one principle: complete transparency at every step.")}
             </p>
             <div>
@@ -568,11 +568,11 @@ function PlotSellingPage() {
                 { icon: String(plotWhy.point_3_icon || "📍"), title: String(plotWhy.point_3_title || "Prime Locations"),        desc: String(plotWhy.point_3_desc || "Strategically located in Lucknow's key corridors.") },
                 { icon: String(plotWhy.point_4_icon || "🤝"), title: String(plotWhy.point_4_title || "Dedicated Relationship Manager"), desc: String(plotWhy.point_4_desc || "One point of contact throughout.") },
               ].map((pt) => (
-                <div key={pt.title} style={{ display: "flex", alignItems: "flex-start", gap: 14, paddingBottom: 16, marginBottom: 16, borderBottom: "0.5px solid rgba(13,27,46,0.06)" }}>
-                  <div style={{ width: 38, height: 38, flexShrink: 0, borderRadius: 8, background: "rgba(0,74,173,0.06)", border: "0.5px solid rgba(0,74,173,0.15)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, marginTop: 2 }}>{pt.icon}</div>
+                <div key={pt.title} style={{ display: "flex", alignItems: "flex-start", gap: 14, paddingBottom: 16, marginBottom: 16, borderBottom: "0.5px solid var(--surface-border)" }}>
+                  <div style={{ width: 40, height: 40, flexShrink: 0, borderRadius: 10, background: "var(--surface-soft)", border: "0.5px solid var(--surface-border)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, marginTop: 2 }}>{pt.icon}</div>
                   <div>
-                    <p style={{ fontSize: 13.5, fontWeight: 500, color: "#0d1b2e", marginBottom: 4 }}>{pt.title}</p>
-                    <p style={{ fontSize: 13, color: "rgba(13,27,46,0.55)", lineHeight: 1.6 }}>{pt.desc}</p>
+                    <p style={{ fontSize: 14, fontWeight: 600, color: "var(--foreground)", marginBottom: 4 }}>{pt.title}</p>
+                    <p style={{ fontSize: 13.5, color: "var(--muted-foreground)", lineHeight: 1.6 }}>{pt.desc}</p>
                   </div>
                 </div>
               ))}
@@ -582,51 +582,51 @@ function PlotSellingPage() {
       </section>
 
       {/* ── FAQ ── */}
-      <section style={{ padding: "72px 0", borderBottom: "0.5px solid rgba(13,27,46,0.08)", background: "#f0f5fb" }} id="faq">
+      <section style={{ padding: "72px 0", borderBottom: "0.5px solid var(--surface-border)", background: "var(--surface-soft)" }} id="faq">
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 28px" }}>
           <div style={{ marginBottom: 40 }}>
-            <p style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#004aad", marginBottom: 10 }}>
+            <p style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--luxe-blue)", marginBottom: 10, fontWeight: 700 }}>
               {String(plotFaq.eyebrow || "FAQ")}
             </p>
-            <h2 style={{ fontFamily: "serif", fontSize: "clamp(24px, 3.2vw, 36px)", fontWeight: 400, letterSpacing: "-0.01em", color: "#0d1b2e" }}>
+            <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(26px, 3.6vw, 42px)", fontWeight: 400, letterSpacing: "-0.01em", color: "var(--foreground)" }}>
               {String(plotFaq.title || "Common")}{" "}
-              <em style={{ fontStyle: "italic", color: "#004aad" }}>{String(plotFaq.title_accent || "questions")}</em>
+              <em style={{ fontStyle: "italic", color: "var(--luxe-cyan)" }}>{String(plotFaq.title_accent || "questions")}</em>
             </h2>
           </div>
           <div>
             {faqs.map((faq, i) => (
-              <div key={faq.q} style={{ borderTop: "0.5px solid rgba(13,27,46,0.08)" }}>
+              <div key={faq.q} style={{ borderTop: "0.5px solid var(--surface-border)" }}>
                 <div onClick={() => setOpenFaq(openFaq === i ? null : i)} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 0", cursor: "pointer" }}>
-                  <span style={{ fontSize: 15, fontWeight: 500, color: "#0d1b2e", flex: 1, paddingRight: 16 }}>{faq.q}</span>
-                  <span style={{ fontSize: 18, color: "#004aad", transition: "transform .2s", transform: openFaq === i ? "rotate(45deg)" : "none", flexShrink: 0 }}>+</span>
+                  <span style={{ fontSize: 15.5, fontWeight: 500, color: "var(--foreground)", flex: 1, paddingRight: 16 }}>{faq.q}</span>
+                  <span style={{ fontSize: 20, color: "var(--luxe-blue)", transition: "transform .2s", transform: openFaq === i ? "rotate(45deg)" : "none", flexShrink: 0 }}>+</span>
                 </div>
                 <div className={`ps-faq-a${openFaq === i ? " open" : ""}`}>
-                  <p style={{ paddingBottom: 20, color: "rgba(13,27,46,0.6)", fontSize: 13.5, lineHeight: 1.65, maxWidth: 640 }}>{faq.a}</p>
+                  <p style={{ paddingBottom: 20, color: "var(--muted-foreground)", fontSize: 14, lineHeight: 1.7, maxWidth: 680 }}>{faq.a}</p>
                 </div>
               </div>
             ))}
-            <div style={{ borderTop: "0.5px solid rgba(13,27,46,0.08)" }} />
+            <div style={{ borderTop: "0.5px solid var(--surface-border)" }} />
           </div>
         </div>
       </section>
 
       {/* ── CTA ── */}
-      <section style={{ padding: "80px 0", textAlign: "center", background: "#ffffff", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 80% 100% at 50% 50%, rgba(0,74,173,0.04) 0%, transparent 70%)", pointerEvents: "none" }} />
+      <section style={{ padding: "80px 0", textAlign: "center", background: "var(--surface-elevated)", position: "relative", overflow: "hidden" }}>
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 80% 100% at 50% 50%, rgba(0,74,173,0.08) 0%, transparent 70%)", pointerEvents: "none" }} />
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 28px", position: "relative" }}>
-          <p style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#004aad", marginBottom: 20, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
-            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#004aad", display: "inline-block" }} />
+          <p style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--luxe-blue)", marginBottom: 20, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontWeight: 700 }}>
+            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--luxe-blue)", display: "inline-block" }} />
             {String(plotCta.eyebrow || "Start Your Journey")}
           </p>
-          <h2 style={{ fontFamily: "serif", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 400, maxWidth: 560, margin: "0 auto 28px", color: "#0d1b2e", lineHeight: 1.2 }}>
+          <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(30px, 4.5vw, 50px)", fontWeight: 400, maxWidth: 560, margin: "0 auto 28px", color: "var(--foreground)", lineHeight: 1.15 }}>
             Your plot is{" "}
-            <em style={{ fontStyle: "italic", color: "#004aad" }}>{String(plotCta.title_accent || "waiting.")}</em>
+            <em style={{ fontStyle: "italic", color: "var(--luxe-cyan)" }}>{String(plotCta.title_accent || "waiting.")}</em>
           </h2>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
             <a className="ps-btn-primary" href={`tel:${String(plotCta.phone || "+919616061166").replace(/\s|-/g, "")}`}>
-              📞 {String(plotCta.phone || "+91 96160-61166")}
+              {String(plotCta.phone || "+91 96160-61166")}
             </a>
-            <a className="ps-btn-ghost" href="https://wa.me/919616061166?text=Hi%2C%20I%20am%20interested%20in%20TrustOn%20plots." target="_blank" rel="noopener noreferrer">
+            <a className="ps-btn-ghost" href="https://wa.me/919616061166?text=Hi%2C%20I%20am%20interested%20in%20TrustOn%20plots." target="_blank" rel="noopener noreferrer" style={{ color: "var(--foreground)", borderColor: "var(--surface-border)" }}>
               WhatsApp Us
             </a>
           </div>

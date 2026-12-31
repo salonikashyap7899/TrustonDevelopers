@@ -9,66 +9,32 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ProjectRouteImport } from './routes/project'
-import { Route as PlotSellingRouteImport } from './routes/plot-selling'
-import { Route as LifestyleRouteImport } from './routes/lifestyle'
-import { Route as InvestmentConsultingRouteImport } from './routes/investment-consulting'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as ConstructionBuildRouteImport } from './routes/construction-build'
-import { Route as ChannelPartnerRouteImport } from './routes/channel-partner'
-import { Route as BlogRouteImport } from './routes/blog'
-import { Route as ArchitectureDesignRouteImport } from './routes/architecture-design'
-import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as AboutUsRouteImport } from './routes/about-us'
+import { Route as ArchitectureDesignRouteImport } from './routes/architecture-design'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as ChannelPartnerRouteImport } from './routes/channel-partner'
+import { Route as ConstructionBuildRouteImport } from './routes/construction-build'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as InvestmentConsultingRouteImport } from './routes/investment-consulting'
+import { Route as LifestyleRouteImport } from './routes/lifestyle'
+import { Route as PlotSellingRouteImport } from './routes/plot-selling'
+import { Route as ProjectRouteImport } from './routes/project'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
-import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as AdminCrmRouteImport } from './routes/admin.crm'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as KasmandiKalanIndexRouteImport } from './routes/kasmandi-kalan.index'
+import { Route as KasmandiKalanGalleryRouteImport } from './routes/kasmandi-kalan.gallery'
+import { Route as KasmandiKalanLocationRouteImport } from './routes/kasmandi-kalan.location'
+import { Route as KasmandiKalanMasterPlanRouteImport } from './routes/kasmandi-kalan.master-plan'
+import { Route as KasmandiKalanSiteVisitRouteImport } from './routes/kasmandi-kalan.site-visit'
+import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 
-const ProjectRoute = ProjectRouteImport.update({
-  id: '/project',
-  path: '/project',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlotSellingRoute = PlotSellingRouteImport.update({
-  id: '/plot-selling',
-  path: '/plot-selling',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LifestyleRoute = LifestyleRouteImport.update({
-  id: '/lifestyle',
-  path: '/lifestyle',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InvestmentConsultingRoute = InvestmentConsultingRouteImport.update({
-  id: '/investment-consulting',
-  path: '/investment-consulting',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ConstructionBuildRoute = ConstructionBuildRouteImport.update({
-  id: '/construction-build',
-  path: '/construction-build',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChannelPartnerRoute = ChannelPartnerRouteImport.update({
-  id: '/channel-partner',
-  path: '/channel-partner',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ArchitectureDesignRoute = ArchitectureDesignRouteImport.update({
-  id: '/architecture-design',
-  path: '/architecture-design',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutUsRoute = AboutUsRouteImport.update({
@@ -76,9 +42,64 @@ const AboutUsRoute = AboutUsRouteImport.update({
   path: '/about-us',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ArchitectureDesignRoute = ArchitectureDesignRouteImport.update({
+  id: '/architecture-design',
+  path: '/architecture-design',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChannelPartnerRoute = ChannelPartnerRouteImport.update({
+  id: '/channel-partner',
+  path: '/channel-partner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConstructionBuildRoute = ConstructionBuildRouteImport.update({
+  id: '/construction-build',
+  path: '/construction-build',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InvestmentConsultingRoute = InvestmentConsultingRouteImport.update({
+  id: '/investment-consulting',
+  path: '/investment-consulting',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LifestyleRoute = LifestyleRouteImport.update({
+  id: '/lifestyle',
+  path: '/lifestyle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlotSellingRoute = PlotSellingRouteImport.update({
+  id: '/plot-selling',
+  path: '/plot-selling',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectRoute = ProjectRouteImport.update({
+  id: '/project',
+  path: '/project',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminCrmRoute = AdminCrmRouteImport.update({
+  id: '/admin/crm',
+  path: '/admin/crm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -86,24 +107,39 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
   path: '/',
   getParentRoute: () => BlogRoute,
 } as any)
-const AdminIndexRoute = AdminIndexRouteImport.update({
-  id: '/admin/',
-  path: '/admin/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
-  id: '/projects/$slug',
-  path: '/projects/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
   getParentRoute: () => BlogRoute,
 } as any)
-const AdminLoginRoute = AdminLoginRouteImport.update({
-  id: '/admin/login',
-  path: '/admin/login',
+const KasmandiKalanIndexRoute = KasmandiKalanIndexRouteImport.update({
+  id: '/kasmandi-kalan/',
+  path: '/kasmandi-kalan/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KasmandiKalanGalleryRoute = KasmandiKalanGalleryRouteImport.update({
+  id: '/kasmandi-kalan/gallery',
+  path: '/kasmandi-kalan/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KasmandiKalanLocationRoute = KasmandiKalanLocationRouteImport.update({
+  id: '/kasmandi-kalan/location',
+  path: '/kasmandi-kalan/location',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KasmandiKalanMasterPlanRoute = KasmandiKalanMasterPlanRouteImport.update({
+  id: '/kasmandi-kalan/master-plan',
+  path: '/kasmandi-kalan/master-plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KasmandiKalanSiteVisitRoute = KasmandiKalanSiteVisitRouteImport.update({
+  id: '/kasmandi-kalan/site-visit',
+  path: '/kasmandi-kalan/site-visit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
+  id: '/projects/$slug',
+  path: '/projects/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -119,11 +155,17 @@ export interface FileRoutesByFullPath {
   '/lifestyle': typeof LifestyleRoute
   '/plot-selling': typeof PlotSellingRoute
   '/project': typeof ProjectRoute
+  '/admin/crm': typeof AdminCrmRoute
   '/admin/login': typeof AdminLoginRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/kasmandi-kalan/gallery': typeof KasmandiKalanGalleryRoute
+  '/kasmandi-kalan/location': typeof KasmandiKalanLocationRoute
+  '/kasmandi-kalan/master-plan': typeof KasmandiKalanMasterPlanRoute
+  '/kasmandi-kalan/site-visit': typeof KasmandiKalanSiteVisitRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/kasmandi-kalan/': typeof KasmandiKalanIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -136,11 +178,17 @@ export interface FileRoutesByTo {
   '/lifestyle': typeof LifestyleRoute
   '/plot-selling': typeof PlotSellingRoute
   '/project': typeof ProjectRoute
+  '/admin/crm': typeof AdminCrmRoute
   '/admin/login': typeof AdminLoginRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/kasmandi-kalan/gallery': typeof KasmandiKalanGalleryRoute
+  '/kasmandi-kalan/location': typeof KasmandiKalanLocationRoute
+  '/kasmandi-kalan/master-plan': typeof KasmandiKalanMasterPlanRoute
+  '/kasmandi-kalan/site-visit': typeof KasmandiKalanSiteVisitRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/admin': typeof AdminIndexRoute
   '/blog': typeof BlogIndexRoute
+  '/kasmandi-kalan': typeof KasmandiKalanIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -155,11 +203,17 @@ export interface FileRoutesById {
   '/lifestyle': typeof LifestyleRoute
   '/plot-selling': typeof PlotSellingRoute
   '/project': typeof ProjectRoute
+  '/admin/crm': typeof AdminCrmRoute
   '/admin/login': typeof AdminLoginRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/kasmandi-kalan/gallery': typeof KasmandiKalanGalleryRoute
+  '/kasmandi-kalan/location': typeof KasmandiKalanLocationRoute
+  '/kasmandi-kalan/master-plan': typeof KasmandiKalanMasterPlanRoute
+  '/kasmandi-kalan/site-visit': typeof KasmandiKalanSiteVisitRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/kasmandi-kalan/': typeof KasmandiKalanIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -175,11 +229,17 @@ export interface FileRouteTypes {
     | '/lifestyle'
     | '/plot-selling'
     | '/project'
+    | '/admin/crm'
     | '/admin/login'
     | '/blog/$slug'
+    | '/kasmandi-kalan/gallery'
+    | '/kasmandi-kalan/location'
+    | '/kasmandi-kalan/master-plan'
+    | '/kasmandi-kalan/site-visit'
     | '/projects/$slug'
     | '/admin/'
     | '/blog/'
+    | '/kasmandi-kalan/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -192,11 +252,17 @@ export interface FileRouteTypes {
     | '/lifestyle'
     | '/plot-selling'
     | '/project'
+    | '/admin/crm'
     | '/admin/login'
     | '/blog/$slug'
+    | '/kasmandi-kalan/gallery'
+    | '/kasmandi-kalan/location'
+    | '/kasmandi-kalan/master-plan'
+    | '/kasmandi-kalan/site-visit'
     | '/projects/$slug'
     | '/admin'
     | '/blog'
+    | '/kasmandi-kalan'
   id:
     | '__root__'
     | '/'
@@ -210,11 +276,17 @@ export interface FileRouteTypes {
     | '/lifestyle'
     | '/plot-selling'
     | '/project'
+    | '/admin/crm'
     | '/admin/login'
     | '/blog/$slug'
+    | '/kasmandi-kalan/gallery'
+    | '/kasmandi-kalan/location'
+    | '/kasmandi-kalan/master-plan'
+    | '/kasmandi-kalan/site-visit'
     | '/projects/$slug'
     | '/admin/'
     | '/blog/'
+    | '/kasmandi-kalan/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -229,74 +301,24 @@ export interface RootRouteChildren {
   LifestyleRoute: typeof LifestyleRoute
   PlotSellingRoute: typeof PlotSellingRoute
   ProjectRoute: typeof ProjectRoute
+  AdminCrmRoute: typeof AdminCrmRoute
   AdminLoginRoute: typeof AdminLoginRoute
+  KasmandiKalanGalleryRoute: typeof KasmandiKalanGalleryRoute
+  KasmandiKalanLocationRoute: typeof KasmandiKalanLocationRoute
+  KasmandiKalanMasterPlanRoute: typeof KasmandiKalanMasterPlanRoute
+  KasmandiKalanSiteVisitRoute: typeof KasmandiKalanSiteVisitRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  KasmandiKalanIndexRoute: typeof KasmandiKalanIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/project': {
-      id: '/project'
-      path: '/project'
-      fullPath: '/project'
-      preLoaderRoute: typeof ProjectRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/plot-selling': {
-      id: '/plot-selling'
-      path: '/plot-selling'
-      fullPath: '/plot-selling'
-      preLoaderRoute: typeof PlotSellingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lifestyle': {
-      id: '/lifestyle'
-      path: '/lifestyle'
-      fullPath: '/lifestyle'
-      preLoaderRoute: typeof LifestyleRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/investment-consulting': {
-      id: '/investment-consulting'
-      path: '/investment-consulting'
-      fullPath: '/investment-consulting'
-      preLoaderRoute: typeof InvestmentConsultingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/construction-build': {
-      id: '/construction-build'
-      path: '/construction-build'
-      fullPath: '/construction-build'
-      preLoaderRoute: typeof ConstructionBuildRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/channel-partner': {
-      id: '/channel-partner'
-      path: '/channel-partner'
-      fullPath: '/channel-partner'
-      preLoaderRoute: typeof ChannelPartnerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/architecture-design': {
-      id: '/architecture-design'
-      path: '/architecture-design'
-      fullPath: '/architecture-design'
-      preLoaderRoute: typeof ArchitectureDesignRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about-us': {
@@ -306,11 +328,88 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutUsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/architecture-design': {
+      id: '/architecture-design'
+      path: '/architecture-design'
+      fullPath: '/architecture-design'
+      preLoaderRoute: typeof ArchitectureDesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/channel-partner': {
+      id: '/channel-partner'
+      path: '/channel-partner'
+      fullPath: '/channel-partner'
+      preLoaderRoute: typeof ChannelPartnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/construction-build': {
+      id: '/construction-build'
+      path: '/construction-build'
+      fullPath: '/construction-build'
+      preLoaderRoute: typeof ConstructionBuildRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/investment-consulting': {
+      id: '/investment-consulting'
+      path: '/investment-consulting'
+      fullPath: '/investment-consulting'
+      preLoaderRoute: typeof InvestmentConsultingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lifestyle': {
+      id: '/lifestyle'
+      path: '/lifestyle'
+      fullPath: '/lifestyle'
+      preLoaderRoute: typeof LifestyleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plot-selling': {
+      id: '/plot-selling'
+      path: '/plot-selling'
+      fullPath: '/plot-selling'
+      preLoaderRoute: typeof PlotSellingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/project': {
+      id: '/project'
+      path: '/project'
+      fullPath: '/project'
+      preLoaderRoute: typeof ProjectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/crm': {
+      id: '/admin/crm'
+      path: '/admin/crm'
+      fullPath: '/admin/crm'
+      preLoaderRoute: typeof AdminCrmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -320,20 +419,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof BlogRoute
     }
-    '/admin/': {
-      id: '/admin/'
-      path: '/admin'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects/$slug': {
-      id: '/projects/$slug'
-      path: '/projects/$slug'
-      fullPath: '/projects/$slug'
-      preLoaderRoute: typeof ProjectsSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/blog/$slug': {
       id: '/blog/$slug'
       path: '/$slug'
@@ -341,11 +426,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof BlogRoute
     }
-    '/admin/login': {
-      id: '/admin/login'
-      path: '/admin/login'
-      fullPath: '/admin/login'
-      preLoaderRoute: typeof AdminLoginRouteImport
+    '/kasmandi-kalan/': {
+      id: '/kasmandi-kalan/'
+      path: '/kasmandi-kalan'
+      fullPath: '/kasmandi-kalan/'
+      preLoaderRoute: typeof KasmandiKalanIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kasmandi-kalan/gallery': {
+      id: '/kasmandi-kalan/gallery'
+      path: '/kasmandi-kalan/gallery'
+      fullPath: '/kasmandi-kalan/gallery'
+      preLoaderRoute: typeof KasmandiKalanGalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kasmandi-kalan/location': {
+      id: '/kasmandi-kalan/location'
+      path: '/kasmandi-kalan/location'
+      fullPath: '/kasmandi-kalan/location'
+      preLoaderRoute: typeof KasmandiKalanLocationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kasmandi-kalan/master-plan': {
+      id: '/kasmandi-kalan/master-plan'
+      path: '/kasmandi-kalan/master-plan'
+      fullPath: '/kasmandi-kalan/master-plan'
+      preLoaderRoute: typeof KasmandiKalanMasterPlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kasmandi-kalan/site-visit': {
+      id: '/kasmandi-kalan/site-visit'
+      path: '/kasmandi-kalan/site-visit'
+      fullPath: '/kasmandi-kalan/site-visit'
+      preLoaderRoute: typeof KasmandiKalanSiteVisitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$slug': {
+      id: '/projects/$slug'
+      path: '/projects/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof ProjectsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -375,9 +495,15 @@ const rootRouteChildren: RootRouteChildren = {
   LifestyleRoute: LifestyleRoute,
   PlotSellingRoute: PlotSellingRoute,
   ProjectRoute: ProjectRoute,
+  AdminCrmRoute: AdminCrmRoute,
   AdminLoginRoute: AdminLoginRoute,
+  KasmandiKalanGalleryRoute: KasmandiKalanGalleryRoute,
+  KasmandiKalanLocationRoute: KasmandiKalanLocationRoute,
+  KasmandiKalanMasterPlanRoute: KasmandiKalanMasterPlanRoute,
+  KasmandiKalanSiteVisitRoute: KasmandiKalanSiteVisitRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   AdminIndexRoute: AdminIndexRoute,
+  KasmandiKalanIndexRoute: KasmandiKalanIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

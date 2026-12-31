@@ -71,64 +71,31 @@ export function usePageContent(key: string, fallback: ContentBlock = {}): Conten
     [key],
   );
 
+  const hasPreloaded = Object.prototype.hasOwnProperty.call(preloaded, key);
+
   useEffect(() => {
     cancelRef.current = false;
     versionRef.current = 0;
     lastRealtimeRef.current = 0;
 
-    // Initial fetch
-    const initialVersion = ++versionRef.current;
-    fetchContent(initialVersion);
+    // Only fetch immediately on mount if SSR did not already preload this block
+    if (!hasPreloaded) {
+      const initialVersion = ++versionRef.current;
+      fetchContent(initialVersion);
+    }
 
-    // Polling — always uses the current version so it can't win over Realtime
-    // Only poll if not already subscribed to realtime
+    // Gentle background refresh only when tab is visible (avoids 15+ simultaneous WS channels)
     pollTimerRef.current = setInterval(() => {
-      if (cancelRef.current) return;
+      if (cancelRef.current || document.hidden) return;
       const v = ++versionRef.current;
       fetchContent(v);
-    }, POLL_INTERVAL);
-
-    // Realtime subscription — wins over any poll
-    const subscription = supabase
-      .channel(`site_content_${key}`)
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "site_content",
-          filter: `key=eq.${key}`,
-        },
-        (payload) => {
-          if (cancelRef.current) return;
-
-          // Realtime always takes priority — bump version high so polls lose
-          versionRef.current += 1000;
-          lastRealtimeRef.current = versionRef.current;
-
-          if (payload.eventType === "DELETE") {
-            setData(fallbackRef.current);
-            return;
-          }
-
-          const newData = (payload.new as { data?: ContentBlock })?.data;
-          if (newData) {
-            setData({ ...fallbackRef.current, ...newData });
-          } else {
-            // Realtime fired but payload had no data — do a fresh fetch
-            const v = versionRef.current;
-            fetchContent(v);
-          }
-        },
-      )
-      .subscribe();
+    }, 60_000);
 
     return () => {
       cancelRef.current = true;
       if (pollTimerRef.current) clearInterval(pollTimerRef.current);
-      subscription.unsubscribe();
     };
-  }, [key, fetchContent]);
+  }, [key, fetchContent, hasPreloaded]);
   
   return data;
 }

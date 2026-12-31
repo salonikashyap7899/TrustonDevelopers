@@ -13,6 +13,7 @@ import {
   TrustonCTAStrip,
 } from "@/components/TrustonDevelopersSection";
 import { PrimeEstateSection } from "@/components/PrimeEstateSection";
+import { KasmandiSpotlight } from "@/components/kasmandi/KasmandiSpotlight";
 import { WhoWeAreSection } from "@/components/WhoWeAreSection";
 import { GallerySection } from "@/components/GallerySection";
 import { usePageContent } from "@/hooks/usePageContent";
@@ -47,6 +48,7 @@ function Index() {
             loop
             playsInline
             preload="metadata"
+            poster={heroImg}
             className="w-full h-full object-cover"
             style={{ opacity: 0.88, transform: "translateZ(0)" }}
           >
@@ -142,6 +144,9 @@ function Index() {
         <GallerySection />
       </div>
 
+      {/* Kasmandi Kalan Signature 3D Spotlight */}
+      <KasmandiSpotlight />
+
       {/* Prime Estate */}
       <div className="pb-12 md:pb-20 bg-background">
         <PrimeEstateSection />
@@ -189,8 +194,7 @@ function PhilosophySection() {
     body: "TrustOn stands at the intersection of architectural brilliance and strategic investment. We don't just sell plots; we provide the foundation for your future aspirations.",
     body_secondary:
       "Our commitment to quality and transparency ensures that every square foot you own is a testament to enduring luxury — built to outlast trends and appreciate with time.",
-    image_url:
-      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/photo_2026-05-25_23-25-53-thbQTIwazkPXtZmxwz9M0Fc8S5PCNo.jpg",
+    image_url: "/assets/building-plots.jpg",
   });
 
   return (
@@ -258,12 +262,16 @@ function PhilosophySection() {
                 />
               ) : (
                 <img
-                  src={String(
-                    content.image_url ||
-                      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/photo_2026-05-25_23-25-53-thbQTIwazkPXtZmxwz9M0Fc8S5PCNo.jpg",
-                  )}
+                  src={
+                    String(content.image_url || "").includes("blob.vercel-storage.com")
+                      ? "/assets/building-plots.jpg"
+                      : String(content.image_url || "/assets/building-plots.jpg")
+                  }
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = "/assets/aerial-township.jpg";
+                  }}
                   alt="Prime Estate — Aerial Township Layout"
-                  className="w-full h-full object-cover brightness-75"
+                  className="w-full h-full object-cover brightness-90"
                 />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />

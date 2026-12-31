@@ -49,7 +49,10 @@ export function NewGenerationSection() {
         style={{ y: bgY, willChange: "transform" }}
       >
         <img
-          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/photo_2026-05-25_23-25-53-thbQTIwazkPXtZmxwz9M0Fc8S5PCNo.jpg"
+          src="/assets/building-plots.jpg"
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).src = "/assets/aerial-township.jpg";
+          }}
           alt="Prime Estate — Aerial Township Layout"
           className="w-full h-full object-cover scale-110"
         />

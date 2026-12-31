@@ -143,9 +143,9 @@
     will-change: auto;
   }
 
-  /* Reduce motion for users who prefer it */
+  /* Reduce motion for users who prefer it (keep intentional marquee carousels active) */
   @media (prefers-reduced-motion: reduce) {
-    *,
+    *:not(.testimonials-marquee-track):not(.video-marquee-track),
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
@@ -228,44 +228,7 @@
     max-width: 100%;
   }
 
-  /* Custom luxury cursor — hide default on desktop */
-  @media (pointer: fine) {
-    *,
-    *::before,
-    *::after {
-      cursor: none !important;
-    }
-    /* Restore cursor inside admin panel */
-    [data-admin-panel],
-    [data-admin-panel] *,
-    [data-admin-panel] *::before,
-    [data-admin-panel] *::after {
-      cursor: auto !important;
-    }
-    [data-admin-panel] button,
-    [data-admin-panel] a,
-    [data-admin-panel] [role="button"],
-    [data-admin-panel] label[for],
-    [data-admin-panel] label:has(input) {
-      cursor: pointer !important;
-    }
-    [data-admin-panel] input[type="text"],
-    [data-admin-panel] input[type="number"],
-    [data-admin-panel] input[type="email"],
-    [data-admin-panel] input[type="password"],
-    [data-admin-panel] input[type="search"],
-    [data-admin-panel] textarea {
-      cursor: text !important;
-    }
-    [data-admin-panel] select {
-      cursor: pointer !important;
-    }
-    [data-admin-panel] input[type="file"],
-    [data-admin-panel] input[type="checkbox"],
-    [data-admin-panel] input[type="radio"] {
-      cursor: pointer !important;
-    }
-  }
+  /* Standard OS cursor preserved across all pages */
 
   ::selection {
     background: var(--luxe-blue);
@@ -769,15 +732,19 @@ body {
   color: var(--luxe-blue);
 }
 
-/* Subtle real-estate image backdrop for the Who We Are title. */
+/* Subtle real-estate image backdrop for the Who We Are title — visible in both Light & Dark modes. */
 .who-we-are-title-backdrop {
   position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  border-radius: 24px 24px 0 0;
-  opacity: 0.22;
+  border-radius: 24px;
+  opacity: 0.62;
+}
+
+[data-theme="dark"] .who-we-are-title-backdrop {
+  opacity: 0.48;
 }
 
 .who-we-are-title-backdrop img {
@@ -785,8 +752,8 @@ body {
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: center 52%;
-  filter: saturate(0.78);
+  object-position: center 50%;
+  filter: saturate(0.95);
 }
 
 .who-we-are-title-backdrop::after {
@@ -794,8 +761,8 @@ body {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--surface-soft) 0%, color-mix(in srgb, var(--surface-soft) 55%, transparent) 52%, var(--surface-soft) 100%),
-    linear-gradient(180deg, var(--surface-soft) 0%, transparent 36%, var(--surface-soft) 100%);
+    linear-gradient(90deg, color-mix(in srgb, var(--surface-soft) 68%, transparent) 0%, color-mix(in srgb, var(--surface-soft) 18%, transparent) 50%, color-mix(in srgb, var(--surface-soft) 68%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-soft) 35%, transparent) 0%, transparent 45%, color-mix(in srgb, var(--surface-soft) 65%, transparent) 100%);
 }
 
 @media (max-width: 767px) {
@@ -901,20 +868,21 @@ body {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  padding-inline: clamp(8px, 1.4vw, 20px);
+  padding: 0;
+  line-height: 1;
 }
 
 .site-nav-brand img {
   display: block;
   width: auto;
-  height: 48px;
-  max-width: 230px;
+  height: 34px;
+  max-width: 170px;
   object-fit: contain;
   transition: height 180ms ease;
 }
 
 .site-nav-scrolled .site-nav-brand img {
-  height: 44px;
+  height: 30px;
 }
 
 .site-nav-cta,
@@ -1163,45 +1131,125 @@ body::after {
 /* Dark mode contrast for legacy sections with hard-coded light surfaces.
    These backgrounds are deliberately limited to the public <main>; image
    overlays, the cinematic hero, dark sections and blue CTA buttons are untouched. */
-body[data-theme="dark"] main [class*="bg-[#f4f7fc]"],
-body[data-theme="dark"] main [class*="bg-[#f0f5fb]"],
-body[data-theme="dark"] main [class*="bg-[#eef2f8]"],
-body[data-theme="dark"] main [class*="bg-[#e8edf5]"],
-body[data-theme="dark"] main [style*="#f4f7fc"],
-body[data-theme="dark"] main [style*="#f0f5fb"],
-body[data-theme="dark"] main [style*="#eef2f8"],
-body[data-theme="dark"] main [style*="#e8edf5"],
-body[data-theme="dark"] main [style*="rgb(244, 247, 252)"],
-body[data-theme="dark"] main [style*="rgb(240, 245, 251)"],
-body[data-theme="dark"] main [style*="rgb(238, 242, 248)"],
-body[data-theme="dark"] main [style*="rgb(232, 237, 245)"] {
+:is(body[data-theme="dark"], html[data-theme="dark"]) main :is(
+  [class*="bg-[#f4f7fc]"],
+  [class*="bg-[#f0f5fb]"],
+  [class*="bg-[#eef2f8]"],
+  [class*="bg-[#eef3fa]"],
+  [class*="bg-[#eef3f9]"],
+  [class*="bg-[#f8faff]"],
+  [class*="bg-[#e8edf5]"],
+  [style*="#f4f7fc"],
+  [style*="#f0f5fb"],
+  [style*="#eef2f8"],
+  [style*="#e8edf5"],
+  [style*="rgb(244, 247, 252)"],
+  [style*="rgb(240, 245, 251)"],
+  [style*="rgb(238, 242, 248)"],
+  [style*="rgb(232, 237, 245)"]
+) {
   background: var(--surface-soft) !important;
   color: var(--foreground);
 }
 
-body[data-theme="dark"] main [class*="bg-white"] {
+:is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="bg-white"]:not([class*="bg-white/"]) {
   background-color: var(--surface-elevated) !important;
   border-color: var(--surface-border) !important;
 }
 
-/* Low-opacity navy copy was designed for white backgrounds. Replace it with
-   a readable muted foreground, rather than carrying the old low contrast over. */
-body[data-theme="dark"] main [class*="text-[#0d1b2e]/"] {
-  color: var(--muted-foreground) !important;
+/* Soft tinted status cards inside dark mode stay legible and rich */
+:is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="bg-emerald-50"] {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(52, 211, 153, 0.30) !important;
+}
+:is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="bg-amber-50"] {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(251, 191, 36, 0.32) !important;
+}
+:is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="bg-blue-50"] {
+  background-color: rgba(59, 130, 246, 0.15) !important;
+  border-color: rgba(96, 165, 250, 0.30) !important;
+}
+:is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="bg-rose-50"] {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+  border-color: rgba(251, 113, 133, 0.30) !important;
 }
 
-body[data-theme="dark"] main [class*="text-[#004aad]"] {
-  color: var(--luxe-blue) !important;
+:is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="text-emerald-700"] {
+  color: #6ee7b7 !important;
+}
+:is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="text-amber-700"] {
+  color: #fcd34d !important;
+}
+:is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="text-blue-700"] {
+  color: #93c5fd !important;
+}
+:is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="text-rose-700"] {
+  color: #fda4af !important;
+}
+
+/* Low-opacity navy copy was designed for white backgrounds. Replace it with
+   a readable muted foreground, rather than carrying the old low contrast over. */
+:is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="text-[#0d1b2e]/"] {
+  color: #b8c9e0 !important;
+}
+
+:is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="text-[#004aad]"] {
+  color: var(--luxe-cyan) !important;
 }
 
 /* Preserve strong hierarchy and high-contrast headings. */
-body[data-theme="dark"] main [class*="text-[#0d1b2e]"]:not([class*="/"]) {
-  color: var(--foreground) !important;
+:is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="text-[#0d1b2e]"]:not([class*="/"]) {
+  color: #f4f8ff !important;
+}
+
+/* Keep explicit high-contrast dark text on intentionally white CTA pills */
+:is(body[data-theme="dark"], html[data-theme="dark"]) main .kk-light-pill {
+  background-color: #f8fbff !important;
+  color: #091322 !important;
 }
 
 body[data-theme="dark"] main {
   background-color: var(--background);
   color: var(--foreground);
+}
+
+/* Smooth luxury scrollbar & transitions */
+html {
+  scroll-behavior: smooth;
+}
+
+.kk-premium-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--surface-border);
+  box-shadow: 0 18px 50px -28px rgba(7, 16, 31, 0.22);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 360ms ease;
+}
+
+.kk-premium-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 65px -26px rgba(0, 74, 173, 0.28);
+  border-color: rgba(0, 191, 255, 0.38);
+}
+
+.kk-gold-text {
+  background: linear-gradient(135deg, #3b82f6 0%, #00BFFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kk-surface-page {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.kk-surface-band {
+  background: var(--surface-soft);
+  color: var(--foreground);
+  border-color: var(--surface-border);
 }
 
 /* Keep the public footer and common light cards readable in dark mode. */
@@ -1218,12 +1266,16 @@ body[data-theme="dark"] main {
   background-color: var(--surface-elevated) !important;
 }
 
-[data-theme="dark"] [class*="text-[#0d1b2e]"] {
-  color: var(--foreground) !important;
+[data-theme="dark"] footer [class*="text-[#0d1b2e]/"] {
+  color: #b8c9e0 !important;
+}
+
+[data-theme="dark"] footer [class*="text-[#0d1b2e]"] {
+  color: #f4f8ff !important;
 }
 
 [data-theme="dark"] [class*="text-[#004aad]"] {
-  color: var(--luxe-blue) !important;
+  color: var(--luxe-cyan) !important;
 }
 
 [data-theme="dark"] [class*="border-black"] {
@@ -1240,5 +1292,44 @@ body[data-theme="dark"] main {
 
 [data-theme="dark"] input::placeholder,
 [data-theme="dark"] textarea::placeholder {
-  color: var(--muted-foreground);
+  color: #93a7c2;
+}
+
+/* Light-mode footer & muted text legibility boost */
+[data-theme="light"] footer [class*="text-[#0d1b2e]/20"],
+[data-theme="light"] footer [class*="text-[#0d1b2e]/25"],
+[data-theme="light"] footer [class*="text-[#0d1b2e]/35"],
+[data-theme="light"] footer [class*="text-[#0d1b2e]/40"],
+[data-theme="light"] footer [class*="text-[#0d1b2e]/45"] {
+  color: #364e6b !important;
+}
+
+/* Selection readable in both themes */
+::selection {
+  background: #004aad;
+  color: #ffffff;
+}
+
+/* Dark-mode glass-premium cards become rich obsidian glass */
+:is(body[data-theme="dark"], html[data-theme="dark"]) .glass-premium {
+  background: rgba(13, 25, 44, 0.92) !important;
+  border-color: rgba(0, 191, 255, 0.25) !important;
+  color: #f4f8ff !important;
+}
+
+.testimonials-marquee-track {
+  display: flex;
+  gap: 24px;
+  padding-right: 24px;
+  width: max-content;
+  will-change: transform;
+}
+
+.video-marquee-track {
+  display: flex;
+  gap: 18px;
+  padding-right: 18px;
+  width: max-content;
+  align-items: flex-start;
+  will-change: transform;
 }

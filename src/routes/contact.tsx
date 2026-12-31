@@ -249,17 +249,16 @@ function ContactPage() {
                     <FormField label="Email Address" name="email" type="email" value={form.email} onChange={handleChange} placeholder="your@email.com" />
                     <div>
                       <label className="block">
-                        <span className="text-[10px] uppercase tracking-[0.25em] text-[#0d1b2e]/40 font-bold mb-3 block">Service Interested In</span>
+                        <span className="text-[10px] uppercase tracking-[0.25em] text-[var(--muted-foreground)] font-bold mb-2.5 block">Service Interested In</span>
                         <select
                           name="service"
                           value={form.service}
                           onChange={handleChange}
-                          className="w-full bg-transparent border-b border-black/10 focus:border-[#004aad] outline-none py-3.5 text-[#0d1b2e] text-sm font-light transition-colors duration-300 cursor-pointer"
-                          style={{ appearance: "none" }}
+                          className="w-full rounded-xl bg-[var(--surface-soft)] border border-[var(--surface-border)] focus:border-[#00BFFF] outline-none px-4 py-3 text-[var(--foreground)] text-sm font-normal transition-colors duration-300 cursor-pointer"
                         >
-                          <option value="" className="bg-white">Select a service…</option>
+                          <option value="">Select a service…</option>
                           {services.map((s) => (
-                            <option key={s} value={s} className="bg-white">{s}</option>
+                            <option key={s} value={s}>{s}</option>
                           ))}
                         </select>
                       </label>
@@ -268,14 +267,14 @@ function ContactPage() {
                   {/* Message */}
                   <div>
                     <label className="block">
-                      <span className="text-[10px] uppercase tracking-[0.25em] text-[#0d1b2e]/40 font-bold mb-3 block">Your Message</span>
+                      <span className="text-[10px] uppercase tracking-[0.25em] text-[var(--muted-foreground)] font-bold mb-2.5 block">Your Message</span>
                       <textarea
                         name="message"
                         value={form.message}
                         onChange={handleChange}
                         rows={5}
                         placeholder="Tell us about your requirements — plot size, budget, timeline, or any questions you have…"
-                        className="w-full bg-transparent border-b border-black/10 focus:border-[#004aad] outline-none py-3.5 text-[#0d1b2e] text-sm font-light leading-relaxed transition-colors duration-300 resize-none placeholder:text-[#0d1b2e]/30"
+                        className="w-full rounded-xl bg-[var(--surface-soft)] border border-[var(--surface-border)] focus:border-[#00BFFF] outline-none px-4 py-3 text-[var(--foreground)] text-sm font-normal leading-relaxed transition-colors duration-300 resize-none placeholder:text-[var(--muted-foreground)]"
                       />
                     </label>
                   </div>
@@ -355,8 +354,8 @@ function FormField({
 }) {
   return (
     <label className="block">
-      <span className="text-[10px] uppercase tracking-[0.25em] text-[#0d1b2e]/40 font-bold mb-3 block">
-        {label}{required && <span className="text-[#004aad] ml-1">*</span>}
+      <span className="text-[10px] uppercase tracking-[0.25em] text-[var(--muted-foreground)] font-bold mb-2.5 block">
+        {label}{required && <span className="text-[#00BFFF] ml-1">*</span>}
       </span>
       <input
         type={type}
@@ -365,7 +364,7 @@ function FormField({
         value={value}
         onChange={onChange}
         placeholder={placeholder}
-        className="w-full bg-transparent border-b border-black/10 focus:border-[#004aad] outline-none py-3.5 text-[#0d1b2e] text-sm font-light transition-colors duration-300 placeholder:text-[#0d1b2e]/30"
+        className="w-full rounded-xl bg-[var(--surface-soft)] border border-[var(--surface-border)] focus:border-[#00BFFF] outline-none px-4 py-3 text-[var(--foreground)] text-sm font-normal transition-colors duration-300 placeholder:text-[var(--muted-foreground)]"
       />
     </label>
   );

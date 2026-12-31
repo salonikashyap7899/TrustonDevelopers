@@ -47,10 +47,19 @@ export function WhoWeAreSection() {
 
   type GalleryImage = { src: string; alt?: string; video_url?: string };
   const rawImages = Array.isArray(content.images) ? (content.images as GalleryImage[]) : [];
-  const morningImage = String(
-    rawImages[0]?.src || content.morning_image || "/assets/morning-image.jpeg",
+  const safeUrl = (url: unknown, fallback: string) => {
+    const s = String(url || "").trim();
+    if (!s || s.includes("blob.vercel-storage.com")) return fallback;
+    return s;
+  };
+  const morningImage = safeUrl(
+    rawImages[0]?.src || content.morning_image,
+    "/assets/aerial-township.jpg",
   );
-  const nightImage = String(rawImages[1]?.src || content.night_image || "/assets/night-image.jpeg");
+  const nightImage = safeUrl(
+    rawImages[1]?.src || content.night_image,
+    "/assets/night-image.jpeg",
+  );
   const quote = String(content.quote || "We build the foundation. You build the dream.");
 
   const { scrollYProgress } = useScroll({
@@ -65,22 +74,40 @@ export function WhoWeAreSection() {
   const nightOpacity = isMobile ? 0 : nightOpacityRaw;
 
   return (
-    <section ref={sectionRef} className="relative bg-[#f4f7fc] overflow-hidden ">
-      <div
-        className="absolute inset-0 opacity-[0.035] pointer-events-none"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(0,191,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(0,191,255,0.6) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
-      />
+    <section ref={sectionRef} className="relative kk-surface-band overflow-hidden">
+      {/* Full-section subtle architectural backdrop image (visible in both Light & Dark modes) */}
+      <div className="absolute inset-0 z-0 pointer-events-none opacity-35 dark:opacity-28">
+        <img
+          src={morningImage}
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).src = "/assets/building-plots.jpg";
+          }}
+          alt=""
+          className="w-full h-full object-cover"
+          loading="lazy"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, var(--surface-soft) 0%, color-mix(in srgb, var(--surface-soft) 60%, transparent) 38%, var(--surface-soft) 100%)",
+          }}
+        />
+      </div>
       <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-[#00BFFF]/[0.04] blur-[120px] pointer-events-none" />
 
+      <div className="relative z-10 pb-16 md:pb-24">
       <ContainerScroll
         titleComponent={
-          <div className="relative isolate px-4 mt-12 min-h-[230px] flex flex-col items-center justify-center overflow-hidden rounded-t-3xl">
+          <div className="relative isolate w-full max-w-4xl mx-auto px-6 py-10 mt-6 min-h-[240px] flex flex-col items-center justify-center overflow-hidden rounded-3xl border border-black/10 dark:border-white/15 shadow-lg">
             <div className="who-we-are-title-backdrop" aria-hidden="true">
-              <img src={morningImage} alt="" loading="lazy" />
+              <img
+                src={morningImage}
+                alt=""
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = "/assets/building-plots.jpg";
+                }}
+              />
             </div>
             <div className="relative z-10">
             <div className="flex items-center justify-center gap-4 mb-5">
@@ -104,23 +131,35 @@ export function WhoWeAreSection() {
           <div className="relative w-full md:w-1/2 h-52 sm:h-64 md:h-full shrink-0 overflow-hidden">
             <motion.img
               src={morningImage}
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = "/assets/building-plots.jpg";
+              }}
               alt="Prime Estate — Morning View"
               style={{ opacity: morningOpacity }}
               className="w-full h-full object-cover absolute inset-0"
             />
             <motion.img
               src={nightImage}
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = "/assets/night-image.jpeg";
+              }}
               alt="Prime Estate — Night View"
               style={{ opacity: nightOpacity }}
               className="w-full h-full object-cover absolute inset-0"
             />
             <div className="absolute inset-x-0 top-1/2 h-[1px] bg-gradient-to-r from-transparent via-[#00BFFF]/20 to-transparent pointer-events-none" />
             <div className="absolute bottom-4 left-4 right-4">
-              <div className="bg-white/90 backdrop-blur-xl border border-[#004aad]/20 rounded-xl p-3">
+              <div
+                className="backdrop-blur-xl border rounded-xl p-3.5 shadow-xl"
+                style={{
+                  background: "color-mix(in srgb, var(--surface-elevated) 92%, transparent)",
+                  borderColor: "var(--surface-border)",
+                }}
+              >
                 <p className="text-[8px] uppercase tracking-[0.4em] text-[#004aad] mb-1 font-bold">
-                  Prime Estate · 2025
+                  Prime Estate · Kasmandi Kalan
                 </p>
-                <p className="font-serif text-[#0d1b2e]/80 text-sm leading-snug italic">
+                <p className="font-serif text-sm leading-snug italic" style={{ color: "var(--foreground)" }}>
                   &ldquo;{quote}&rdquo;
                 </p>
               </div>
@@ -158,6 +197,7 @@ export function WhoWeAreSection() {
           </div>
         </div>
       </ContainerScroll>
+      </div>
     </section>
   );
 }

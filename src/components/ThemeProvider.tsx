@@ -15,6 +15,8 @@ function applyTheme(theme: SiteTheme) {
   if (typeof document === "undefined") return;
 
   document.body.dataset.theme = theme;
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.classList.toggle("dark", theme === "dark");
   document.documentElement.style.colorScheme = theme;
 
   try {
@@ -30,7 +32,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<SiteTheme>("light");
 
   useEffect(() => {
-    setTheme(document.body.dataset.theme === "dark" ? "dark" : "light");
+    const initial: SiteTheme =
+      document.body.dataset.theme === "dark" ||
+      document.documentElement.dataset.theme === "dark"
+        ? "dark"
+        : "light";
+    applyTheme(initial);
+    setTheme(initial);
   }, []);
 
   const toggleTheme = useCallback(() => {

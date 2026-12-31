@@ -1,29 +1,80 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import { ThemeToggle } from "@/components/ThemeProvider";
+import { ThemeToggle, useTheme } from "@/components/ThemeProvider";
 
 const leftLinks = [
-  { label: "About", to: "/about-us" },
+  { label: "Kasmandi Kalan", to: "/kasmandi-kalan" },
   { label: "Projects", to: "/project" },
-  { label: "Blog", to: "/blog" },
+  { label: "About", to: "/about-us" },
 ] as const;
 
 const rightLinks = [
+  { label: "Blog", to: "/blog" },
   { label: "Plot selling", to: "/plot-selling" },
   { label: "Contact", to: "/contact" },
 ] as const;
 
 const mobileLinks = [
   { label: "Home", to: "/" },
-  ...leftLinks,
-  ...rightLinks,
+  { label: "Kasmandi Kalan", to: "/kasmandi-kalan" },
+  { label: "Projects", to: "/project" },
+  { label: "About", to: "/about-us" },
+  { label: "Blog", to: "/blog" },
+  { label: "Plot selling", to: "/plot-selling" },
+  { label: "Contact", to: "/contact" },
 ] as const;
+
+function BrandLogo({ isDark }: { isDark: boolean }) {
+  if (!isDark) {
+    return <img src="/logo-trimmed.png" alt="TrustOn Developers" />;
+  }
+  return (
+    <svg
+      viewBox="0 0 185 44"
+      className="h-[26px] md:h-[28px] w-auto block"
+      role="img"
+      aria-label="TrustOn Developers"
+    >
+      <text
+        x="2"
+        y="35"
+        fill="#f8fbff"
+        fontFamily="Inter, system-ui, sans-serif"
+        fontWeight="900"
+        fontSize="28"
+        letterSpacing="1.5"
+      >
+        TRUST
+      </text>
+      <path
+        d="M126 14 L139 4 L152 14"
+        fill="none"
+        stroke="#00BFFF"
+        strokeWidth="3.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <text
+        x="119"
+        y="35"
+        fill="#00BFFF"
+        fontFamily="Inter, system-ui, sans-serif"
+        fontWeight="900"
+        fontSize="28"
+        letterSpacing="1"
+      >
+        ON
+      </text>
+    </svg>
+  );
+}
 
 export function SobhaStyleNav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const { theme } = useTheme();
 
   useEffect(() => {
     setOpen(false);
@@ -85,7 +136,7 @@ export function SobhaStyleNav() {
           </nav>
 
           <Link to="/" className="site-nav-brand" aria-label="TrustOn Developers home">
-            <img src="/logo-trimmed.png" alt="TrustOn Developers" />
+            <BrandLogo isDark={theme === "dark"} />
           </Link>
 
           <nav className="site-nav-right" aria-label="Business navigation">

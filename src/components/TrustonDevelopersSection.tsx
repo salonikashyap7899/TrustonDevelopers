@@ -413,63 +413,69 @@ export function TrustonWhySection() {
 
 export function TrustonCTAStrip() {
   const c = usePageContent("home.cta", {
-    eyebrow: "47 Plots Still Available · Prime Estate · Dubagga",
+    eyebrow: "Limited Plots Available · Kasmandi Kalan & Prime Estate · Lucknow",
     title: "Ready to Claim",
     title_accent: "Your Plot?",
-    body: "Prices starting at ₹12 Lakhs. Talk to our team today — no obligations, just complete clarity about your investment.",
+    body: "Jila Panchayat approved residential plots starting at ₹12 Lakhs. Speak directly with our senior advisor for complete clarity on pricing, documentation, and site visits.",
   });
 
   return (
-    <section className="relative py-24 md:py-32 px-6 overflow-hidden bg-[#f4f7fc] border-t border-black/6">
+    <section className="relative py-28 md:py-36 px-6 overflow-hidden bg-[#060f1d] text-white border-t border-white/10">
       <div className="absolute inset-0 pointer-events-none">
         <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[420px] rounded-full"
           style={{
-            background: "radial-gradient(circle, rgba(0,74,173,0.15) 0%, transparent 70%)",
-            filter: "blur(60px)",
+            background: "radial-gradient(circle, rgba(212,175,106,0.12) 0%, rgba(0,74,173,0.14) 45%, transparent 72%)",
+            filter: "blur(70px)",
           }}
         />
       </div>
 
-      <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-serif text-[8rem] md:text-[18rem] font-light text-[#004aad]/[0.04] whitespace-nowrap pointer-events-none select-none leading-none">
-        TRUSTON
-      </span>
-
-      <div className="max-w-4xl mx-auto text-center relative z-10">
+      {/* Subtle architectural hairline frame — never overlaps copy */}
+      <div className="max-w-5xl mx-auto relative z-10 rounded-3xl border border-[#00BFFF]/25 bg-white/[0.03] backdrop-blur-sm px-6 py-16 md:px-14 md:py-20 text-center">
         <Reveal>
-          <p className="text-[10px] md:text-xs uppercase tracking-[0.3em] text-[#004aad] mb-6">
-            {c.eyebrow || "47 Plots Still Available · Prime Estate · Dubagga"}
+          <p className="text-[10px] md:text-xs uppercase tracking-[0.35em] text-[#00BFFF] font-bold mb-6 inline-flex items-center gap-3">
+            <span className="w-8 h-px bg-[#00BFFF]/60" />
+            {String(c.eyebrow || "Limited Plots Available · Lucknow")}
+            <span className="w-8 h-px bg-[#00BFFF]/60" />
           </p>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <h2 className="font-serif text-4xl md:text-7xl font-light leading-tight text-[#0d1b2e] mb-6">
-            {c.title || "Ready to Claim"}
+          <h2 className="font-serif text-4xl sm:text-5xl md:text-7xl font-light leading-[1.02] text-white mb-6 tracking-tight">
+            {String(c.title || "Ready to Claim")}
             <br />
-            <em className="text-[#004aad] italic">{c.title_accent || "Your Plot?"}</em>
+            <em className="kk-gold-text italic font-normal">{String(c.title_accent || "Your Plot?")}</em>
           </h2>
         </Reveal>
 
         <Reveal delay={0.2}>
-          <p className="text-base md:text-lg text-[#0d1b2e]/55 max-w-lg mx-auto mb-10 font-light leading-relaxed">
-            {c.body ||
-              "Prices starting at ₹12 Lakhs. Talk to our team today — no obligations, just complete clarity about your investment."}
+          <p className="text-sm sm:text-base md:text-lg text-[#d2e0f2] max-w-xl mx-auto mb-10 font-light leading-relaxed">
+            {String(
+              c.body ||
+                "Prices starting at ₹12 Lakhs. Talk to our team today — no obligations, just complete clarity about your investment.",
+            )}
           </p>
         </Reveal>
 
         <Reveal delay={0.3}>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <button
               onClick={openConsultationModal}
-              className="bg-[#004aad] text-white px-10 py-4 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#003a8a] transition-all duration-500 rounded-full"
+              className="px-9 py-4 rounded-full bg-[#004aad] text-white text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#005ad1] transition-all duration-300 hover:-translate-y-0.5 shadow-xl"
             >
               Book Free Consultation
             </button>
             <a
-              href="tel:+919616061166"
-              className="font-serif text-2xl md:text-3xl text-[#0d1b2e]/60 hover:text-[#004aad] transition-colors duration-300 flex items-center gap-3"
+              href="/kasmandi-kalan/master-plan"
+              className="px-8 py-4 rounded-full border border-white/25 text-white text-xs uppercase tracking-[0.2em] font-bold hover:border-[#00BFFF] hover:text-[#00BFFF] transition-all duration-300"
             >
-              <span className="w-px h-8 bg-black/10 hidden sm:block" />
+              Explore 3D Master Plan
+            </a>
+            <a
+              href="tel:+919616061166"
+              className="font-serif text-2xl md:text-3xl text-white/90 hover:text-[#00BFFF] transition-colors duration-300 px-3"
+            >
               +91 96160-61166
             </a>
           </div>

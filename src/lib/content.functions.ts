@@ -1435,14 +1435,30 @@ export const getPrimeEstatePhases = createServerFn({ method: "POST" })
     };
   });
 
+let siteContentCache: { data: ContentBlock[]; expiresAt: number } | null = null;
+
 export const getSiteContentBlocks = createServerFn({ method: "POST" })
   .handler(async () => {
-    const { data, error } = await supabaseAdmin
+    const now = Date.now();
+    if (siteContentCache && siteContentCache.expiresAt > now) {
+      return siteContentCache.data;
+    }
+
+    const queryPromise = supabaseAdmin
       .from("site_content")
       .select("id,key,label,data,created_at,updated_at")
+      .not("key", "like", "platform.%")
       .order("key", { ascending: true });
+
+    const timeoutPromise = new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error("site_content preload timeout")), 2000),
+    );
+
+    const { data, error } = await Promise.race([queryPromise, timeoutPromise]);
     if (error) throw new Error(error.message);
-    return (data ?? []) as ContentBlock[];
+    const rows = (data ?? []) as ContentBlock[];
+    siteContentCache = { data: rows, expiresAt: now + 30_000 };
+    return rows;
   });
 
 export const saveSiteContentBlock = createServerFn({ method: "POST" })
@@ -1459,6 +1475,7 @@ export const saveSiteContentBlock = createServerFn({ method: "POST" })
       .select("id,key,label,data,created_at,updated_at")
       .single();
     if (error) throw new Error(error.message);
+    siteContentCache = null;
     return saved as ContentBlock;
   });
 

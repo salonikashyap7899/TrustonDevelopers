@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { usePageContent } from "@/hooks/usePageContent";
+import { AutoCarouselTrack } from "@/components/AutoCarouselTrack";
 import { Home } from "lucide-react";
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/Reveal";
@@ -305,8 +306,13 @@ function AboutPage() {
     cta_phone: "+91 96160-61166",
   });
 
-  const FALLBACK_VIDEO_URL =
-    "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Video%202026-05-22%20at%2010.03.14%20PM-QaTFrXd8V3Y9wkvJT59K1CIHabjmqa.mp4";
+  const LOCAL_STORY_IMAGES = [
+    "/assets/building-plots.jpg",
+    "/assets/prime-estate-gate.jpg",
+    "/assets/infrastructure-road.jpg",
+    "/assets/green-amenities.jpg",
+    "/assets/gallery/prime-boulevard.jpg",
+  ];
 
   const isMediaImage = (url: string) =>
     /\.(jpg|jpeg|png|webp|gif|svg|avif|bmp)(\?|$)/i.test(url.split("?")[0]);
@@ -319,27 +325,32 @@ function AboutPage() {
         label: "Project Walkthrough",
         tag: "Infrastructure Tour",
         badge: "On Site",
-        video_url: FALLBACK_VIDEO_URL,
+        video_url: LOCAL_STORY_IMAGES[0],
       },
       {
         label: "Plot Handover",
         tag: "Happy Buyers",
         badge: "Milestone",
-        video_url: FALLBACK_VIDEO_URL,
+        video_url: LOCAL_STORY_IMAGES[1],
       },
       {
         label: "Construction Update",
         tag: "Phase 1 Progress",
         badge: "Update",
-        video_url: FALLBACK_VIDEO_URL,
+        video_url: LOCAL_STORY_IMAGES[2],
       },
       {
         label: "Community Vision",
         tag: "Development",
         badge: "Future",
-        video_url: FALLBACK_VIDEO_URL,
+        video_url: LOCAL_STORY_IMAGES[3],
       },
-      { label: "Site Visit", tag: "Prime Estate", badge: "Live", video_url: FALLBACK_VIDEO_URL },
+      {
+        label: "Site Visit",
+        tag: "Prime Estate",
+        badge: "Live",
+        video_url: LOCAL_STORY_IMAGES[4],
+      },
     ],
   });
 
@@ -665,25 +676,8 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* ── About Video ── */}
+      {/* ── About Story Carousel ── */}
       <section className="py-20 bg-[#f4f7fc] border-b border-black/6 overflow-hidden">
-        <style>{`
-          @keyframes scrollLeft {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-          }
-          .video-marquee-track {
-            animation: scrollLeft 30s linear infinite;
-            display: flex;
-            gap: 16px;
-            width: max-content;
-            align-items: flex-start;
-          }
-          .video-marquee-track:hover {
-            animation-play-state: paused;
-          }
-        `}</style>
-
         {/* Heading */}
         <div className="px-6 md:px-16 max-w-[1180px] mx-auto mb-8">
           <Reveal>
@@ -700,20 +694,18 @@ function AboutPage() {
           </Reveal>
         </div>
 
-        {/* Infinite horizontal Shorts-style portrait card marquee — full bleed */}
+        {/* Infinite horizontal portrait card carousel — full bleed */}
         <div className="relative overflow-hidden">
-          {/* Left fade */}
           <div
             className="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none"
-            style={{ background: "linear-gradient(to right, #f4f7fc 0%, transparent 100%)" }}
+            style={{ background: "linear-gradient(to right, var(--surface-soft) 0%, transparent 100%)" }}
           />
-          {/* Right fade */}
           <div
             className="absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none"
-            style={{ background: "linear-gradient(to left, #f4f7fc 0%, transparent 100%)" }}
+            style={{ background: "linear-gradient(to left, var(--surface-soft) 0%, transparent 100%)" }}
           />
 
-          <div className="video-marquee-track py-4 px-2">
+          <AutoCarouselTrack speedPxPerSec={42} className="video-marquee-track py-4 px-2">
             {(() => {
               const rawItems =
                 Array.isArray(aboutVideos.items) && (aboutVideos.items as unknown[]).length > 0
@@ -724,137 +716,101 @@ function AboutPage() {
                       video_url: string;
                     }[])
                   : [
-                      {
-                        label: "Project Walkthrough",
-                        tag: "Infrastructure Tour",
-                        badge: "On Site",
-                        video_url: FALLBACK_VIDEO_URL,
-                      },
-                      {
-                        label: "Plot Handover",
-                        tag: "Happy Buyers",
-                        badge: "Milestone",
-                        video_url: FALLBACK_VIDEO_URL,
-                      },
-                      {
-                        label: "Construction Update",
-                        tag: "Phase 1 Progress",
-                        badge: "Update",
-                        video_url: FALLBACK_VIDEO_URL,
-                      },
-                      {
-                        label: "Community Vision",
-                        tag: "Development",
-                        badge: "Future",
-                        video_url: FALLBACK_VIDEO_URL,
-                      },
-                      {
-                        label: "Site Visit",
-                        tag: "Prime Estate",
-                        badge: "Live",
-                        video_url: FALLBACK_VIDEO_URL,
-                      },
+                      { label: "Project Walkthrough", tag: "Infrastructure Tour", badge: "On Site", video_url: LOCAL_STORY_IMAGES[0] },
+                      { label: "Plot Handover", tag: "Happy Buyers", badge: "Milestone", video_url: LOCAL_STORY_IMAGES[1] },
+                      { label: "Construction Update", tag: "Phase 1 Progress", badge: "Update", video_url: LOCAL_STORY_IMAGES[2] },
+                      { label: "Community Vision", tag: "Development", badge: "Future", video_url: LOCAL_STORY_IMAGES[3] },
+                      { label: "Site Visit", tag: "Prime Estate", badge: "Live", video_url: LOCAL_STORY_IMAGES[4] },
                     ];
+              const allSameMedia =
+                new Set(rawItems.map((x) => String(x.video_url || "").trim())).size <= 1;
               const doubled = [...rawItems, ...rawItems];
-              return doubled.map((card, i) => (
+              return doubled.map((card, i) => {
+                const rawSrc = String(card.video_url || "").trim();
+                const useLocalFallback =
+                  allSameMedia ||
+                  !rawSrc ||
+                  rawSrc.includes("blob.vercel-storage.com") ||
+                  /\.(mp4|webm|mov)(\?|$)/i.test(rawSrc) ||
+                  !isMediaImage(rawSrc);
+                const imgSrc = useLocalFallback
+                  ? LOCAL_STORY_IMAGES[i % LOCAL_STORY_IMAGES.length]
+                  : rawSrc;
+
+                return (
                 <div
-                  key={i}
-                  className="relative bg-white border border-black/6 rounded-[20px] overflow-hidden shrink-0 group cursor-pointer hover:border-[#004aad]/30 transition-all duration-500 flex flex-col"
+                  key={`${card.label}-${i}`}
+                  className="relative bg-white border border-black/8 rounded-[20px] overflow-hidden shrink-0 group cursor-pointer hover:border-[#004aad]/40 transition-all duration-500 flex flex-col"
                   style={{
-                    width: "200px",
+                    width: "225px",
                     height: "360px",
-                    boxShadow:
-                      "0 12px 48px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,74,173,0.06), 0 2px 8px rgba(0,0,0,0.05)",
+                    boxShadow: "0 12px 36px rgba(0,0,0,0.08)",
                   }}
                 >
-                  {/* Media fills upper 60% — video or image */}
+                  {/* Media fills upper 60% */}
                   <div
                     className="relative overflow-hidden bg-[#0d1b2e]"
                     style={{ height: "216px", flexShrink: 0 }}
                   >
-                    {isMediaImage(card.video_url || FALLBACK_VIDEO_URL) ? (
-                      <img
-                        src={card.video_url || FALLBACK_VIDEO_URL}
-                        alt={card.label}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        style={{ opacity: 0.88 }}
-                      />
-                    ) : (
-                      <video
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        style={{ opacity: 0.88 }}
-                        src={card.video_url || FALLBACK_VIDEO_URL}
-                      />
-                    )}
+                    <img
+                      src={imgSrc}
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src = LOCAL_STORY_IMAGES[i % LOCAL_STORY_IMAGES.length];
+                      }}
+                      alt={card.label}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
+                    />
                     {/* Gradient overlay */}
                     <div
                       className="absolute inset-0 pointer-events-none"
                       style={{
                         background:
-                          "linear-gradient(180deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.92) 100%)",
+                          "linear-gradient(180deg, rgba(6,15,29,0.05) 35%, rgba(6,15,29,0.55) 100%)",
                       }}
                     />
-                    {/* Cyan glow on hover */}
-                    <div
-                      className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                      style={{ boxShadow: "inset 0 0 0 1px rgba(0,74,173,0.28)" }}
-                    />
                     {/* Badge top */}
-                    <div className="absolute top-3 left-3 flex items-center gap-1 bg-[#0d1b2e]/75 backdrop-blur-sm rounded-full px-2.5 py-1 border border-[#00BFFF]/30">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#004aad] animate-pulse shrink-0" />
-                      <span className="text-[9px] uppercase tracking-[0.12em] text-[#004aad] font-bold">
+                    <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-[#071120]/80 backdrop-blur-sm rounded-full px-2.5 py-1 border border-[#00BFFF]/40">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#00BFFF] animate-pulse shrink-0" />
+                      <span className="text-[9px] uppercase tracking-[0.12em] text-[#00BFFF] font-bold">
                         {card.badge}
                       </span>
                     </div>
-                    {/* Play icon on hover */}
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <div className="w-10 h-10 rounded-full bg-white/40 backdrop-blur-sm flex items-center justify-center border border-white/60">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="#0d1b2e">
-                          <path d="M8 5v14l11-7z" />
-                        </svg>
-                      </div>
-                    </div>
                   </div>
 
-                  {/* Card body — matches home testimonials style */}
+                  {/* Card body */}
                   <div className="flex flex-col flex-1 px-4 pt-3.5 pb-4">
-                    {/* Star rating */}
                     <div className="flex gap-0.5 mb-2.5">
                       {[...Array(5)].map((_, si) => (
                         <svg
                           key={si}
-                          width="10"
-                          height="10"
+                          width="11"
+                          height="11"
                           viewBox="0 0 20 20"
-                          className="text-[#004aad] fill-current"
+                          className="text-[#00BFFF] fill-current"
                         >
                           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                         </svg>
                       ))}
                     </div>
 
-                    {/* Title + tag */}
                     <div className="flex-1">
-                      <p className="text-[13px] font-semibold text-[#0d1b2e] leading-snug">
+                      <p className="text-[14px] font-semibold text-[#0d1b2e] leading-snug">
                         {card.label}
                       </p>
                     </div>
 
-                    {/* Separator + tag footer */}
-                    <div className="pt-3 border-t border-black/6">
-                      <p className="text-[9px] text-[#004aad]/55 uppercase tracking-[0.15em] font-bold">
+                    <div className="pt-3 border-t border-black/8">
+                      <p className="text-[9px] text-[#004aad] uppercase tracking-[0.15em] font-bold">
                         {card.tag}
                       </p>
                     </div>
                   </div>
                 </div>
-              ));
+                );
+              });
             })()}
-          </div>
+          </AutoCarouselTrack>
         </div>
 
         {/* Stats row below marquee */}

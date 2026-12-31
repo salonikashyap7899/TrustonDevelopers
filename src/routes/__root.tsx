@@ -205,12 +205,16 @@ function RootComponent() {
   useEffect(() => {
     if (isAdmin) {
       delete document.body.dataset.theme;
+      delete document.documentElement.dataset.theme;
+      document.documentElement.classList.remove("dark");
       document.documentElement.style.colorScheme = "light";
       return;
     }
 
     const theme = window.localStorage.getItem("truston-theme") === "dark" ? "dark" : "light";
     document.body.dataset.theme = theme;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.classList.toggle("dark", theme === "dark");
     document.documentElement.style.colorScheme = theme;
   }, [isAdmin]);
 
