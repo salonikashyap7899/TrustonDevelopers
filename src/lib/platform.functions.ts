@@ -126,7 +126,7 @@ export const getPublicCatalog = createServerFn({ method: "GET" }).handler(async 
 // ─── Public Lead & Site Visit Capture (with Spam Guard + Dedup + TRUVI Sync) ─
 
 export const submitPlatformLead = createServerFn({ method: "POST" })
-  .inputValidator((raw: unknown): LeadSubmissionInput => {
+  .validator((raw: unknown): LeadSubmissionInput => {
     return leadSubmissionSchema.parse(raw);
   })
   .handler(async ({ data }) => {
@@ -310,7 +310,7 @@ export const getAdminWorkspaceData = createServerFn({ method: "GET" }).handler(a
 // ─── Inventory Mutations (Live Updates Without Developer Intervention) ────────
 
 export const upsertPlot = createServerFn({ method: "POST" })
-  .inputValidator((raw: unknown) => raw as { plot: Partial<PlotRecord> & { plotCode: string; projectId: string }; actorEmail?: string })
+  .validator((raw: unknown) => raw as { plot: Partial<PlotRecord> & { plotCode: string; projectId: string }; actorEmail?: string })
   .handler(async ({ data }) => {
     const plots = await readCollection<PlotRecord[]>("plots", buildDefaultPlots);
     const now = new Date().toISOString();
@@ -376,7 +376,7 @@ export const upsertPlot = createServerFn({ method: "POST" })
   });
 
 export const bulkUpdatePlotRates = createServerFn({ method: "POST" })
-  .inputValidator((raw: unknown) => raw as { projectId: string; blockName: string; deltaPerSqft: number; actorEmail?: string })
+  .validator((raw: unknown) => raw as { projectId: string; blockName: string; deltaPerSqft: number; actorEmail?: string })
   .handler(async ({ data }) => {
     const plots = await readCollection<PlotRecord[]>("plots", buildDefaultPlots);
     const now = new Date().toISOString();
@@ -417,7 +417,7 @@ export const bulkUpdatePlotRates = createServerFn({ method: "POST" })
 // ─── Lead Pipeline Mutations ─────────────────────────────────────────────────
 
 export const updateLead = createServerFn({ method: "POST" })
-  .inputValidator(
+  .validator(
     (raw: unknown) =>
       raw as {
         leadId: string;
@@ -467,7 +467,7 @@ export const updateLead = createServerFn({ method: "POST" })
   });
 
 export const retryTruviSync = createServerFn({ method: "POST" })
-  .inputValidator((raw: unknown) => raw as { leadId: string })
+  .validator((raw: unknown) => raw as { leadId: string })
   .handler(async ({ data }) => {
     const [leads, projects, staff, crmLogs] = await Promise.all([
       readCollection<LeadRecord[]>("leads", () => DEFAULT_LEADS),
@@ -512,7 +512,7 @@ export const retryTruviSync = createServerFn({ method: "POST" })
 // ─── Staff, Visits, Bookings, Payments, Campaigns, Projects ──────────────────
 
 export const saveStaffMember = createServerFn({ method: "POST" })
-  .inputValidator((raw: unknown) => raw as { member: StaffMember; actorEmail?: string })
+  .validator((raw: unknown) => raw as { member: StaffMember; actorEmail?: string })
   .handler(async ({ data }) => {
     const staff = await readCollection<StaffMember[]>("staff", () => DEFAULT_STAFF);
     const idx = staff.findIndex((s) => s.id === data.member.id);
@@ -531,7 +531,7 @@ export const saveStaffMember = createServerFn({ method: "POST" })
   });
 
 export const saveSiteVisit = createServerFn({ method: "POST" })
-  .inputValidator((raw: unknown) => raw as { visit: SiteVisitRecord })
+  .validator((raw: unknown) => raw as { visit: SiteVisitRecord })
   .handler(async ({ data }) => {
     const visits = await readCollection<SiteVisitRecord[]>("visits", () => DEFAULT_VISITS);
     const idx = visits.findIndex((v) => v.id === data.visit.id);
@@ -542,7 +542,7 @@ export const saveSiteVisit = createServerFn({ method: "POST" })
   });
 
 export const createBooking = createServerFn({ method: "POST" })
-  .inputValidator((raw: unknown) => raw as { booking: Omit<BookingRecord, "id" | "bookingCode" | "createdAt">; actorEmail?: string })
+  .validator((raw: unknown) => raw as { booking: Omit<BookingRecord, "id" | "bookingCode" | "createdAt">; actorEmail?: string })
   .handler(async ({ data }) => {
     const [bookings, plots, leads] = await Promise.all([
       readCollection<BookingRecord[]>("bookings", () => DEFAULT_BOOKINGS),
@@ -592,7 +592,7 @@ export const createBooking = createServerFn({ method: "POST" })
   });
 
 export const savePayment = createServerFn({ method: "POST" })
-  .inputValidator((raw: unknown) => raw as { payment: PaymentRecord; actorEmail?: string })
+  .validator((raw: unknown) => raw as { payment: PaymentRecord; actorEmail?: string })
   .handler(async ({ data }) => {
     const payments = await readCollection<PaymentRecord[]>("payments", () => DEFAULT_PAYMENTS);
     const idx = payments.findIndex((p) => p.id === data.payment.id);
@@ -611,7 +611,7 @@ export const savePayment = createServerFn({ method: "POST" })
   });
 
 export const saveCampaign = createServerFn({ method: "POST" })
-  .inputValidator((raw: unknown) => raw as { campaign: CampaignRecord })
+  .validator((raw: unknown) => raw as { campaign: CampaignRecord })
   .handler(async ({ data }) => {
     const campaigns = await readCollection<CampaignRecord[]>("campaigns", () => DEFAULT_CAMPAIGNS);
     const idx = campaigns.findIndex((c) => c.id === data.campaign.id);
@@ -622,7 +622,7 @@ export const saveCampaign = createServerFn({ method: "POST" })
   });
 
 export const saveProject = createServerFn({ method: "POST" })
-  .inputValidator((raw: unknown) => raw as { project: Partial<PlatformProject> & { name: string; slug: string; code: string }; actorEmail?: string })
+  .validator((raw: unknown) => raw as { project: Partial<PlatformProject> & { name: string; slug: string; code: string }; actorEmail?: string })
   .handler(async ({ data }) => {
     const projects = await readCollection<PlatformProject[]>("projects", () => DEFAULT_PROJECTS);
     const idx = projects.findIndex((p) => p.slug === data.project.slug || p.id === data.project.id);
