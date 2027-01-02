@@ -10,10 +10,10 @@ export type LightingMood = "day" | "golden" | "night";
 export type CameraPreset = "aerial" | "gate" | "park" | "top";
 
 const STATUS_3D: Record<PlotStatus, { top: string; side: string; glow: string; label: string }> = {
-  available: { top: "#22c55e", side: "#15803d", glow: "#4ade80", label: "Available" },
-  hold: { top: "#f59e0b", side: "#b45309", glow: "#fbbf24", label: "On Hold" },
-  booked: { top: "#3b82f6", side: "#1d4ed8", glow: "#60a5fa", label: "Booked" },
-  sold: { top: "#ef4444", side: "#b91c1c", glow: "#f87171", label: "Sold" },
+  available: { top: "#16a34a", side: "#15803d", glow: "#4ade80", label: "Available" },
+  hold: { top: "#eab308", side: "#a16207", glow: "#fde047", label: "On Hold" },
+  booked: { top: "#0284c7", side: "#0369a1", glow: "#38bdf8", label: "Booked" },
+  sold: { top: "#dc2626", side: "#b91c1c", glow: "#f87171", label: "Sold" },
 };
 
 const CAMERA_PRESETS: Record<CameraPreset, { pos: [number, number, number]; target: [number, number, number]; label: string }> = {

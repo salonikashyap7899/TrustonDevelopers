@@ -38,14 +38,14 @@ function MasterPlanPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.35em] text-[#004aad] font-bold">
-              Live 3D &amp; 2D Township Inventory
+            <p className="text-[11px] uppercase tracking-[0.35em] text-emerald-700 font-bold">
+              High Priority Feature · Live Plot Inventory
             </p>
             <h1 className="font-serif text-4xl sm:text-5xl text-[#0d1b2e] mt-1">
-              Interactive <em className="italic text-[#004aad]">3D Master Plan</em>
+              Interactive <em className="italic text-[#004aad]">Master Plan</em>
             </h1>
             <p className="text-sm text-[#0d1b2e]/75 mt-2 max-w-2xl">
-              Orbit the real-time 3D township model, switch between Daylight, Golden Hour &amp; Night modes, or toggle 2D blueprint and tabular inventory. Click any plot for exact price breakup &amp; hold request.
+              Explore plot-wise availability using zoom and pan controls: Green (Available), Yellow (On Hold), Blue (Booked), and Red (Sold). Toggle 3D View or Plot List anytime, and click any plot for price breakup and booking enquiry.
             </p>
           </div>
           <span className="text-xs font-semibold px-4 py-2 rounded-full bg-white border border-black/10 text-[#0d1b2e] shadow-xs">

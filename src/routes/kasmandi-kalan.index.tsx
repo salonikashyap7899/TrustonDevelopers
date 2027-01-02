@@ -19,7 +19,7 @@ import {
   Phone,
   Play,
 } from "lucide-react";
-import { KASMANDI_PROJECT, type PlotRecord } from "@/data/kasmandi";
+import { KASMANDI_PROJECT, TARGET_UP_MARKETS, type PlotRecord } from "@/data/kasmandi";
 import { getPublicCatalog } from "@/lib/platform.functions";
 import { KasmandiSubNav } from "@/components/kasmandi/KasmandiSubNav";
 import { InteractiveMasterPlan } from "@/components/kasmandi/InteractiveMasterPlan";
@@ -45,7 +45,7 @@ export const Route = createFileRoute("/kasmandi-kalan/")({
       {
         name: "description",
         content:
-          "Jila Panchayat approved residential plotted township at Kasmandi Kalan, Malihabad, Lucknow (UP). Interactive master plan, live plot inventory, starting ₹12.50L*, 30–40 ft roads & immediate registry.",
+          "Jila Panchayat approved residential plotted township at Kasmandi Kalan, Malihabad, Lucknow (UP). Interactive master plan, live plot inventory, starting ₹20.00L* (₹2,000/sqft), 30–90 day payment model & wide roads.",
       },
       {
         name: "keywords",
@@ -169,7 +169,7 @@ function KasmandiOverviewPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
               {[
                 { k: "Starting From", v: project.startingPriceLabel },
-                { k: "Base Rate", v: `₹${project.baseRateSqft}/sqft` },
+                { k: "Base Rate", v: `₹${project.baseRateSqft.toLocaleString("en-IN")}/sqft` },
                 { k: "Township Area", v: `${project.totalAreaAcres} Acres` },
                 { k: "Road Width", v: "30 & 40 ft" },
               ].map((stat) => (
@@ -256,7 +256,7 @@ function KasmandiOverviewPage() {
               </div>
               <div className="rounded-2xl bg-white border border-black/8 p-4">
                 <p className="text-[10px] uppercase tracking-wider text-[#0d1b2e]/50 font-semibold">Plot Sizes</p>
-                <p className="text-sm font-bold text-[#0d1b2e] mt-1">1,000 – 2,400 sq ft</p>
+                <p className="text-sm font-bold text-[#0d1b2e] mt-1">1,000 – 1,500 sq ft avg.</p>
               </div>
             </div>
             <div className="flex flex-wrap gap-3 pt-2">
@@ -502,6 +502,49 @@ function KasmandiOverviewPage() {
               </a>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Why Invest Here? — Growth Markets & Value Proposition */}
+      <section className="max-w-7xl mx-auto px-6 py-16 lg:py-24">
+        <div className="rounded-3xl bg-white border border-black/8 p-8 sm:p-10 shadow-sm grid lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-5 space-y-4">
+            <p className="text-[11px] uppercase tracking-[0.35em] text-emerald-700 font-bold">
+              Why Invest Here?
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#0d1b2e] leading-tight">
+              Built for Investors Across <em className="italic text-[#004aad]">Uttar Pradesh</em>
+            </h2>
+            <p className="text-sm text-[#0d1b2e]/70 leading-relaxed">
+              With direct NH-731 highway connectivity, Outer Ring Road access, a transparent 30–90 day payment
+              model, and clear freehold title documentation, Kasmandi Kalan Enclave is positioned for buyers and
+              investors seeking high-appreciation residential land in Lucknow.
+            </p>
+            <div className="flex flex-wrap gap-2 pt-2">
+              {TARGET_UP_MARKETS.map((city) => (
+                <span
+                  key={city}
+                  className="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold"
+                >
+                  {city}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+            {[
+              { title: "₹2,000/sqft Benchmark", desc: "Transparent plot-wise pricing with live availability tracking directly from the master plan." },
+              { title: "1,000–1,500 sqft Average", desc: "High-demand residential plot configurations ideal for end-users and resale liquidity." },
+              { title: "30–90 Day Payment Model", desc: "Structured milestone plans for smooth allotment, registry, and possession." },
+              { title: "Central CRM & Support", desc: "Instant lead assignment, site visit scheduling, and verified documentation via our authorised team." },
+            ].map((item) => (
+              <div key={item.title} className="rounded-2xl bg-[#f4f7fc] border border-black/6 p-5">
+                <p className="font-serif text-xl text-[#0d1b2e]">{item.title}</p>
+                <p className="text-xs text-[#0d1b2e]/70 mt-1.5 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

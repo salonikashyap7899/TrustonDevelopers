@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Loader2, ShieldCheck, MessageCircle } from "lucide-react";
 import { submitPlatformLead } from "@/lib/platform.functions";
+import { TARGET_UP_MARKETS } from "@/data/kasmandi";
 import { captureUtmFromWindow, inferSourceFromUtm } from "@/lib/utm";
 import { buildWhatsAppLink } from "@/lib/pricing";
 
@@ -18,9 +19,9 @@ interface LeadCaptureFormProps {
   compact?: boolean;
 }
 
-const BUDGETS = ["Under ₹15L", "₹15L – ₹25L", "₹25L – ₹40L", "₹40L – ₹60L", "Above ₹60L"];
-const SIZES = ["1,000 sq ft", "1,200 sq ft", "1,500 sq ft", "1,800 sq ft", "2,400 sq ft", "Commercial Plot"];
-const TIMELINES = ["Immediate", "Within 30 days", "1 – 3 months", "3 – 6 months", "Exploring / Investment"];
+const BUDGETS = ["Under ₹20L", "₹20L – ₹25L", "₹25L – ₹35L", "₹35L – ₹50L", "Above ₹50L"];
+const SIZES = ["1,000 sq ft", "1,250 sq ft", "1,500 sq ft", "1,800 sq ft", "2,400 sq ft", "Commercial Plot"];
+const TIMELINES = ["Immediate", "Within 30 days", "30 – 60 days", "60 – 90 days", "Exploring / Investment"];
 const SLOTS = [
   "09:00 AM – 10:30 AM",
   "10:30 AM – 12:00 PM",
@@ -58,10 +59,10 @@ export function LeadCaptureForm({
     phone: "",
     whatsapp: "",
     email: "",
-    city: "Lucknow",
-    budget: "₹15L – ₹25L",
-    preferredPlotSize: "1,200 sq ft",
-    purchaseTimeline: "Within 30 days",
+    city: "",
+    budget: "₹20L – ₹25L",
+    preferredPlotSize: "1,250 sq ft",
+    purchaseTimeline: "30 – 60 days",
     siteVisitPreference: defaultVisitPreference,
     preferredVisitDate: "",
     preferredVisitSlot: SLOTS[1],
@@ -261,15 +262,22 @@ export function LeadCaptureForm({
 
           <div>
             <label className="block text-[11px] font-bold uppercase tracking-wider text-[#0d1b2e]/65 mb-1">
-              City *
+              City of Residence *
             </label>
             <input
               required
+              list="truston-target-cities"
               value={form.city}
               onChange={(e) => setForm((f) => ({ ...f, city: e.target.value }))}
-              placeholder="Lucknow / Kanpur / Hardoi"
+              placeholder="e.g. Kanpur, Unnao, Hardoi, Ayodhya"
               className={inputClass}
             />
+            <datalist id="truston-target-cities">
+              {TARGET_UP_MARKETS.map((city) => (
+                <option key={city} value={city} />
+              ))}
+              <option value="Lucknow" />
+            </datalist>
           </div>
         </div>
 

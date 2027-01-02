@@ -246,6 +246,20 @@ export interface AuditLogRecord {
   createdAt: string;
 }
 
+export const TARGET_UP_MARKETS = [
+  "Kanpur",
+  "Unnao",
+  "Hardoi",
+  "Sitapur",
+  "Barabanki",
+  "Bareilly",
+  "Shahjahanpur",
+  "Prayagraj",
+  "Varanasi",
+  "Ayodhya",
+  "Gorakhpur",
+] as const;
+
 export const LEAD_STAGES: { id: LeadStage; label: string; color: string }[] = [
   { id: "new", label: "New", color: "#00BFFF" },
   { id: "contacted", label: "Contacted", color: "#60a5fa" },
@@ -270,17 +284,17 @@ export const PLOT_STATUS_META: Record<
   },
   hold: {
     label: "On Hold",
-    fill: "#fef3c7",
-    stroke: "#d97706",
-    text: "#78350f",
-    badge: "bg-amber-500/15 text-amber-700 border-amber-500/30",
+    fill: "#fef9c3",
+    stroke: "#eab308",
+    text: "#713f12",
+    badge: "bg-yellow-500/15 text-yellow-800 border-yellow-500/35",
   },
   booked: {
     label: "Booked",
-    fill: "#dbeafe",
-    stroke: "#004aad",
-    text: "#1e3a8a",
-    badge: "bg-blue-500/15 text-blue-700 border-blue-500/30",
+    fill: "#e0f2fe",
+    stroke: "#0284c7",
+    text: "#0c4a6e",
+    badge: "bg-sky-500/15 text-sky-700 border-sky-500/35",
   },
   sold: {
     label: "Sold",
@@ -304,10 +318,10 @@ export const KASMANDI_PROJECT: PlatformProject = {
   approval: "Jila Panchayat Approved · Clear Title Deeds",
   totalAreaAcres: 18.5,
   totalPlots: 60,
-  baseRateSqft: 1250,
-  startingPriceLabel: "₹12.50 Lakhs*",
+  baseRateSqft: 2000,
+  startingPriceLabel: "₹20.00 Lakhs*",
   roadWidthLabel: "30 & 40 ft Wide Roads",
-  possession: "Immediate Registry & Possession",
+  possession: "30–90 Days Registry & Possession",
   heroImage: "/assets/building-plots.jpg",
   whatsappNumber: "919616061166",
   phoneNumber: "+91 96160-61166",
@@ -533,7 +547,7 @@ export const KASMANDI_PROJECT: PlatformProject = {
     },
     {
       q: "What plot sizes and pricing options are available?",
-      a: "Plots range from 1,000 sq ft (25×40 ft) to 2,400 sq ft (40×60 ft). Base pricing starts at ₹1,250/sq ft (indicative starting price ₹12.50 Lakhs for a standard 1,000 sq ft plot before PLC and registry).",
+      a: "Average plots range from 1,000 to 1,500 sq ft, with select plots up to 2,400 sq ft. Base pricing starts at ₹2,000/sq ft (indicative starting price ₹20.00 Lakhs for a 1,000 sq ft plot before PLC and registry).",
     },
     {
       q: "Are the titles clear and approved?",
@@ -555,18 +569,18 @@ export const KASMANDI_PROJECT: PlatformProject = {
   paymentPlans: [
     {
       id: "down_payment",
-      name: "Immediate Registry Plan (5% Rebate)",
-      description: "Ideal for ready buyers seeking instant registry and best effective rate.",
+      name: "30-Day Priority Registry Plan",
+      description: "Fast-track registry & possession within 30 days with transparent milestone billing.",
       milestones: [
         { label: "Booking Token", percent: 10 },
         { label: "Within 15 Days (Allotment)", percent: 40 },
-        { label: "At Registry (Within 30 Days)", percent: 50 },
+        { label: "At Registry (Day 30)", percent: 50 },
       ],
     },
     {
       id: "standard_60",
-      name: "Standard 60-Day Plan",
-      description: "Balanced schedule allowing comfortable documentation and fund arrangement.",
+      name: "60-Day Standard Payment Plan",
+      description: "Balanced 60-day schedule for comfortable documentation and fund arrangement.",
       milestones: [
         { label: "Booking Token", percent: 10 },
         { label: "Allotment (Day 20)", percent: 25 },
@@ -576,14 +590,13 @@ export const KASMANDI_PROJECT: PlatformProject = {
     },
     {
       id: "flexi_plan",
-      name: "Development-Linked Flexi Plan",
-      description: "Staggered milestones tied to township infrastructure progress.",
+      name: "90-Day Investor Flexi Plan",
+      description: "Extended 30–90 day collection schedule ideal for outstation UP investors.",
       milestones: [
         { label: "Booking Token", percent: 10 },
-        { label: "Demarcation & Boundary", percent: 20 },
-        { label: "Road & Drainage Completion", percent: 30 },
-        { label: "Power & Park Readiness", percent: 20 },
-        { label: "Registry & Handover", percent: 20 },
+        { label: "Allotment (Day 30)", percent: 25 },
+        { label: "Agreement (Day 60)", percent: 35 },
+        { label: "Registry & Handover (Day 90)", percent: 30 },
       ],
     },
   ],
@@ -637,13 +650,13 @@ export function buildDefaultPlots(): PlotRecord[] {
       facingRow1: "East",
       facingRow2: "West",
       roadWidth: 40,
-      baseRate: 1350,
+      baseRate: 2000,
       sizes: [
         { sqft: 1500, dim: "30 × 50 ft" },
+        { sqft: 1250, dim: "25 × 50 ft" },
         { sqft: 1200, dim: "30 × 40 ft" },
         { sqft: 1200, dim: "30 × 40 ft" },
-        { sqft: 1200, dim: "30 × 40 ft" },
-        { sqft: 1800, dim: "36 × 50 ft" },
+        { sqft: 1500, dim: "30 × 50 ft" },
       ],
     },
     {
@@ -657,12 +670,12 @@ export function buildDefaultPlots(): PlotRecord[] {
       facingRow1: "North-East",
       facingRow2: "North",
       roadWidth: 30,
-      baseRate: 1300,
+      baseRate: 1950,
       sizes: [
         { sqft: 1500, dim: "30 × 50 ft" },
         { sqft: 1000, dim: "25 × 40 ft" },
         { sqft: 1000, dim: "25 × 40 ft" },
-        { sqft: 1200, dim: "30 × 40 ft" },
+        { sqft: 1250, dim: "25 × 50 ft" },
         { sqft: 1500, dim: "30 × 50 ft" },
       ],
     },
@@ -677,9 +690,9 @@ export function buildDefaultPlots(): PlotRecord[] {
       facingRow1: "North",
       facingRow2: "East",
       roadWidth: 30,
-      baseRate: 1250,
+      baseRate: 1800,
       sizes: [
-        { sqft: 1200, dim: "30 × 40 ft" },
+        { sqft: 1250, dim: "25 × 50 ft" },
         { sqft: 1000, dim: "25 × 40 ft" },
         { sqft: 1000, dim: "25 × 40 ft" },
         { sqft: 1200, dim: "30 × 40 ft" },
@@ -697,7 +710,7 @@ export function buildDefaultPlots(): PlotRecord[] {
       facingRow1: "West",
       facingRow2: "South-East",
       roadWidth: 40,
-      baseRate: 1450,
+      baseRate: 2200,
       sizes: [
         { sqft: 2400, dim: "40 × 60 ft" },
         { sqft: 1500, dim: "30 × 50 ft" },

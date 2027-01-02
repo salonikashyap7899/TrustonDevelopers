@@ -91,15 +91,15 @@ const faqs = [
 // ─── SVG Site Plan Map ────────────────────────────────────────────────────────
 function SitePlanMap({ visible, selectedId, onSelect }: { visible: Plot[]; selectedId: string | null; onSelect: (p: Plot) => void }) {
   const COLS = 6;
-  const CW = 160, CH = 120, GAP = 8, ROAD = 22, PX = 36, PY = 36;
+  const CW = 160, CH = 120, GAP = 8, ROAD = 22, PX = 36, PY = 60;
   const rows = Math.max(1, Math.ceil(visible.length / COLS));
   const W = PX * 2 + COLS * CW + (COLS - 1) * GAP;
   const H = PY * 2 + rows * CH + (rows > 1 ? (rows - 1) * ROAD : 0) + 40;
 
-  const statusFill   = (s: string) => s === "available" ? "rgba(0,74,173,0.06)" : s === "reserved" ? "rgba(212,169,106,0.12)" : "rgba(13,27,46,0.03)";
-  const statusStroke = (s: string) => s === "available" ? "rgba(0,74,173,0.35)" : s === "reserved" ? "rgba(212,169,106,0.4)"  : "rgba(13,27,46,0.1)";
-  const tabFill      = (s: string) => s === "available" ? "#004aad" : s === "reserved" ? "#d4a96a" : "rgba(13,27,46,0.2)";
-  const textFill     = (s: string) => s === "available" ? "rgba(0,74,173,0.7)" : s === "reserved" ? "rgba(212,169,106,0.8)" : "rgba(13,27,46,0.4)";
+  const statusFill   = (s: string) => s === "available" ? "#dcfce7" : s === "reserved" ? "#fef9c3" : "#fee2e2";
+  const statusStroke = (s: string) => s === "available" ? "#16a34a" : s === "reserved" ? "#eab308" : "#dc2626";
+  const tabFill      = (s: string) => s === "available" ? "#16a34a" : s === "reserved" ? "#eab308" : "#dc2626";
+  const textFill     = (s: string) => s === "available" ? "#14532d" : s === "reserved" ? "#713f12" : "#7f1d1d";
 
   const items: { plot: Plot; x: number; y: number }[] = [];
   let col = 0, row = 0;
@@ -143,21 +143,22 @@ function SitePlanMap({ visible, selectedId, onSelect }: { visible: Plot[]; selec
           const isSold = p.status === "sold";
           return (
             <g key={p.id} onClick={() => !isSold && onSelect(p)} style={{ cursor: isSold ? "not-allowed" : "pointer" }}>
-              <rect x={x} y={y} width={CW} height={CH} rx={3} fill={isSelected ? "rgba(0,74,173,0.15)" : statusFill(p.status)} stroke={isSelected ? "#004aad" : statusStroke(p.status)} strokeWidth={isSelected ? 1.5 : 0.5} />
-              <rect x={x} y={y} width={CW} height={4} rx={2} fill={tabFill(p.status)} opacity={0.9} />
-              <text x={x + 10} y={y + 22} fontFamily="monospace" fontSize={11} fill={isSold ? "#475569" : "#0d1b2e"} fontWeight={700}>{p.id}</text>
-              <text x={x + 10} y={y + 40} fontFamily="Inter,sans-serif" fontSize={9} fill="#334155">{p.project}</text>
+              <rect x={x} y={y} width={CW} height={CH} rx={6} fill={isSelected ? "#bbf7d0" : statusFill(p.status)} stroke={isSelected ? "#004aad" : statusStroke(p.status)} strokeWidth={isSelected ? 2.5 : 1.5} />
+              <rect x={x} y={y} width={CW} height={5} rx={2} fill={tabFill(p.status)} opacity={0.95} />
+              <circle cx={x + CW - 14} cy={y + 20} r={5} fill={tabFill(p.status)} stroke="#ffffff" strokeWidth={1.2} />
+              <text x={x + 10} y={y + 24} fontFamily="monospace" fontSize={11} fill={textFill(p.status)} fontWeight={700}>{p.id}</text>
+              <text x={x + 10} y={y + 42} fontFamily="Inter,sans-serif" fontSize={9} fill="#334155">{p.project}</text>
               <text x={x + 10} y={y + CH - 24} fontFamily="Inter,sans-serif" fontSize={8} fill="#334155" fontWeight={600} style={{ textTransform: "uppercase", letterSpacing: "0.05em" }}>{p.areaSqFt} sq ft</text>
-              <text x={x + 10} y={y + CH - 10} fontFamily="Inter,sans-serif" fontSize={8} fill={isSold ? "#b91c1c" : textFill(p.status)} fontWeight={700} style={{ textTransform: "uppercase", letterSpacing: "0.04em" }}>{p.status}</text>
-              {isSold && <rect x={x} y={y} width={CW} height={CH} fill="rgba(241,245,249,0.45)" rx={3} />}
+              <text x={x + 10} y={y + CH - 10} fontFamily="Inter,sans-serif" fontSize={8} fill={textFill(p.status)} fontWeight={700} style={{ textTransform: "uppercase", letterSpacing: "0.04em" }}>{p.status}</text>
+              {isSold && <rect x={x} y={y} width={CW} height={CH} fill="rgba(254,226,226,0.35)" rx={6} />}
             </g>
           );
         })}
       </svg>
       <div style={{ display: "flex", justifyContent: "center", padding: "10px 0 14px", gap: 20, flexWrap: "wrap" }}>
-        {([["#004aad", "Available"], ["#d4a96a", "Reserved"], ["rgba(13,27,46,0.25)", "Sold"]] as const).map(([color, label]) => (
-          <span key={label} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "rgba(13,27,46,0.6)" }}>
-            <span style={{ width: 7, height: 7, borderRadius: "50%", background: color, display: "inline-block" }} />
+        {([["#16a34a", "Available"], ["#eab308", "On Hold / Reserved"], ["#dc2626", "Sold"]] as const).map(([color, label]) => (
+          <span key={label} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "rgba(13,27,46,0.75)", fontWeight: 600 }}>
+            <span style={{ width: 9, height: 9, borderRadius: "50%", background: color, display: "inline-block" }} />
             {label}
           </span>
         ))}

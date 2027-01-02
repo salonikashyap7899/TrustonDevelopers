@@ -18,6 +18,11 @@ import {
   CheckCircle2,
   IndianRupee,
   Box,
+  ArrowUp,
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  Crosshair,
 } from "lucide-react";
 import { Township3DScene } from "@/components/kasmandi/Township3DScene";
 import {
@@ -41,10 +46,11 @@ export function InteractiveMasterPlan({
   projectName = "Kasmandi Kalan Enclave",
   whatsappNumber = "919616061166",
   onEnquirePlot,
-  defaultView = "3d",
+  defaultView = "map",
 }: InteractiveMasterPlanProps) {
   const [view, setView] = useState<"3d" | "map" | "table">(defaultView);
   const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
   const [blockFilter, setBlockFilter] = useState("ALL");
   const [statusFilter, setStatusFilter] = useState<"ALL" | PlotStatus>("ALL");
   const [categoryFilter, setCategoryFilter] = useState<"ALL" | PlotCategory>("ALL");
@@ -156,12 +162,22 @@ export function InteractiveMasterPlan({
   return (
     <div className="space-y-5">
       {/* Live KPI Summary Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 text-[11px] font-bold uppercase tracking-wider">
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          High priority feature · Interactive Plot Inventory
+        </div>
+        <span className="text-[11px] text-[#0d1b2e]/55">
+          Available (Green) · On Hold (Yellow) · Booked (Blue) · Sold (Red)
+        </span>
+      </div>
+
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
         {[
           { label: "Total Plots", val: stats.total, color: "text-[#0d1b2e]", bg: "bg-white border-black/8" },
           { label: "Available", val: stats.available, color: "text-emerald-700", bg: "bg-emerald-50 border-emerald-200" },
-          { label: "On Hold", val: stats.hold, color: "text-amber-700", bg: "bg-amber-50 border-amber-200" },
-          { label: "Booked", val: stats.booked, color: "text-[#004aad]", bg: "bg-blue-50 border-blue-200" },
+          { label: "On Hold", val: stats.hold, color: "text-yellow-800", bg: "bg-yellow-50 border-yellow-300" },
+          { label: "Booked", val: stats.booked, color: "text-sky-700", bg: "bg-sky-50 border-sky-200" },
           { label: "Sold", val: stats.sold, color: "text-rose-700", bg: "bg-rose-50 border-rose-200" },
         ].map((item) => (
           <div key={item.label} className={`rounded-xl border px-4 py-3 ${item.bg}`}>
@@ -193,6 +209,14 @@ export function InteractiveMasterPlan({
           <div className="flex items-center gap-2">
             <div className="inline-flex rounded-full bg-[#f4f7fc] p-1 border border-black/6">
               <button
+                onClick={() => setView("map")}
+                className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition ${
+                  view === "map" ? "bg-emerald-600 text-white shadow-sm" : "text-[#0d1b2e]/75 hover:text-[#0d1b2e]"
+                }`}
+              >
+                <MapIcon className="w-3.5 h-3.5" /> Master Plan
+              </button>
+              <button
                 onClick={() => setView("3d")}
                 className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition ${
                   view === "3d" ? "bg-[#004aad] text-white shadow-sm" : "text-[#0d1b2e]/75 hover:text-[#0d1b2e]"
@@ -201,20 +225,12 @@ export function InteractiveMasterPlan({
                 <Box className="w-3.5 h-3.5" /> 3D View
               </button>
               <button
-                onClick={() => setView("map")}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition ${
-                  view === "map" ? "bg-[#004aad] text-white shadow-sm" : "text-[#0d1b2e]/75 hover:text-[#0d1b2e]"
-                }`}
-              >
-                <MapIcon className="w-3.5 h-3.5" /> 2D Plan
-              </button>
-              <button
                 onClick={() => setView("table")}
                 className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition ${
                   view === "table" ? "bg-[#004aad] text-white shadow-sm" : "text-[#0d1b2e]/75 hover:text-[#0d1b2e]"
                 }`}
               >
-                <Table2 className="w-3.5 h-3.5" /> Inventory
+                <Table2 className="w-3.5 h-3.5" /> Plot List
               </button>
             </div>
             <button
@@ -295,26 +311,27 @@ export function InteractiveMasterPlan({
         />
       ) : view === "map" ? (
         <div className="bg-white rounded-2xl border border-black/8 shadow-sm overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-black/6 bg-[#f8faff]">
-            <div className="flex flex-wrap items-center gap-4 text-[11px] font-medium text-[#0d1b2e]/75">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-black/6 bg-[#0b1f18] text-white">
+            <div className="flex flex-wrap items-center gap-4 text-[11px] font-semibold">
               {(["available", "hold", "booked", "sold"] as PlotStatus[]).map((st) => (
                 <span key={st} className="inline-flex items-center gap-1.5">
                   <span
-                    className="w-3 h-3 rounded-sm border"
-                    style={{ background: PLOT_STATUS_META[st].fill, borderColor: PLOT_STATUS_META[st].stroke }}
+                    className="w-3 h-3 rounded-full border-2 shadow-sm"
+                    style={{ background: PLOT_STATUS_META[st].stroke, borderColor: "#ffffff" }}
                   />
-                  {PLOT_STATUS_META[st].label}
+                  {PLOT_STATUS_META[st].label.toUpperCase()}
                 </span>
               ))}
-              <span className="text-[#0d1b2e]/45 hidden sm:inline">
-                Showing {filteredPlots.length} of {plots.length} plots · Click any plot for pricing
+              <span className="text-white/60 hidden sm:inline font-normal">
+                Showing {filteredPlots.length} of {plots.length} plots · Click any plot marker for details
               </span>
             </div>
 
             <div className="flex items-center gap-1.5">
+              <span className="text-[10px] uppercase tracking-wider text-white/60 mr-1 hidden md:inline">Planta</span>
               <button
                 onClick={() => setZoom((z) => Math.max(0.75, +(z - 0.15).toFixed(2)))}
-                className="p-1.5 rounded-lg border border-black/10 hover:bg-[#e5ecf8] transition"
+                className="p-1.5 rounded-lg border border-white/20 hover:bg-white/10 transition text-white"
                 title="Zoom out"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
@@ -322,14 +339,17 @@ export function InteractiveMasterPlan({
               <span className="text-[11px] font-semibold w-12 text-center">{Math.round(zoom * 100)}%</span>
               <button
                 onClick={() => setZoom((z) => Math.min(1.65, +(z + 0.15).toFixed(2)))}
-                className="p-1.5 rounded-lg border border-black/10 hover:bg-[#e5ecf8] transition"
+                className="p-1.5 rounded-lg border border-white/20 hover:bg-white/10 transition text-white"
                 title="Zoom in"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
               </button>
               <button
-                onClick={() => setZoom(1)}
-                className="p-1.5 rounded-lg border border-black/10 hover:bg-[#e5ecf8] transition"
+                onClick={() => {
+                  setZoom(1);
+                  setPan({ x: 0, y: 0 });
+                }}
+                className="p-1.5 rounded-lg border border-white/20 hover:bg-white/10 transition text-white"
                 title="Reset view"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -337,8 +357,64 @@ export function InteractiveMasterPlan({
             </div>
           </div>
 
-          <div className="relative overflow-auto bg-[#eef3f9] p-3 sm:p-5">
-            <div style={{ width: `${Math.max(100, zoom * 100)}%`, minWidth: 820 }} className="transition-all duration-200">
+          <div className="relative overflow-auto bg-[#163024] p-3 sm:p-5">
+            {/* Floating Pan D-Pad Control (inspired by satellite master plan UI) */}
+            <div className="hidden sm:flex flex-col items-center gap-1 absolute bottom-6 right-6 z-20 bg-[#0b1f18]/90 backdrop-blur-md border border-white/20 rounded-2xl p-2 shadow-xl text-white">
+              <button
+                type="button"
+                onClick={() => setPan((p) => ({ ...p, y: Math.min(120, p.y + 40) }))}
+                className="w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center transition"
+                title="Pan up"
+              >
+                <ArrowUp className="w-3.5 h-3.5" />
+              </button>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setPan((p) => ({ ...p, x: Math.min(160, p.x + 40) }))}
+                  className="w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center transition"
+                  title="Pan left"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setZoom(1);
+                    setPan({ x: 0, y: 0 });
+                  }}
+                  className="w-7 h-7 rounded-lg bg-emerald-600 hover:bg-emerald-500 flex items-center justify-center transition"
+                  title="Center map"
+                >
+                  <Crosshair className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPan((p) => ({ ...p, x: Math.max(-160, p.x - 40) }))}
+                  className="w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center transition"
+                  title="Pan right"
+                >
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPan((p) => ({ ...p, y: Math.max(-120, p.y - 40) }))}
+                className="w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center transition"
+                title="Pan down"
+              >
+                <ArrowDown className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div
+              style={{
+                width: `${Math.max(100, zoom * 100)}%`,
+                minWidth: 820,
+                transform: `translate(${pan.x}px, ${pan.y}px)`,
+              }}
+              className="transition-all duration-200"
+            >
               <svg viewBox="0 0 1120 710" className="w-full h-auto rounded-xl bg-[#f4f7f2] border border-[#cbd5e1] shadow-inner">
                 {/* Outer Boundary Wall */}
                 <rect x="24" y="24" width="1072" height="662" rx="18" fill="#f7faf4" stroke="#64748b" strokeWidth="3" strokeDasharray="10 6" />
@@ -437,16 +513,25 @@ export function InteractiveMasterPlan({
                         y={plot.mapY}
                         width={plot.mapW}
                         height={plot.mapH}
-                        rx="5"
+                        rx="6"
                         fill={meta.fill}
                         stroke={isSelected ? "#004aad" : isHovered ? "#0d1b2e" : meta.stroke}
-                        strokeWidth={isSelected ? 3 : isHovered ? 2.2 : 1.3}
+                        strokeWidth={isSelected ? 3 : isHovered ? 2.2 : 1.5}
+                      />
+                      {/* Color-coded circular status marker dot */}
+                      <circle
+                        cx={plot.mapX + 10}
+                        cy={plot.mapY + 10}
+                        r="4.5"
+                        fill={meta.stroke}
+                        stroke="#ffffff"
+                        strokeWidth="1.2"
                       />
                       {plot.category === "corner" && (
                         <circle cx={plot.mapX + plot.mapW - 8} cy={plot.mapY + 8} r="3.5" fill="#004aad" />
                       )}
                       {plot.category === "commercial" && (
-                        <rect x={plot.mapX + 4} y={plot.mapY + 4} width="18" height="6" rx="2" fill="#7c3aed" />
+                        <rect x={plot.mapX + plot.mapW - 22} y={plot.mapY + 5} width="17" height="6" rx="2" fill="#7c3aed" />
                       )}
                       <text
                         x={plot.mapX + plot.mapW / 2}
@@ -733,8 +818,10 @@ export function InteractiveMasterPlan({
                   </div>
                 </div>
 
-                <p className="text-[10px] text-[#0d1b2e]/45 leading-relaxed">
-                  *Stamp duty, registration fees, and EMI figures are indicative estimates for Uttar Pradesh. Final price is confirmed in the official allotment sheet.
+                <p className="text-[10px] text-[#0d1b2e]/50 leading-relaxed">
+                  *Selecting a plot submits a booking enquiry only. Actual allotment, payment verification, and legal
+                  documentation are completed through our authorised team. Stamp duty, registration fees, and EMI
+                  figures are indicative estimates for Uttar Pradesh.
                 </p>
               </div>
             </motion.aside>

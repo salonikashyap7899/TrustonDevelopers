@@ -24,6 +24,8 @@ import {
   CheckCircle2,
   X,
   Building2,
+  Bell,
+  Activity,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -140,6 +142,7 @@ function AdminCrmPage() {
   // Filters & interactive modals
   const [leadSearch, setLeadSearch] = useState("");
   const [leadStageFilter, setLeadStageFilter] = useState<"ALL" | LeadStage>("ALL");
+  const [leadCityFilter, setLeadCityFilter] = useState<"ALL" | "non_lucknow" | "lucknow">("ALL");
   const [selectedLead, setSelectedLead] = useState<LeadRecord | null>(null);
   const [leadNote, setLeadNote] = useState("");
   const [editingPlot, setEditingPlot] = useState<PlotRecord | null>(null);
@@ -219,6 +222,9 @@ function AdminCrmPage() {
   const filteredLeads = useMemo(() => {
     return projectLeads.filter((l) => {
       if (leadStageFilter !== "ALL" && l.stage !== leadStageFilter) return false;
+      const isLucknow = l.city.trim().toLowerCase().includes("lucknow");
+      if (leadCityFilter === "non_lucknow" && isLucknow) return false;
+      if (leadCityFilter === "lucknow" && !isLucknow) return false;
       if (!leadSearch.trim()) return true;
       const q = leadSearch.toLowerCase();
       return (
@@ -229,7 +235,7 @@ function AdminCrmPage() {
         l.city.toLowerCase().includes(q)
       );
     });
-  }, [projectLeads, leadStageFilter, leadSearch]);
+  }, [projectLeads, leadStageFilter, leadCityFilter, leadSearch]);
 
   const staffName = (id?: string) => data?.staff.find((s) => s.id === id)?.fullName || "Unassigned";
 
@@ -248,14 +254,26 @@ function AdminCrmPage() {
     const syncedCount = projectLeads.filter((l) => l.crmSyncStatus === "synced").length;
     const syncRate = projectLeads.length ? Math.round((syncedCount / projectLeads.length) * 100) : 100;
 
+    const totalPlotsCount = projectPlots.length || 1;
+    const holdPlots = projectPlots.filter((p) => p.status === "hold").length;
+    const bookedOnlyPlots = projectPlots.filter((p) => p.status === "booked").length;
+    const soldOnlyPlots = projectPlots.filter((p) => p.status === "sold").length;
+    const availableCount = projectPlots.filter((p) => p.status === "available").length;
+
     return {
       totalLeads: projectLeads.length,
+      newLeads: projectLeads.filter((l) => l.stage === "new").length,
       qualified: projectLeads.filter((l) =>
         ["qualified", "site_visit_scheduled", "visited", "negotiation", "booked"].includes(l.stage),
       ).length,
       visitsScheduled: (data?.visits ?? []).filter((v) => v.status === "scheduled").length,
-      availablePlots: projectPlots.filter((p) => p.status === "available").length,
-      bookedPlots: projectPlots.filter((p) => p.status === "booked" || p.status === "sold").length,
+      availablePlots: availableCount,
+      holdPlots,
+      bookedPlots: bookedOnlyPlots + soldOnlyPlots,
+      availableRatePct: Math.round((availableCount / totalPlotsCount) * 100),
+      reservedRatePct: Math.round(((holdPlots + bookedOnlyPlots) / totalPlotsCount) * 100),
+      soldRatePct: Math.round((soldOnlyPlots / totalPlotsCount) * 100),
+      failedSyncs: (data?.leads ?? []).filter((l) => l.crmSyncStatus === "failed").length,
       verifiedCollected,
       pendingCollected,
       bookingValue,
@@ -397,12 +415,52 @@ function AdminCrmPage() {
         {/* 1. OVERVIEW */}
         {tab === "overview" && (
           <div className="space-y-6">
+            {/* Inventory Status Rate Cards (propflowapp.io style from brief) */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-5">
+                <div className="flex items-center justify-between">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-emerald-300 font-bold">Available Rate</p>
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                </div>
+                <p className="font-serif text-4xl text-white mt-2">{kpis.availableRatePct}%</p>
+                <div className="w-full h-1.5 rounded-full bg-white/10 mt-3 overflow-hidden">
+                  <div className="h-full bg-emerald-400 rounded-full" style={{ width: `${kpis.availableRatePct}%` }} />
+                </div>
+                <p className="text-[11px] text-emerald-200/80 mt-2">{kpis.availablePlots} plots ready for enquiry</p>
+              </div>
+
+              <div className="rounded-2xl bg-yellow-500/10 border border-yellow-500/30 p-5">
+                <div className="flex items-center justify-between">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-yellow-300 font-bold">Hold / Booked Rate</p>
+                  <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
+                </div>
+                <p className="font-serif text-4xl text-white mt-2">{kpis.reservedRatePct}%</p>
+                <div className="w-full h-1.5 rounded-full bg-white/10 mt-3 overflow-hidden">
+                  <div className="h-full bg-yellow-400 rounded-full" style={{ width: `${kpis.reservedRatePct}%` }} />
+                </div>
+                <p className="text-[11px] text-yellow-200/80 mt-2">{kpis.holdPlots} on hold · {kpis.bookedPlots} booked/sold total</p>
+              </div>
+
+              <div className="rounded-2xl bg-rose-500/10 border border-rose-500/30 p-5">
+                <div className="flex items-center justify-between">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-rose-300 font-bold">Sold Rate</p>
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
+                </div>
+                <p className="font-serif text-4xl text-white mt-2">{kpis.soldRatePct}%</p>
+                <div className="w-full h-1.5 rounded-full bg-white/10 mt-3 overflow-hidden">
+                  <div className="h-full bg-rose-400 rounded-full" style={{ width: `${kpis.soldRatePct}%` }} />
+                </div>
+                <p className="text-[11px] text-rose-200/80 mt-2">Verified collections: {formatINR(kpis.verifiedCollected, true)}</p>
+              </div>
+            </div>
+
+            {/* Core KPIs */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {[
                 { label: "Total Leads", val: kpis.totalLeads, sub: `${kpis.qualified} qualified` },
-                { label: "Live Available Plots", val: kpis.availablePlots, sub: `${kpis.bookedPlots} booked/sold` },
+                { label: "Upcoming Site Visits", val: kpis.visitsScheduled, sub: `${kpis.newLeads} new leads awaiting call` },
                 { label: "Verified Collections", val: formatINR(kpis.verifiedCollected, true), sub: `${formatINR(kpis.pendingCollected, true)} pending` },
-                { label: "TRUVI CRM Sync Rate", val: `${kpis.syncRate}%`, sub: `${kpis.visitsScheduled} upcoming visits` },
+                { label: "TRUVI CRM Sync Rate", val: `${kpis.syncRate}%`, sub: kpis.failedSyncs > 0 ? `${kpis.failedSyncs} failed sync alerts` : "All synced cleanly" },
               ].map((m) => (
                 <div key={m.label} className={cardCls}>
                   <p className="text-[10px] uppercase tracking-[0.2em] text-white/45 font-semibold">{m.label}</p>
@@ -412,6 +470,7 @@ function AdminCrmPage() {
               ))}
             </div>
 
+            {/* Charts + 8-Step Sales Pipeline Workflow */}
             <div className="grid lg:grid-cols-3 gap-5">
               <div className={`${cardCls} lg:col-span-2`}>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-white/70 mb-3">Sales Pipeline Funnel</h3>
@@ -423,13 +482,88 @@ function AdminCrmPage() {
               </div>
             </div>
 
-            <div className="grid lg:grid-cols-2 gap-5">
+            {/* 8-Step Lead-to-Sale Workflow Timeline */}
+            <div className={cardCls}>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-white/80">
+                    Sales Pipeline — Lead-to-Sale Workflow
+                  </h3>
+                  <p className="text-[11px] text-white/45 mt-0.5">
+                    30–90 day collection model · Live count per stage
+                  </p>
+                </div>
+                <button
+                  onClick={() => setTab("pipeline")}
+                  className="text-[11px] font-semibold text-[#00BFFF] hover:underline"
+                >
+                  Open Kanban Board →
+                </button>
+              </div>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {[
+                  { step: 1, title: "New Lead", desc: "Website / Meta / Google / WhatsApp", count: projectLeads.filter((l) => l.stage === "new").length, color: "border-sky-500/40 bg-sky-500/10 text-sky-300" },
+                  { step: 2, title: "Telecalling", desc: "Contact & qualification", count: projectLeads.filter((l) => l.stage === "contacted").length, color: "border-blue-500/40 bg-blue-500/10 text-blue-300" },
+                  { step: 3, title: "Qualified Lead", desc: "Budget, city & intent verified", count: projectLeads.filter((l) => l.stage === "qualified").length, color: "border-indigo-500/40 bg-indigo-500/10 text-indigo-300" },
+                  { step: 4, title: "Site Visit Scheduled", desc: "Date, time & assigned exec", count: projectLeads.filter((l) => l.stage === "site_visit_scheduled").length, color: "border-yellow-500/40 bg-yellow-500/10 text-yellow-300" },
+                  { step: 5, title: "Site Visit Completed", desc: "Attendance & feedback", count: projectLeads.filter((l) => l.stage === "visited").length, color: "border-orange-500/40 bg-orange-500/10 text-orange-300" },
+                  { step: 6, title: "Negotiation", desc: "Plot selection & quotation", count: projectLeads.filter((l) => l.stage === "negotiation").length, color: "border-purple-500/40 bg-purple-500/10 text-purple-300" },
+                  { step: 7, title: "Booking", desc: "Documentation & token status", count: projectLeads.filter((l) => l.stage === "booked").length, color: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300" },
+                  { step: 8, title: "Collection (30–90d)", desc: "Payment follow-up & balance", count: (data?.payments ?? []).filter((p) => p.status === "pending").length, color: "border-teal-500/40 bg-teal-500/10 text-teal-300" },
+                ].map((s) => (
+                  <div key={s.step} className="rounded-xl bg-white/[0.03] border border-white/10 p-3.5 flex flex-col justify-between gap-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${s.color}`}>
+                        0{s.step}
+                      </span>
+                      <span className="font-serif text-xl text-white leading-none">{s.count}</span>
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-white">{s.title}</p>
+                      <p className="text-[10px] text-white/50 mt-0.5">{s.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Sources + System Alerts + Recent Activity */}
+            <div className="grid lg:grid-cols-3 gap-5">
               <div className={cardCls}>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-white/70 mb-3">Lead Acquisition Sources</h3>
                 <SourcePerformanceChart leads={projectLeads} />
               </div>
+
               <div className={cardCls}>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-white/70 mb-3">Recent Audit &amp; CRM Events</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-white/70 mb-3 flex items-center gap-1.5">
+                  <Bell className="w-3.5 h-3.5 text-yellow-400" /> System Alerts
+                </h3>
+                <div className="space-y-2.5">
+                  <div className="rounded-xl bg-sky-500/10 border border-sky-500/25 p-3 text-xs">
+                    <p className="font-bold text-sky-300">{kpis.newLeads} New Lead(s) Waiting</p>
+                    <p className="text-white/65 mt-0.5">Assign telecaller for immediate city &amp; budget qualification.</p>
+                  </div>
+                  <div className="rounded-xl bg-yellow-500/10 border border-yellow-500/25 p-3 text-xs">
+                    <p className="font-bold text-yellow-300">{kpis.holdPlots} Plot(s) On Hold</p>
+                    <p className="text-white/65 mt-0.5">Review expiring plot holds and confirm booking documentation.</p>
+                  </div>
+                  <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/25 p-3 text-xs">
+                    <p className="font-bold text-emerald-300">
+                      {kpis.failedSyncs > 0 ? `${kpis.failedSyncs} Failed TRUVI Sync(s)` : "TRUVI CRM Healthy"}
+                    </p>
+                    <p className="text-white/65 mt-0.5">
+                      {kpis.failedSyncs > 0
+                        ? "Open CRM · RBAC · Audit tab to retry failed sync logs."
+                        : `Current sync rate is ${kpis.syncRate}% across active leads.`}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className={cardCls}>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-white/70 mb-3 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-[#00BFFF]" /> Recent Activity
+                </h3>
                 <div className="space-y-2.5 max-h-[240px] overflow-y-auto">
                   {data.auditLogs.slice(0, 6).map((log) => (
                     <div key={log.id} className="rounded-xl bg-white/[0.03] border border-white/8 p-3 text-xs">
@@ -469,6 +603,15 @@ function AdminCrmPage() {
                   {LEAD_STAGES.map((s) => (
                     <option key={s.id} value={s.id} className="bg-[#0b1422]">{s.label}</option>
                   ))}
+                </select>
+                <select
+                  value={leadCityFilter}
+                  onChange={(e) => setLeadCityFilter(e.target.value as "ALL" | "non_lucknow" | "lucknow")}
+                  className={inputCls}
+                >
+                  <option value="ALL" className="bg-[#0b1422]">All Cities</option>
+                  <option value="non_lucknow" className="bg-[#0b1422]">Non-Lucknow (Target UP)</option>
+                  <option value="lucknow" className="bg-[#0b1422]">Lucknow Only</option>
                 </select>
               </div>
               <button
@@ -512,7 +655,14 @@ function AdminCrmPage() {
                               <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-bold">DUP</span>
                             )}
                           </div>
-                          <div className="text-white/50 text-[11px]">{lead.phone} · {lead.city}</div>
+                          <div className="text-white/50 text-[11px] flex items-center gap-1.5">
+                            {lead.phone} · {lead.city}
+                            {!lead.city.trim().toLowerCase().includes("lucknow") && (
+                              <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold">
+                                UP TARGET
+                              </span>
+                            )}
+                          </div>
                         </td>
                         <td className="px-4 py-3 text-white/75">
                           <div>{lead.preferredPlotSize} · {lead.budget}</div>

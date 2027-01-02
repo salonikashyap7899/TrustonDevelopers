@@ -45,9 +45,9 @@ export function KasmandiSpotlight() {
                   "linear-gradient(180deg, rgba(6,15,29,0.12) 0%, rgba(6,15,29,0.78) 100%)",
               }}
             />
-            <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-[#060f1d]/80 backdrop-blur-md border border-[#00BFFF]/45 px-4 py-1.5 text-[10px] uppercase tracking-[0.22em] text-[#00BFFF] font-bold">
+            <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-[#060f1d]/80 backdrop-blur-md border border-emerald-400/45 px-4 py-1.5 text-[10px] uppercase tracking-[0.22em] text-emerald-300 font-bold">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Now Launching · 3D Master Plan Live
+              Now Launching · Interactive Master Plan Live
             </div>
             <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-3">
               <div>
@@ -56,8 +56,8 @@ export function KasmandiSpotlight() {
                 </p>
                 <p className="font-serif text-3xl text-white">Kasmandi Kalan Enclave</p>
               </div>
-              <span className="px-3.5 py-1.5 rounded-full bg-[#004aad] text-white text-xs font-bold">
-                From ₹12.50 L*
+              <span className="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold">
+                From ₹20.00 L*
               </span>
             </div>
           </div>
@@ -89,9 +89,9 @@ export function KasmandiSpotlight() {
 
           <div className="grid grid-cols-3 gap-3 py-2 border-y border-white/12">
             {[
-              { k: "Approved", v: "JP Layout" },
-              { k: "Base Rate", v: "₹1,250/sqft" },
-              { k: "Plots", v: "60 Curated" },
+              { k: "Payment Plan", v: "30–90 Days" },
+              { k: "Base Rate", v: "₹2,000/sqft" },
+              { k: "Avg. Size", v: "1,000–1,500" },
             ].map((s) => (
               <div key={s.k} className="py-2">
                 <p className="font-serif text-2xl sm:text-3xl text-[#00BFFF]">{s.v}</p>
