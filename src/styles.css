@@ -1162,13 +1162,15 @@ body::after {
   background-color: rgba(16, 185, 129, 0.14) !important;
   border-color: rgba(52, 211, 153, 0.30) !important;
 }
-:is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="bg-amber-50"] {
-  background-color: rgba(245, 158, 11, 0.14) !important;
-  border-color: rgba(251, 191, 36, 0.32) !important;
+:is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="bg-amber-50"],
+:is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="bg-yellow-50"] {
+  background-color: rgba(234, 179, 8, 0.14) !important;
+  border-color: rgba(250, 204, 21, 0.34) !important;
 }
-:is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="bg-blue-50"] {
-  background-color: rgba(59, 130, 246, 0.15) !important;
-  border-color: rgba(96, 165, 250, 0.30) !important;
+:is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="bg-blue-50"],
+:is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="bg-sky-50"] {
+  background-color: rgba(14, 165, 233, 0.15) !important;
+  border-color: rgba(56, 189, 248, 0.32) !important;
 }
 :is(body[data-theme="dark"], html[data-theme="dark"]) main [class*="bg-rose-50"] {
   background-color: rgba(244, 63, 94, 0.14) !important;

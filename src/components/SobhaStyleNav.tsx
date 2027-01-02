@@ -26,9 +26,9 @@ const mobileLinks = [
 ] as const;
 
 function BrandLogo({ isDark }: { isDark: boolean }) {
-  if (!isDark) {
-    return <img src="/logo-trimmed.png" alt="TrustOn Developers" />;
-  }
+  const trustColor = isDark ? "#f8fbff" : "#0d1b2e";
+  const accentColor = isDark ? "#00BFFF" : "#004aad";
+
   return (
     <svg
       viewBox="0 0 185 44"
@@ -39,7 +39,7 @@ function BrandLogo({ isDark }: { isDark: boolean }) {
       <text
         x="2"
         y="35"
-        fill="#f8fbff"
+        fill={trustColor}
         fontFamily="Inter, system-ui, sans-serif"
         fontWeight="900"
         fontSize="28"
@@ -50,7 +50,7 @@ function BrandLogo({ isDark }: { isDark: boolean }) {
       <path
         d="M126 14 L139 4 L152 14"
         fill="none"
-        stroke="#00BFFF"
+        stroke={accentColor}
         strokeWidth="3.8"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -58,7 +58,7 @@ function BrandLogo({ isDark }: { isDark: boolean }) {
       <text
         x="119"
         y="35"
-        fill="#00BFFF"
+        fill={accentColor}
         fontFamily="Inter, system-ui, sans-serif"
         fontWeight="900"
         fontSize="28"
